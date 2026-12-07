@@ -1,0 +1,386 @@
+\documentclass[11pt,a4paper]{ltjsarticle}
+
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\theoremstyle{definition}
+\newtheorem{theorem}{定理}
+\newtheorem{corollary}{系}
+\renewcommand{\proofname}{証明}
+
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\Tice}{T_{\mathrm{ice}}}
+\newcommand{\Tdiss}{T_{\mathrm{diss}}}
+\newcommand{\Teut}{T_{\mathrm{eut}}}
+\newcommand{\Lw}{L_w}
+\newcommand{\Ih}{I_h}
+\newcommand{\LHC}{L_{\mathrm{HC}}}
+\newcommand{\CF}{\mathcal{C}_F}
+\newcommand{\DF}{\mathcal{D}_F}
+\newcommand{\sI}{\mathrm{sI}}
+\newcommand{\sII}{\mathrm{sII}}
+
+\title{\textbf{二元ゲスト包接水和物相図における\\構造転移の完全トポロジー分類：\\共晶ピンチオフ・孤立安定島・再突入共存}}
+
+\author{松本 正和\thanks{Email: \texttt{vitroid@gmail.com}}\\
+\small 岡山大学 異分野基礎科学研究所（〒700-8530 岡山市北区津島中 3-1-1）}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+二元混合ガス包接水和物は、立方晶 I 型と II 型のあいだで再突入転移、共晶型の不安定化、単一あるいは二重のハイドレート共沸点など多彩な相転移を示す。これらの挙動が有限個の相図トポロジーに尽くされるのか、また非化学量論性を考慮した 3 次元相図ではどのように現れるのかは明らかでなかった。本研究では、van der Waals--Platteeuw グランドポテンシャルの厳密凸性のみから、すべての構造転移点における傾きに厳格な単調順序が課されることを示す。その結果、共晶型の谷は高々 1 つ、共沸的な安定化ピークは高々 2 つに限られ、物理的な二元構造転移は全 6 類型（包晶系 2 種・共晶系 4 種）に完全に分類される。この分類は気液平衡を含む実在流体状態方程式のもとでも破綻しない。さらに共晶系の 3 次元非化学量論相図を構築することで、共晶ピンチオフや純成分から切り離された孤立安定島、さらには両純成分の解離温度を超えた領域で異なる結晶構造の 2 つの孤立島が同時に存在する相挙動を明らかにする。
+\end{abstract}
+
+\section{緒言}
+\label{sec:intro}
+
+包接水和物（クラスレートハイドレート）は、水素結合した水分子が多面体ケージを形成し、その内部に小分子ゲストを包接する非化学量論的結晶化合物である~\cite{vdwp1959,sloan2008}。2 種類のゲスト分子が立方晶 I 型（$\sI$：水 46 分子あたり $5^{12}$ 小ケージ 2 個および $5^{12}6^2$ 大ケージ 6 個）と立方晶 II 型（$\sII$：水 136 分子あたり $5^{12}$ 小ケージ 16 個および $5^{12}6^4$ 大ケージ 8 個）のケージを競合・棲み分けして占有するとき、3 相解離境界（$W + H + F$）は組成に応じて多様な相転移挙動を示す。ここで、$W \in \{\Ih, \Lw\}$ は安定な純水相（六方晶氷 $\Ih$ または液体水 $\Lw$）、$H \in \{\sI, \sII\}$ は水和物の結晶構造、$F$ は平衡ゲスト流体相を表す。
+
+過去 70 年にわたる実験・理論研究により、一見すると互いに無関係に見える多様な二元 $\sI/\sII$ 相挙動が報告されてきた：
+\begin{enumerate}
+  \item \textbf{単調および再突入の包晶型転移：} $\mathrm{CH_4} + \mathrm{C_3H_8}$ 系では微量のプロパン添加により単調な $\sI \to \sII$ 転移が生じる~\cite{holder1982,ballard2001,sloan2008}。一方、$\mathrm{CH_4} + \mathrm{C_2H_6}$ 系では、純成分がいずれも $\sI$ を形成するにもかかわらず、中間組成で $\sII$ が安定化するよく知られた再突入 $\sI \to \sII \to \sI$ 転移が起こる~\cite{hendriks1996,subramanian2000a,subramanian2000b,ballard2000b,koyama2005}。
+  \item \textbf{共晶型の解離圧極大：} $\mathrm{C_2H_6} + \mathrm{C_3H_8}$ 系では、混合によって双方の純ハイドレートが不安定化され、$\sII/\sI$ 構造転移点において鋭い共晶型の解離圧極大（等圧解離温度極小）が生じる~\cite{holder1982,ballard2001}。
+  \item \textbf{単一ハイドレート共沸点：} Platteeuw と van der Waals による $\mathrm{H_2S} + \mathrm{C_3H_8}$ 系の先駆的研究~\cite{platteeuw1959}に始まり、Holder, Manganiello, Thakore によって体系化されたように~\cite{holder1982b,thakore1987}、大小のゲスト分子が異なるケージ種に選択的に収まることで、混合ハイドレートはいずれの純成分よりも低圧（高温）で安定化され得る。等温解離圧の極小点（ハイドレート共沸点）は、単一結晶構造内（例：$\mathrm{CH_4} + \mathrm{C_2H_4}$~\cite{sugahara2003}）および構造転移を伴う系（例：$\mathrm{Xe} + \mathrm{C_3H_8}$、文献~\cite{maekawa2006} Fig.~2）の双方で観測されている。
+  \item \textbf{構造転移カスプを挟んだ二重ハイドレート共沸点：} 炭化水素と希ガスの二元系相平衡を系統的に測定した重要な実験研究において、Maekawa~\cite{maekawa2006} は $\mathrm{Kr} + \mathrm{C_2H_6}$ 系が\emph{2 つ}の独立したハイドレート共沸点（$\sII$ 側のゲストモル分率 $y_{\mathrm{C_2H_6}} \approx 0.4$ と $\sI$ 側の $y_{\mathrm{C_2H_6}} \approx 0.9$）を持ち、その間に鋭い $\sII/\sI$ 構造転移の圧力極大（$y_{\mathrm{C_2H_6}} \approx 0.6$）が挟まることを発見した（文献~\cite{maekawa2006} Fig.~6 および Table~5）。一方、同論文では $\mathrm{Ar} + \mathrm{C_2H_6}$ 系の測定範囲（$y_{\mathrm{C_2H_6}} \ge 0.407$）内に構造転移が検出されなかった。Anderson~\cite{anderson2007} はセルポテンシャル計算により、より低いエタン組成（$y_{\mathrm{C_2H_6}} \approx 0.32$）に単調な $\sII \to \sI$ 転移が存在することを予測してこの結果を説明した。
+  \item \textbf{不安定化の谷を伴うハイブリッド再突入転移：} $\mathrm{CH_4} + \mathrm{CF_4}$ 系において、Kunita, Makino, Sugahara, Ohgaki~\cite{kunita2007} は Raman 分光および相平衡測定により、純成分がいずれも $\sI$ である二元系が組成変化によって $\sI \to \sII \to \sI$ 転移を起こすことを実証した。その低 $\mathrm{CF_4}$ 側の転移は $\mathrm{CH_4} + \mathrm{C_2H_6}$ とは定性的に異なる振る舞いを示す。
+\end{enumerate}
+
+前報~\cite{matsumoto2026}（以下 Paper~I）では、有効ゲストフガシティ空間 $(f_1, f_2)$ における多成分 van der Waals--Platteeuw（vdWP）理論のグランドポテンシャル定式化を導入した。このモデルでは Peng--Robinson 状態方程式（PR-EOS）と下凸包による気液平衡（VLE）を組み合わせ、さらに氷融解温度 $\Tice(P)$ をまたいで $\Ih$ と $\Lw$ を自動的に切り替える。Tanaka, Yagasaki, Matsumoto による非化学量論相図理論~\cite{tanaka2018a,tanaka2018b,tanaka2023a,yagasaki2026}を基盤として、Paper~I は $(z_2, r, T)$ 空間における完全 3 次元（3D）等圧相図を構築した。ここで $z_2$ は水和物中の第 2 ゲストモル分率、$r$ は全ゲスト／水モル比、$T$ は温度である。Paper~I で扱った $\mathrm{CH_4} + \mathrm{C_3H_8}$ と $\mathrm{CH_4} + \mathrm{C_2H_6}$ はいずれも\emph{包晶型（peritectic-like）}であり、3 相解離温度曲線 $\Tdiss(y_2)$ に共晶の谷を持たないため、$\sI$ と $\sII$ の安定領域はすべての構造転移点でハイドレート非存在域（$W + F$）を挟まずに連続的に接していた。
+
+ここで 2 つの根本的な問いが残されている：
+\begin{enumerate}
+  \item \textbf{トポロジーの完全性：} vdWP 熱力学の範囲内で、二元 $\sI/\sII$ 包接水和物が取り得る相転移トポロジーの完全なリストは何種類か？ 二重共晶や 3 重ピークのような未観測の交差パターンは存在し得るのか？
+  \item \textbf{共晶・共沸系の 3D 非化学量論幾何：} 解離曲線が共晶の谷や 1 つまたは 2 つの共沸ピークを持つ系（$\mathrm{C_2H_6} + \mathrm{C_3H_8}$、$\mathrm{CO_2} + \mathrm{C_3H_8}$、$\mathrm{CH_4} + \mathrm{CF_4}$、および Maekawa の二重共沸 $\mathrm{Kr} + \mathrm{C_2H_6}$ 系）は、3D $(z_2, r, T)$ 相図においてどのような幾何構造を示すのか？ 安定領域がどのようにピンチオフし、純成分軸から切り離された「孤立島（floating island）」として存在し、あるいは $\sI + \sII$ 共存ブリッジを介して合体するのか？
+\end{enumerate}
+
+本論文の構成は次の通りである。第~\ref{sec:theory} 節では熱力学モデルを要約し、\emph{傾き単調性定理（Slope-Monotonicity Theorem）}を証明することで 6 大分類・厳密 10 細分類を導く。第~\ref{sec:atlas} 節では同一の熱力学モデルのもとで全 6 類型を並列比較する。第~\ref{sec:maekawa} 節では Maekawa の $\mathrm{Kr} + \mathrm{C_2H_6}$ 系を定量的に解析し、3D 二孤立島相図を明らかにする。第~\ref{sec:deepdive} 節では残る共晶類型の 3D 相図アトラスと、単一二元系の圧力変化によるトポロジー遷移を示す。最後に第~\ref{sec:discussion} 節で実在流体 VLE の影響、二孤立島の実験観測条件、および結論を述べる。
+
+\section{熱力学モデルと厳密なトポロジー分類}
+\label{sec:theory}
+
+\subsection{グランドポテンシャル枠組みとゲストパラメータ群}
+\label{sec:model}
+
+本研究では Paper~I~\cite{matsumoto2026} の多成分グランドポテンシャル定式化を用いる。水 1 分子あたりケージ種 $i$ を $\nu_{H, i} = N_i^H / N_w^H$ 個持つ水和物結晶構造 $H \in \{\sI, \sII\}$（$\nu_{\sI, 12} = 2/46$, $\nu_{\sI, 14} = 6/46$; $\nu_{\sII, 12} = 16/136$, $\nu_{\sII, 16} = 8/136$）について、固定温度 $T$、圧力 $P$、およびゲストフガシティベクトル $\mathbf{f} = (f_1, f_2) \in \mathbb{R}_{\ge 0}^2$ における、安定純水相 $W \in \{\Ih, \Lw\}$ に対する水化学ポテンシャル差は次式で与えられる：
+\begin{equation}
+  \begin{aligned}
+    \Phi_H(T, P, \mathbf{f})
+    &\equiv \mu_w^H(T, P, \mathbf{f}) - \mu_w^W(T, P) \\
+    &= \Delta\mu_w^{\beta_H - W}(T, P)
+      - RT \sum_{i \in H} \nu_{H, i} \ln\!\Bigl[1 + C_{i,1}^H(T)\, f_1 + C_{i,2}^H(T)\, f_2\Bigr].
+  \end{aligned}
+  \label{eq:phi_def}
+\end{equation}
+ここで $R$ は気体定数、$\Delta\mu_w^{\beta_H - W}(T, P) = \mu_w^{\beta, H}(T, P) - \mu_w^W(T, P)$ は仮想空格子 $\beta_H$ と安定純水相 $W$ の化学ポテンシャル差（$\Tice(P)$ をまたいで $\Ih$ と $\Lw$ が切り替わる）、$C_{i,k}^H(T)$ は構造 $H$ のケージ $i$ に対するゲスト $k$ の Langmuir 定数である。Legendre 双対性により、水 1 分子あたりの平衡ゲスト充填量ベクトル $\mathbf{r}^H = (r_1^H, r_2^H)$ は $\mathbf{r}^H = -\nabla_{\boldsymbol{\mu}} \Phi_H$（$\boldsymbol{\mu} = (\mu_1, \mu_2)$ はゲスト化学ポテンシャルベクトル）で与えられる。ここから全ゲスト／水モル比は $r = r_1^H + r_2^H$、水和物中の第 2 ゲストモル分率は $z_2 = r_2^H / r$ となる。
+
+$(f_1, f_2)$ フガシティ平面上で、構造 $H$ が純水相 $W$ および競合構造 $\bar{H}$ の双方に対して熱力学的に安定となる領域は、次の不等式系で定まる：
+\begin{equation}
+  \Phi_H(T, P, \mathbf{f}) \le 0, \qquad
+  \Phi_H(T, P, \mathbf{f}) \le \Phi_{\bar{H}}(T, P, \mathbf{f}), \qquad
+  \mathbf{f} \in \DF(T, P).
+  \label{eq:stability_ineq}
+\end{equation}
+ここで $\DF(T, P)$ は平衡ゲスト流体曲線 $\CF(T, P)$ に囲まれた到達可能な凸領域である。固定 $(T, P)$ での $\CF(T, P)$ を構成するため、PR-EOS~\cite{peng1976} により二元ゲスト混合流体の Gibbs エネルギーを組成の関数として計算し、その下凸包をとる。こうして決まる平衡流体状態（気相 $V$、凝縮ゲストリッチ液相 $\LHC$、または 2 相 $V + \LHC$ タイライン）のフガシティ点 $(f_1, f_2)$ が境界曲線 $\CF(T, P)$ を描く~\cite{matsumoto2026}。任意の極座標半直線 $\mathbf{f} = s\,(\cos\theta, \sin\theta)$ 上において、水リッチ境界 $s_W(\theta)$ は $\min\{\Phi_{\sI}, \Phi_{\sII}\} = 0$ の根、流体リッチ境界は $\CF$ 上の点 $s_F(\theta)$ である。単相水和物が半直線 $\theta$ 上に安定存在する必要十分条件は $s_W(\theta) \le s_F(\theta)$ である。中間角度域で $s_W(\theta) > s_F(\theta)$ となるとき、水和物安定領域はハイドレート非存在の $W + F$ 回廊によって非連結な複数の島へ分断される。これが共晶温度 $\Teut$ 以上における共晶谷の幾何学的特徴である。
+
+すべての定量計算には Paper~I の 3 殻結晶学的 Kihara モデルを、二成分相互作用パラメータのフィッティングなしで用いる。このモデルでは、\textsc{GenIce}~\cite{matsumoto2018genice} により生成した $\sI$ および $\sII$ の結晶座標を用い、各ケージ中心まわりの第 3 酸素配位殻まで球面平均した Kihara ゲスト--水ポテンシャルを積分して Langmuir 定数 $C_{i,k}^H(T)$ を求める。また $\sII$ と $\sI$ の空格子自由エネルギー差には TIP4P/Ice 水モデルで決定された $0.0811\,\mathrm{kJ/mol}$ を用いる~\cite{matsumoto2022}。流体相には PR-EOS＋VLE を用い、水相には非混和な純水近似（水活量 $a_w = 1$）を仮定する。$a_w = 1$ の物理的整合性を保つため、ゲスト群は非極性または難水溶性の 13 種に限定した：$\mathrm{Ar}$, $\mathrm{O_2}$, $\mathrm{N_2}$, $\mathrm{Kr}$, $\mathrm{CH_4}$, $\mathrm{Xe}$, $\mathrm{C_2H_4}$, $\mathrm{CO_2}$, $\mathrm{CF_4}$, $\mathrm{C_2H_6}$, $\mathrm{C_3H_8}$, $i\text{-}\mathrm{C_4H_{10}}$, $n\text{-}\mathrm{C_4H_{10}}$（テトラヒドロフランや $\mathrm{H_2S}$ のような水溶性・極性ゲストは除外した）。炭化水素・$\mathrm{CO_2}$・$\mathrm{N_2}$・$\mathrm{Xe}$ の Kihara パラメータは Sloan--Koh~\cite{sloan2008} および Ballard--Sloan~\cite{ballard2002} の値を無修正で用いた。$\mathrm{Ar}$ と $\mathrm{Kr}$ については標準文献に 1 殻 Parrish--Prausnitz~\cite{parrish1972} パラメータしか掲載されておらず、3 殻ポテンシャルにそのまま用いると結合エネルギーを約 2.5 倍過大評価する。そこで $\mathrm{Ar}$ と $\mathrm{Kr}$ については硬芯半径 $a$ と直径 $\sigma$ をそのまま保ち、井戸深さ $\varepsilon/\kB$（$\kB$ は Boltzmann 定数）のみを単成分解離圧 1 点（$\mathrm{Ar}$：$P_{\mathrm{diss}}(273.5\,\mathrm{K}) = 9.50\,\mathrm{MPa}$~\cite{marshall1964,saito1965} $\to \varepsilon/\kB = 155.649\,\mathrm{K}$；$\mathrm{Kr}$：$P_{\mathrm{diss}}(273.15\,\mathrm{K}) = 1.45\,\mathrm{MPa}$~\cite{barrer1967,holder1980} $\to \varepsilon/\kB = 181.480\,\mathrm{K}$）に整合させた。二成分混合データへのフィッティングは一切行っていない。
+
+共晶ピンチオフ、狭い孤立島、および低温共存曲線を数値的に正確に求めるため、オープンソースの \texttt{vdwp} ソルバー~\cite{matsumoto2026}に 3 つの改良を加えた：(i) 3 相解離曲線における $y_2 \to 0$ および $y_2 \to 1$ 両端での対数メッシュ細分化、(ii) $\CF$ 上での $\min\{\Phi_{\sI}, \Phi_{\sII}\} = 0$ の求根による島離脱角の厳密決定と狭い孤立島内の角度細分化、(iii) 水側（$W + \sI + \sII$）および流体側（$\sI + \sII + F$）の転移点数が異なる場合でも誤接続を生じない、最近接角ペアリングを伴う予測子--修正子法による $\sI + \sII$ 共存曲線追跡である。
+
+\subsection{傾き単調性定理と完全分類}
+\label{sec:theorem}
+
+固定 $(T, P)$ における第 2 ゲストモル分率 $\alpha \in [0, 1]$ の理想気体二元混合（$f_1(\alpha) = P(1 - \alpha)$, $f_2(\alpha) = P\alpha$）を考える。これを式~\eqref{eq:phi_def} に代入すると区間 $[0, 1]$ 上の 2 つの滑らかな関数 $\Phi_{\sI}(\alpha)$ と $\Phi_{\sII}(\alpha)$ が得られ、その下包絡線を
+\begin{equation}
+  D(\alpha) = \min\!\bigl\{\Phi_{\sI}(\alpha),\, \Phi_{\sII}(\alpha)\bigr\}
+  \label{eq:envelope}
+\end{equation}
+とおく。$D(\alpha)$ が小さいほど熱力学的に安定であり、等圧解離温度 $\Tdiss(y_2)$ は高く、等温解離圧 $P_{\mathrm{diss}}(y_2)$ は低い。$u_{H, i}(\alpha) = 1 + P[(1 - \alpha) C_{i,1}^H + \alpha C_{i,2}^H] > 0$（定数微分 $u_{H, i}' = P(C_{i,2}^H - C_{i,1}^H)$）とおいて式~\eqref{eq:phi_def} を $\alpha$ で 2 階微分すると、
+\begin{equation}
+  \Phi_H''(\alpha) = RT \sum_{i \in H} \nu_{H, i} \left(\frac{u_{H, i}'}{u_{H, i}(\alpha)}\right)^2 > 0
+  \label{eq:strict_convex}
+\end{equation}
+が成り立つ（少なくとも 1 つのケージ種 $i$ で $C_{i,1}^H \ne C_{i,2}^H$ である限り）。したがって $\Phi_{\sI}, \Phi_{\sII}$ はいずれも $[0, 1]$ 上で厳密に凸であり、各単相枝は内部に高々 1 個の極小点（安定化ピーク、すなわちハイドレート共沸点）しか持たず、内部極大点は一切持たない。
+
+いま $D(\alpha)$ において $\Phi_{\sI}(\alpha_j) = \Phi_{\sII}(\alpha_j)$ かつ安定構造が入れ替わるすべての横断的構造転移点を $0 < \alpha_1 < \alpha_2 < \dots < \alpha_k < 1$ とし、各交点 $\alpha_j$ での左微分・右微分を
+\begin{equation}
+  s_j^- \equiv D'(\alpha_j^-) = \Phi_{\mathrm{left}}'(\alpha_j), \qquad
+  s_j^+ \equiv D'(\alpha_j^+) = \Phi_{\mathrm{right}}'(\alpha_j)
+\end{equation}
+と定義する。
+
+\begin{theorem}[傾き単調性定理（Slope-Monotonicity Theorem）]
+\label{thm:slope_mono}
+$[0, 1]$ 上の任意の 2 つの厳密凸 $C^1$ 関数 $\Phi_{\sI}, \Phi_{\sII}$ について、下包絡線 $D = \min\{\Phi_{\sI}, \Phi_{\sII}\}$ の全横断的交点 $\alpha_1 < \dots < \alpha_k$ における $2k$ 個の片側微分係数は、単一の狭義単調増加列をなす：
+\begin{equation}
+  s_1^+ < s_1^- < s_2^+ < s_2^- < \cdots < s_k^+ < s_k^-.
+  \label{eq:slope_chain}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+各横断的交点 $\alpha_j$ で最小値をとるためには $\alpha > \alpha_j$ において右側の枝が左側の枝を下回る必要があり、$s_j^+ < s_j^-$ が成り立つ。また隣り合う 2 交点 $\alpha_j$ と $\alpha_{j+1}$ のあいだで、$\alpha_j$ で左側の安定枝であった曲線（傾き $s_j^-$）は区間 $(\alpha_j, \alpha_{j+1})$ で不安定側を通り、次の交点 $\alpha_{j+1}$ で再び右側の安定枝として現れる（傾き $s_{j+1}^+$）。同一の厳密凸関数なので $[\alpha_j, \alpha_{j+1}]$ 上で微分係数は狭義単調増加し、$s_j^- < s_{j+1}^+$ である。これら 2 つの不等式を $j = 1, \dots, k$ にわたり連結すると式~\eqref{eq:slope_chain} を得る。
+\end{proof}
+
+証明はわずか 2 行であるが、定理~\ref{thm:slope_mono} は二元 $\sI/\sII$ 相図全体に対して厳格な大域制約を課す（図~\ref{fig:theorem}）。各横断的交点 $\alpha_j$ は、区間 $(s_j^+, s_j^-)$ に対する $0$ の位置によって次の 3 種のいずれかに分類される：
+\begin{itemize}
+  \item \textbf{下降包晶型（$\mathbf{P^-}$）：} $s_j^+ < s_j^- \le 0$（$\Tdiss$ が増加し、さらに急に増加する）
+  \item \textbf{共晶型（$\mathbf{E}$）：} $s_j^+ < 0 < s_j^-$（$D$ の狭義極大点、すなわち $\Tdiss$ の V 字型の谷）
+  \item \textbf{上昇包晶型（$\mathbf{P^+}$）：} $0 \le s_j^+ < s_j^-$（$\Tdiss$ が減少し、より緩やかに減少する）
+\end{itemize}
+単調増加列~\eqref{eq:slope_chain} の中で $0$ が入り得る隙間は高々 1 か所であるため、直ちに 2 つの厳密な系が導かれる：
+
+\begin{corollary}[高々 1 共晶定理（At-Most-One-Eutectic Theorem）]
+\label{cor:one_eutectic}
+開区間 $(s_1^+, s_1^-), \dots, (s_k^+, s_k^-)$ は互いに素である。したがって $D(\alpha)$ に生じる共晶型交差 $\mathbf{E}$ は\emph{高々 1 回}であり、すべての交差列は必ず
+\begin{equation}
+  (\mathbf{P^-})^m \, (\mathbf{E})^{0\text{ または }1} \, (\mathbf{P^+})^n \qquad (m, n \ge 0)
+\end{equation}
+の順に並ぶ。とくに二重共晶（$\mathbf{EE}$）や逆順配列（$\mathbf{P^+ P^-}$, $\mathbf{P^+ E}$）は数学的に不可能である。
+\end{corollary}
+
+\begin{corollary}[内部ピーク数の厳密上限]
+\label{cor:peaks}
+各単相区間が内部安定化ピーク（$D$ の極小点、すなわちハイドレート共沸点）を持つ必要十分条件は、左端の傾きが負かつ右端の傾きが正であることである。したがって：
+\begin{enumerate}
+  \item \textbf{谷なし（$\mathbf{E}$ が不在）：} 内部ピークは高々 \emph{1 個}（$p \le 1$）である。とくに異符号再突入列 $\mathbf{P^- P^+}$ は $s_1^+ < 0 < s_2^-$ を満たすため、$\alpha_1$ と $\alpha_2$ のあいだに\emph{必然的にちょうど 1 個}の内部ピークを持つ（$p = 1$）。
+  \item \textbf{谷あり（$\alpha_j$ に $\mathbf{E}$ が存在）：} 内部ピークは高々 \emph{2 個}（$p \le 2$）であり、$\mathbf{E}$ の直左と直右に最大 1 個ずつに限られる。さらに $\mathbf{E}$ に包晶交差が伴う場合（$\mathbf{E P^+}$）、$s_1^+ < 0 < s_2^-$ より $\alpha_1$ と $\alpha_2$ のあいだのピークが必然的に存在するため、$p = 0$（$\mathbf{EP0}$）は不可能であり $p \in \{1, 2\}$ のみが許される。
+\end{enumerate}
+\end{corollary}
+
+交差数 $k$ の上限は何によって決まるか。$\sI$ と $\sII$ の $5^{12}$ 小ケージ半径はほぼ同一（$C_{12,g}^{\sI} \approx C_{12,g}^{\sII}$）であるため、差関数 $h(\alpha) = \Phi_{\sI}(\alpha) - \Phi_{\sII}(\alpha)$ には 3 種類のケージ（$5^{12}$, $5^{12}6^2$, $5^{12}6^4$）しか現れず、$h'(\alpha) = 0$ は高々 2 次式（極値 $\le 2$ 個、抽象パラメータ空間では $k \le 3$）となる。任意の正パラメータに対するモンテカルロ探索で検証すると、$k = 3$ を実現するには「$5^{12}$ 小ケージとより大きい $5^{12}6^4$ 大ケージの双方を嫌い、中間の $5^{12}6^2$ だけを強く好む」非物理的ゲストが必要であることが分かる。物理的な分子では $5^{12}6^2$ に入る分子はより広い $5^{12}6^4$ にも入るため、現実の二元 $\sI/\sII$ 混合系はすべて $k \in \{0, 1, 2\}$ に収まる。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_theorem_taxonomy.png}
+  \caption{二元 $\sI/\sII$ 包接水和物相転移の数学的基礎と完全分類。(a)~傾き単調性定理の視覚的証明：厳密凸な $\Phi_{\sI}, \Phi_{\sII}$ の連続交点 $\alpha_1 < \alpha_2$ で $s_1^+ < s_1^- < s_2^+ < s_2^-$ が必ず成り立つ。(b)~単調増加する傾き直線上の $0$ の配置から、$\mathbf{EE}$ の不可能性と $k \in \{1, 2\}$ で許される厳密 10 細分類（$A \leftrightarrow B$ 反転を同一視）が導かれる。下段：6 大分類（\textbf{P}, \textbf{PP}, \textbf{E0}, \textbf{E1}, \textbf{E2}, \textbf{EP}）の典型的な等圧 $\Tdiss(y_2)$ 模式図。}
+  \label{fig:theorem}
+\end{figure}
+
+左右成分の入れ替え（$\alpha \leftrightarrow 1 - \alpha$、$\mathbf{P^-}$ と $\mathbf{P^+}$ が入れ替わる）を同一視すると、系~\ref{cor:one_eutectic} および系~\ref{cor:peaks} により $k \in \{1, 2\}$ で数学的に許される細分類は\emph{ちょうど 10 通り}となり、それらは自然に \emph{6 つの大分類}へ整理される：
+\begin{itemize}
+  \item \textbf{谷のない包晶系 2 類型（Paper~I~\cite{matsumoto2026}）：} \textbf{P}（\texttt{P0}, \texttt{P1}）および \textbf{PP}（\texttt{PP0}, \texttt{PP1}, \texttt{P-P+}）。共晶谷が存在しないため、$\sI$ と $\sII$ はすべての構造転移点で $W + F$ 領域を挟まずに連続的に接する。
+  \item \textbf{共晶系 4 類型（本研究の主対象）：} \textbf{E0}（$p = 0$）、\textbf{E1}（$p = 1$）、\textbf{E2}（$p = 2$）、および \textbf{EP}（\texttt{EP1}, \texttt{EP2}）。$\Teut$ 以上では共晶角付近で流体曲線 $\CF$ が水境界 $s_W(\theta)$ の内側に潜り込み、水和物はハイドレート非存在の $W + F$ 領域によって複数の孤立安定島へ分断される。
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{$k \in \{1, 2\}$ 回交差に対する二元 $\sI/\sII$ 相転移の完全トポロジー分類（$A \leftrightarrow B$ 反転を同一視）。非極性 3 殻 Kihara 78 ペア $\times$ 4 温度（$233.15, 253.15, 273.15, 285.15\,\mathrm{K}$）$\times$ 6 圧力（$1, 5, 10, 25, 50, 100\,\mathrm{atm}$）の計 3,744 条件（理想気体 1,872＋PR-EOS＋VLE 1,872、うち VLE あり 643 件）で検証。}
+\label{tab:taxonomy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llclrrl}
+\toprule
+大分類 & 細分類 & ピーク数 & 3D $(z_2, r, T)$ の & \multicolumn{2}{c}{出現件数} & 代表的な非極性 \\
+（6 類型） & （標準形） & $p$ & トポロジー特徴 & 理想気体 & PR-EOS & 二元系 \\
+\midrule
+\textit{単相} ($k=0$) & \texttt{Single0}, \texttt{Single1} & $0, 1$ & $\sI/\sII$ 構造転移なし & 907 & 901$^*$ & $\mathrm{Ar+N_2}$, $\mathrm{CH_4+C_2H_4}$ \\
+\midrule
+\textbf{P} ($k=1$) & \texttt{P0} ($\mathbf{P^+}$) & $0$ & 単調交差・連続接触 & 398 & 383 & $\mathrm{Ar+Xe}$, $\mathrm{Ar+C_2H_6}$ \\
+                   & \texttt{P1} ($\mathbf{P^+}$) & $1$ & 外側 1 ピーク・連続接触 & 144 & 205$^*$ & $\mathrm{CH_4+C_3H_8}$, $\mathrm{CH_4+C_2H_4}$ \\
+\textbf{PP} ($k=2$) & \texttt{PP0} ($\mathbf{P^+P^+}$) & $0$ & 単調再突入・連続接触 & 11 & 11 & $\mathrm{Xe+CF_4}$ \\
+                    & \texttt{PP1} ($\mathbf{P^+P^+}$) & $1$ & 再突入＋外側ピーク & 23 & 20$^*$ & $\mathrm{CH_4+C_2H_6}$~\cite{subramanian2000a,matsumoto2026} \\
+                    & \texttt{P-P+} & $1$ (必然) & 再突入＋内側ドーム & 0$^\dagger$ & 0$^\dagger$ & 低圧 $\mathrm{CH_4+CF_4}$ (Lennard-Jones) \\
+\midrule
+\textbf{E0} ($k=1$) & \texttt{E0} ($\mathbf{E}$) & $0$ & V 字共晶・軸接続 2 島 & 143 & 99 & $\mathrm{C_3H_8+C_2H_6}$~\cite{holder1982,ballard2001} \\
+\textbf{E1} ($k=1$) & \texttt{E1} ($\mathbf{E}$) & $1$ & 1 孤立島＋共晶谷 & 175 & 156 & $\mathrm{CO_2+C_3H_8}$, $\mathrm{Xe+C_3H_8}$~\cite{maekawa2006} \\
+\textbf{E2} ($k=1$) & \texttt{E2} ($\mathbf{E}$) & $2$ & M 字共晶・\textbf{2 孤立島} & 65 & 69$^*$ & $\mathrm{C_2H_6+Kr}$~\cite{maekawa2006}, $\mathrm{CO_2+Kr}$ \\
+\textbf{EP} ($k=2$) & \texttt{EP1} ($\mathbf{E P^+}$) & $1$ (必然) & 浮遊 $\sII$＋低温再突入 & 6 & 8 & $\mathrm{CH_4+CF_4}$~\cite{kunita2007} \\
+                    & \texttt{EP2} ($\mathbf{E P^+}$) & $2$ & 2 ピーク＋低温再突入 & 0$^\dagger$ & 4 & 高圧 $\mathrm{CH_4+C_2H_6}$ (VLE) \\
+\midrule
+\textit{禁止型} & \texttt{EE}, \texttt{EP0}, $k \ge 3$ & --- & 定理~\ref{thm:slope_mono} により厳密禁止 & \textbf{0} & \textbf{0} & なし（違反 0 件） \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+{\footnotesize $^*$PR-EOS＋VLE 下では極角 $\theta_{\mathrm{VLE}}$ にある内向き VLE 凝縮角の液相側直近に微小な二次極小が付随することがある（第~\ref{sec:discussion} 節）が、1,872 件すべてで交差分類および定理~\ref{thm:slope_mono} の違反は 0 件。$^\dagger$\texttt{P-P+} および \texttt{EP2} は定理~\ref{thm:slope_mono} で許され純 Lennard-Jones ポテンシャルでは出現するが、本 13 ゲスト理想気体 Kihara 格子点上には現れない。}
+\end{table}
+
+表~\ref{tab:taxonomy} に、非極性 13 ゲストの全 78 ペア（4 温度 $\times$ 6 圧力＝計 3,744 条件）に対する網羅検証の結果を示す。理想気体 vdWP では全条件が許された分類に収まり、定理~\ref{thm:slope_mono} の違反および $k \ge 3$ はいずれも \textbf{0 件}であった。さらに、PR-EOS の非理想性と下凸包 VLE 凝縮（1,872 条件中 643 件で VLE が発生）を含めても、高々 1 共晶定理および 6 大分類の交差トポロジーに対する違反は \textbf{0 件}であった。
+
+\section{二元 sI/sII 相図の統一 6 大分類アトラス}
+\label{sec:atlas}
+
+図~\ref{fig:overview6} に、同一の 3 殻 Kihara＋PR-EOS＋VLE モデル（二成分フィッティングなし）で計算した全 6 類型の並列比較を示す。左 2 列が Paper~I の谷のない包晶系、右 4 列が本研究の共晶系である。表~\ref{tab:reps} に、各代表系の 4 相不変点（$Q_1, Q_2$：$W + \sI + \sII + F$ の 4 相共存点）、極大ピーク、および等温断面温度をまとめた。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_overview_6classes.png}
+  \caption{3 殻 Kihara＋PR-EOS＋VLE モデルによる二元 $\sI/\sII$ 包接水和物相図の完全 6 大分類比較。縦破線の左：包晶系（\textbf{P}: $\mathrm{CH_4+C_3H_8}$, \textbf{PP}: $\mathrm{CH_4+C_2H_6}$, $50\,\mathrm{atm}$, Paper~I~\cite{matsumoto2026}）。右：共晶系（\textbf{E0}: $\mathrm{C_3H_8+C_2H_6}$, \textbf{E1}: $\mathrm{CO_2+C_3H_8}$ 各 $50\,\mathrm{atm}$, \textbf{E2}: Maekawa の $\mathrm{C_2H_6+Kr}$ $7\,\mathrm{atm}$, \textbf{EP}: $\mathrm{CH_4+CF_4}$ $50\,\mathrm{atm}$）。上段：等圧 3 相解離曲線 $\Tdiss(y_2)$（青 $\sI$, 橙 $\sII$, 準安定延長は破線, 黒丸は 4 相不変点, 赤破線は等温断面温度）。下段：等温フガシティ断面 $(f_1, f_2)$（黒実線 $\CF$, 緑破線 $s_W(\theta)$, 黒破線は $\sI+\sII$ 共存曲線, 赤菱形は VLE ピンチ点）。}
+  \label{fig:overview6}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{図~\ref{fig:overview6} に示した全 6 大分類の代表系における定量サマリー（3 殻 Kihara＋PR-EOS＋VLE モデル）。}
+\label{tab:reps}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccl}
+\toprule
+類型 & ゲスト系 ($A + B$) & $P$ & 純成分 $T_A$ / $T_B$ & 4 相不変点 & 極大ピーク & 断面 $T$ & $(f_1, f_2)$・$(z_2, r)$ 断面の \\
+ & & [atm] & [K] & $(y_2,\, T\text{ [K]})$ & $(y_2,\, T\text{ [K]})$ & [K] & トポロジー \\
+\midrule
+\textbf{P}  & $\mathrm{CH_4+C_3H_8}$ & 50 & 279.80 / 277.34 & $Q_1(3\times 10^{-5},\, 279.80)$ & VLE 299.02 & 278.00 & 連続 $\sI+\sII$＋VLE ピンチ \\
+\textbf{PP} & $\mathrm{CH_4+C_2H_6}$ & 50 & 279.80 / 287.21 & $Q_1(0.0005,\, 279.84)$, $Q_2(0.341,\, 289.02)$ & $\sI(0.84,\, 291.38)$ & 282.00 & 連続 $\sII+\sI$（峡谷共存） \\
+\textbf{E0} & $\mathrm{C_3H_8+C_2H_6}$ & 50 & 277.34 / 287.21 & $Q_1(0.326,\, 275.64)$ & なし & 276.50 & 軸接続 2 島＋中央 $\Lw+F$ 領域 \\
+\textbf{E1} & $\mathrm{CO_2+C_3H_8}$ & 50 & 284.84 / 277.34 & $Q_1(0.060,\, 284.00)$ & $\sII(0.33,\, 288.80)$ & 286.20 & 孤立した $\sII$ 浮遊島 1 つ \\
+\textbf{E2} & $\mathrm{C_2H_6+Kr}$ & 7 & 275.82 / 249.14 & $Q_1(0.328,\, 277.21)$ & $\sI(0.21,\, 277.50)$, $\sII(0.63,\, 279.15)$ & 277.38 & \textbf{2 つの孤立浮遊島（$\sI$ と $\sII$）} \\
+\textbf{EP} & $\mathrm{CH_4+CF_4}$ & 50 & 279.80 / 217.5 & $Q_1(0.006,\, 279.75)$, $Q_2(0.975,\, 240.37)$ & $\sII(0.20,\, 280.53)$ & 280.15 & 浮遊 $\sII$＋低温 $\sII\to\sI$ 再突入 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+図~\ref{fig:overview6} 下段の $(f_1, f_2)$ 等温断面を比べると、包晶系と共晶系の幾何学的差異が明瞭に現れる：
+\begin{itemize}
+  \item \textbf{P}（$\mathrm{CH_4+C_3H_8}$）と \textbf{PP}（$\mathrm{CH_4+C_2H_6}$）では、$\sI$ と $\sII$ がともに安定な温度域で、両領域は $s_W(\theta)$ から $\CF$ へ伸びる共存曲線（黒破線）で連続的に接しており、ハイドレート非存在の $\Lw + F$ 領域は間に割り込まない。
+  \item \textbf{E0}（$\mathrm{C_3H_8+C_2H_6}$）では、$\Teut = 275.64\,\mathrm{K}$ よりわずかに高温の $276.50\,\mathrm{K}$ において、中間角域で $s_W(\theta)$ が $\CF$ の外側に出る。その結果、$f_1$ 軸に接する $\sII$ 島と $f_2$ 軸に接する $\sI$ 島のあいだにハイドレート非存在の $\Lw + F$ 回廊が開く。すなわち、固体を作り得る 2 種類の純ガスを混ぜると中間組成域で固体が融解する。
+  \item \textbf{E1}（$\mathrm{CO_2+C_3H_8}$）では、純 $\mathrm{CO_2}$（$284.84\,\mathrm{K}$）および純 $\mathrm{C_3H_8}$（$277.34\,\mathrm{K}$）の双方の解離温度より高い $286.20\,\mathrm{K}$ において、両純成分軸付近で $s_W(\theta) > \CF$ となる一方、中央域でのみ $s_W(\theta) < \CF$ となり、単一の孤立した $\sII$ 安定領域が現れる。この温度ではいずれの純ガスも水和物を形成できないが、混合することで純 $\mathrm{CO_2}$ より $+4.0\,\mathrm{K}$ 高い温度まで $\sII$ が安定化する。
+  \item \textbf{E2}（$\mathrm{C_2H_6+Kr}$, $7\,\mathrm{atm}$）では、$277.38\,\mathrm{K}$ において $s_W(\theta)$ が $\CF$ と \emph{4 回}交差し、異なる結晶構造を持つ 2 つの孤立した水和物領域（$\sI$ 島と $\sII$ 島）が、両純成分軸からも互いからもハイドレート非存在の $\Lw + F$ 領域によって切り離されて同時に存在する。
+  \item \textbf{EP}（$\mathrm{CH_4+CF_4}$, $50\,\mathrm{atm}$）では、高温側の共晶点 $Q_1$（$279.75\,\mathrm{K}$）により $280.15\,\mathrm{K}$ で超臨界の孤立 $\sII$ 島が離脱する一方、低温側の包晶点 $Q_2$（$240.37\,\mathrm{K}$）では第 2 の谷を作らずに $\sII$ が $\sI$ へ連続的に戻る。\textbf{PP} と \textbf{EP} は同じ $\sI \to \sII \to \sI$ 相配列を共有するが、$Q_1$ に共晶谷を持って $\sII$ 孤立島を離脱させるのは \textbf{EP} のみである。
+\end{itemize}
+
+\section{Maekawa の E2 系（\texorpdfstring{$\mathrm{Kr + C_2H_6}$}{Kr + C2H6}）：二重共沸から 3D 二孤立島へ}
+\label{sec:maekawa}
+
+4 つの共晶系の中で最も特異なのが \textbf{E2} である。二孤立島温度窓の中ではいずれの純ガスも水和物を形成できないにもかかわらず、ガス組成を変えるだけで異なる結晶対称性（$\sI$ と $\sII$）を持つ 2 つの非連結な固体安定領域が、ハイドレート非存在の $\Lw + F$ 領域を隔てて出現する。重要なことに、このトポロジーは単なる理論予測ではなく、20 年前に Maekawa~\cite{maekawa2006} が $\mathrm{Kr} + \mathrm{C_2H_6}$ 系で実験的に発見していた現象である。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_maekawa_kr_c2h6_e2.png}
+  \caption{Maekawa~\cite{maekawa2006} の $\mathrm{Kr} + \mathrm{C_2H_6}$（\textbf{E2}）系に対する定量ベンチマークと 3D 相図。(a)~$273.5$ および $276.5\,\mathrm{K}$ における等温解離圧 $P_{\mathrm{diss}}(y_{\mathrm{C_2H_6}})$：二成分フィットなしの 3 殻 Kihara＋PR-EOS 予測（橙 $\sII$, 青 $\sI$, 破線は準安定延長）と Maekawa Table~5 実測点（白丸：$273.5\,\mathrm{K}$, 黒四角：$276.5\,\mathrm{K}$）の比較。(b)~$P = 7\,\mathrm{atm}$（$\approx 0.71\,\mathrm{MPa}$）における等圧 M 字型 \textbf{E2} 解離曲線 $\Tdiss(y_{\mathrm{Kr}})$（挿入図は $\Teut = 277.21\,\mathrm{K}$ 上側の $0.29\,\mathrm{K}$ 二孤立島窓の拡大）。(c)~等温 $(z_{\mathrm{Kr}}, r)$ 断面：$T = 277.38\,\mathrm{K}$（$z_{\mathrm{Kr}} \approx 0.20$ の青 $\sI$ 島と $z_{\mathrm{Kr}} \approx 0.64$ の橙 $\sII$ 島が $\Lw + F$ 領域内で孤立）および $T = 276.50\,\mathrm{K}$（点線枠と幅広い灰色の $\sI + \sII$ 共存ブリッジ）。(d)~共晶鞍部から双峰の $\sI$・$\sII$ ドームが立ち上がる 3D $(z_{\mathrm{Kr}}, r, T)$ 安定体積（赤輪郭線が $277.38\,\mathrm{K}$ の二孤立島面）。}
+  \label{fig:maekawa}
+\end{figure}
+
+図~\ref{fig:maekawa}(a) に、二成分フィッティングなしの 3 殻 Kihara＋PR-EOS 予測と Maekawa Table~5（$273.5, 276.5\,\mathrm{K}$）の実測点の直接比較を示す。モデルは両温度にわたり W 字型（\textbf{E2}）等温相図全体を再現する：
+\begin{itemize}
+  \item \textbf{$\sII$ 共沸点（極小 \#1）：} 予測 $y_{\mathrm{C_2H_6}} = 0.37$（$273.5\,\mathrm{K}$ で $0.408\,\mathrm{MPa}$、$276.5\,\mathrm{K}$ で $0.548\,\mathrm{MPa}$）は、Maekawa の推定値 $y_{\mathrm{C_2H_6}} \approx 0.4$（実測 $0.504, 0.708\,\mathrm{MPa}$）と良く一致する。
+  \item \textbf{$\sII \leftrightarrow \sI$ 共晶カスプ（局所圧力極大）：} 予測 $y_{\mathrm{C_2H_6}} = 0.67$（$0.482, 0.658\,\mathrm{MPa}$）は、Maekawa の観測点 $y_{\mathrm{C_2H_6}} \approx 0.59$--$0.61$（$0.535, 0.755\,\mathrm{MPa}$）に近い。
+  \item \textbf{$\sI$ 共沸点（極小 \#2）：} 予測 $y_{\mathrm{C_2H_6}} = 0.80$--$0.82$（$0.463, 0.638\,\mathrm{MPa}$）は、Maekawa の第 2 共沸点 $y_{\mathrm{C_2H_6}} \approx 0.86$--$0.90$（$0.473, 0.668\,\mathrm{MPa}$）と整合する。
+\end{itemize}
+$\sII$ 枝上の絶対圧における 10--20\% 程度の系統差は無修正の 3 殻 $\mathrm{C_2H_6}$ ポテンシャルと剛体格子近似に由来する~\cite{anderson2007}。重要なことに、同じ無修正パラメータ群が Maekawa の他の 2 つの希ガス＋炭化水素ベンチマーク系も同時に再現する：
+\begin{enumerate}
+  \item \textbf{$\mathrm{Ar} + \mathrm{C_2H_6}$（Maekawa Fig.~7；Anderson~\cite{anderson2007} Fig.~1）：} モデルは共沸点なしの単調減少（\textbf{P} 型）を与え、$\sII \to \sI$ 転移を $y_{\mathrm{C_2H_6}} = 0.25$--$0.26$（$273.5\,\mathrm{K}$ で $1.37\,\mathrm{MPa}$、$276.5\,\mathrm{K}$ で $1.84\,\mathrm{MPa}$）に予測する。これは Anderson のセルポテンシャル予測（$y_{\mathrm{C_2H_6}} = 0.32$、$1.21, 1.70\,\mathrm{MPa}$）と整合し、Maekawa の測定域（$y_{\mathrm{C_2H_6}} \ge 0.407$）に転移が現れなかった理由を裏づける。
+  \item \textbf{$\mathrm{Xe} + \mathrm{C_3H_8}$（Maekawa Fig.~2）：} モデルは典型的な \textbf{E1} 単峰共晶を与え、$\sI \to \sII$ カスプを $y_{\mathrm{C_3H_8}} = 0.02$（実測 $\approx 0.05$）、深い $\sII$ 共沸極小を $y_{\mathrm{C_3H_8}} = 0.40$（実測 $\approx 0.47$）に再現する。
+\end{enumerate}
+
+Maekawa の $\mathrm{Kr} + \mathrm{C_2H_6}$ 系を固定圧 $P = 7\,\mathrm{atm}$（$\approx 0.71\,\mathrm{MPa}$）で示した図~\ref{fig:maekawa}(b)--(d) から、二重共沸の背後にある 3D 非化学量論幾何が明らかになる。純 $\mathrm{C_2H_6}$（$\Tdiss = 275.82\,\mathrm{K}$）は $\sI$（$5^{12}6^2$）および $\sII$（$5^{12}6^4$）の大ケージのみを占有して $5^{12}$ 小ケージを空のまま残すため、小さい $\mathrm{Kr}$ 原子を加えると選択的な小ケージ占有によって\emph{双方}の多形が安定化される。ところが、全ケージに対する小ケージの化学量論比率は 2 つの結晶構造で大きく異なる：
+\begin{equation}
+  x_{\mathrm{small}}^{\sI} = \frac{2}{6 + 2} = \frac{1}{4} = 0.25, \qquad
+  x_{\mathrm{small}}^{\sII} = \frac{16}{8 + 16} = \frac{2}{3} \approx 0.667.
+  \label{eq:cage_ratios}
+\end{equation}
+その結果、$\sI$ は低い $\mathrm{Kr}$ 組成（$y_{\mathrm{Kr}} = 0.209$, $277.50\,\mathrm{K}$）で安定極大を迎え、$\sII$ は高い $\mathrm{Kr}$ 組成（$y_{\mathrm{Kr}} = 0.632$, $279.15\,\mathrm{K}$）で極大を迎え、その中間の $Q_1$（$y_{\mathrm{Kr}} = 0.328$, $\Teut = 277.21\,\mathrm{K}$）に共晶谷が生じる。2 つの山頂と共晶鞍部はいずれも純 $\mathrm{C_2H_6}$（$275.82\,\mathrm{K}$）および純 $\mathrm{Kr}$（$249.14\,\mathrm{K}$）の解離温度より高い。
+
+$T = 277.38\,\mathrm{K}$ の等温 $(z_{\mathrm{Kr}}, r)$ 断面［図~\ref{fig:maekawa}(c)］では、この M 字型解離曲線が\textbf{2 つの非連結な非化学量論水和物島}として現れる：$z_{\mathrm{Kr}} \in [0.176, 0.222]$（$1/4$ 直下）の浮遊 $\sI$ 島と、$z_{\mathrm{Kr}} \in [0.613, 0.657]$（$2/3$ 直下）の浮遊 $\sII$ 島が、広いハイドレート非存在域（$z_{\mathrm{Kr}} \in (0.222, 0.613)$）によって隔てられている。$0.88\,\mathrm{K}$ 冷却した $T = 276.50\,\mathrm{K} < \Teut$ では、このハイドレート非存在域が閉じ、幅 $\Delta z_{\mathrm{Kr}} \approx 0.38$ の広い $\sI + \sII$ 共存ブリッジに置き換わる。図~\ref{fig:maekawa}(d) の 3D 安定体積には温度変化の全過程が示されている：昇温に伴い $\Teut$ で共存ブリッジが先に解離して一体だった結晶領域が青（$\sI$）と橙（$\sII$）の 2 つのドームへ分裂し、さらに $277.50\,\mathrm{K}$ 以上で $\sI$ ドームが消滅してより高い $\sII$ ドームのみが $279.15\,\mathrm{K}$ まで残る。
+
+\section{E0, E1, EP の 3D 詳細アトラスと圧力掃引によるトポロジー遷移}
+\label{sec:deepdive}
+
+共晶系 4 類型の非化学量論像を完結させるため、図~\ref{fig:e0}--\ref{fig:ep} に \textbf{E0}（$\mathrm{C_3H_8 + C_2H_6}$）、\textbf{E1}（$\mathrm{CO_2 + C_3H_8}$）、および \textbf{EP}（$\mathrm{CH_4 + CF_4}$）の $P = 50\,\mathrm{atm}$ における 2 次元および 3D 相図を示す。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_e0_c3h8_c2h6.png}
+  \caption{\textbf{E0}（単純 V 字共晶）の 4 パネル 2 次元・3D 相図アトラス：$\mathrm{C_3H_8} + \mathrm{C_2H_6}$、$P = 50\,\mathrm{atm}$（PR-EOS＋VLE）。(a)~共晶点 $Q_1$（$y_2 = 0.326$, $275.64\,\mathrm{K}$）を持つ等圧解離曲線。(b)~$T_{\mathrm{hi}} = 276.50\,\mathrm{K}$ のフガシティ断面（共晶 $\Lw + F$ 回廊で隔てられた軸接続 2 島）。(c)~$T_{\mathrm{lo}} = 273.50\,\mathrm{K}$（$\sI+\sII$ 架橋）と $T_{\mathrm{hi}} = 276.50\,\mathrm{K}$（ピンチオフ）の $(r_1, r_2)$ 組成断面比較。(d)~$\sII/\sI$ 間で大きなゲスト／水比ジャンプ $\Delta r \approx +0.070$ を示す 3D $(z_2, r, T)$ 安定・共存体積。}
+  \label{fig:e0}
+\end{figure}
+
+\subsection{E0（\texorpdfstring{$\mathrm{C_3H_8 + C_2H_6}$}{C3H8 + C2H6}）：大きな充填率ジャンプと \texorpdfstring{$r$}{r} 駆動転移}
+
+$\mathrm{C_3H_8} + \mathrm{C_2H_6}$ 系（図~\ref{fig:e0}）では双方のゲストとも $5^{12}$ 小ケージに入れないため、混合による小ケージ安定化は起こらない。さらに $\mathrm{C_3H_8}$ は $\sI$ に入れず、$\mathrm{C_2H_6}$ は $\sII$ 大ケージで弱く競合するのみである。このため $\Tdiss(y_2)$ は両純成分端から単純 V 字型に減少して共晶点 $Q_1$（$y_2 = 0.326$, $\Teut = 275.64\,\mathrm{K}$）で交差する（Holder--Hand~\cite{holder1982} および Ballard--Sloan~\cite{ballard2001} と整合）。3D 組成空間［図~\ref{fig:e0}(c)--(d)］では、占有が大ケージに限られる結果として $\sII \leftrightarrow \sI$ 共存ブリッジを挟む全ゲスト／水比のジャンプが大きくなる：大ケージのみの $\sII$ が $r_{\sII} \approx 8/136 = 0.0588$ に近いのに対し、$\sI$ は $r_{\sI} \approx 6/46 = 0.1304$ に達し、$\Delta r = r_{\sI} - r_{\sII} \approx +0.070$（$\mathrm{CH_4} + \mathrm{C_2H_6}$~\cite{matsumoto2026} の 1 桁以上大きい）かつ幅広い組成ジャンプ（$z_2: 0.09 \leftrightarrow 0.999$）を示す。等温共存曲線に沿う Gibbs--Duhem 関係式（$\mathrm{d}\Phi_H = -\mathbf{r}^H \cdot \mathrm{d}\boldsymbol{\mu}$）によれば、全体のゲスト化学ポテンシャルが増加するほど全ゲスト充填量 $r$ の大きい相が有利になる~\cite{matsumoto2026}。この大きな $\Delta r$ により、高ゲスト充填側では $\sI$、低ゲスト充填側では $\sII$ が強く有利になる。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_e1_co2_c3h8.png}
+  \caption{\textbf{E1}（単峰共晶）の 4 パネル 2 次元・3D 相図アトラス：$\mathrm{CO_2} + \mathrm{C_3H_8}$、$P = 50\,\mathrm{atm}$（PR-EOS＋VLE）。(a)~共晶点 $Q_1$（$y_2 = 0.060$, $284.00\,\mathrm{K}$）と純 $\mathrm{CO_2}$ より $+4.0\,\mathrm{K}$ 高い $\sII$ 共沸ドーム（頂点 $288.80\,\mathrm{K}$）。(b)~$T_{\mathrm{hi}} = 286.20\,\mathrm{K}$ のフガシティ断面（単一の孤立 $\sII$ 浮遊レンズ）。(c)~$T_{\mathrm{lo}} = 281.50\,\mathrm{K}$（架橋）と $T_{\mathrm{hi}} = 286.20\,\mathrm{K}$（孤立 $\sII$ 島）の $(r_1, r_2)$ 断面比較。(d)~共晶鞍部の上に位置する 3D $(z_2, r, T)$ 浮遊 $\sII$ ドーム。}
+  \label{fig:e1}
+\end{figure}
+
+\subsection{E1（\texorpdfstring{$\mathrm{CO_2 + C_3H_8}$}{CO2 + C3H8}）：単一の孤立浮遊島}
+
+$50\,\mathrm{atm}$ における $\mathrm{CO_2} + \mathrm{C_3H_8}$ 系（図~\ref{fig:e1}）では、$\mathrm{C_3H_8}$ が $\sI$ に入れない。そのため低 $\mathrm{C_3H_8}$ 組成域では $\mathrm{C_3H_8}$ の添加が $\mathrm{CO_2}$ を希釈し、$\Tdiss$ を共晶点 $Q_1$（$y_2 = 0.060$, $284.00\,\mathrm{K}$）まで減少させる。$y_2 > 0.060$ では、$\mathrm{C_3H_8}$ が $\sII$ の $5^{12}6^4$ 大ケージ、$\mathrm{CO_2}$ が $5^{12}$ 小ケージを占有する棲み分けにより $\sII$ の解離温度が $288.80\,\mathrm{K}$（純 $\mathrm{CO_2}$ より $+4.0\,\mathrm{K}$、純 $\mathrm{C_3H_8}$ より $+11.5\,\mathrm{K}$ 高温）まで上昇する。$\mathrm{C_3H_8}$ は $\sI$ から完全に排除されるため $\sI$ 側には第 2 ピークができず、\textbf{E1} がこのサイズ組合せの本質的上限となる。$284.84$--$288.80\,\mathrm{K}$ の範囲［例：$T_{\mathrm{hi}} = 286.20\,\mathrm{K}$、図~\ref{fig:e1}(b)--(c)］では、水和物はハイドレート非存在の $\Lw + F$ 領域に囲まれた単一の孤立 $\sII$ 島としてのみ存在する。
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_ep_ch4_cf4.png}
+  \caption{\textbf{EP}（ハイブリッド再突入）の 4 パネル 2 次元・3D 相図アトラス：$\mathrm{CH_4} + \mathrm{CF_4}$、$P = 50\,\mathrm{atm}$（超臨界・VLE なし、Kunita ら~\cite{kunita2007} と整合）。(a)~高温共晶点 $Q_1$（$y_2 = 0.006$, $279.75\,\mathrm{K}$）、浮遊 $\sII$ 極大（$280.53\,\mathrm{K}$）、および低温包晶再突入点 $Q_2$（$y_2 = 0.975$, $240.37\,\mathrm{K}$）。(b)~$T_{\mathrm{hi}} = 280.15\,\mathrm{K}$ のフガシティ断面（孤立 $\sII$ 浮遊島）。(c)~$T_{\mathrm{lo}} = 235.0\,\mathrm{K}$（低温 $\sII+\sI$ 共存ブリッジ）と $T_{\mathrm{hi}} = 280.15\,\mathrm{K}$（高温浮遊 $\sII$ 島）の $(r_1, r_2)$ 断面比較。(d)~$\Lw$・$\Ih$ 両領域にわたる 3D $(z_2, r, T)$ 安定体積。}
+  \label{fig:ep}
+\end{figure}
+
+\subsection{EP（\texorpdfstring{$\mathrm{CH_4 + CF_4}$}{CH4 + CF4}）：超臨界ハイブリッド再突入挙動}
+
+図~\ref{fig:ep} に $50\,\mathrm{atm}$ における $\mathrm{CH_4} + \mathrm{CF_4}$ 系（\textbf{EP}）を示す。両ゲストとも $228\,\mathrm{K}$ 以上で超臨界であり全温度域にわたり VLE 凝縮が一切起こらないため、\textbf{EP} が純粋な多ケージ占有効果であることが確認できる。Kunita ら~\cite{kunita2007} の Raman 分光および相平衡測定と整合して、両純成分は $\sI$ である一方、中間組成では $\sII$ が安定化する。しかし \textbf{PP}（$\mathrm{CH_4} + \mathrm{C_2H_6}$）と異なり、低 $\mathrm{CF_4}$ 組成域では $\mathrm{CF_4}$ の添加が $\sI$ メタンハイドレートを不安定化して共晶点 $Q_1$（$y_2 = 0.006$, $279.75\,\mathrm{K}$）を生む。$279.80\,\mathrm{K}$ から $280.53\,\mathrm{K}$ のあいだでは $\sII$ が孤立した浮遊島として離脱する［図~\ref{fig:ep}(b)］一方、$235\,\mathrm{K}$ では包晶再突入点 $Q_2$（$y_2 = 0.975$, $240.37\,\mathrm{K}$）を下回り、連続的な共存ブリッジを介して $\mathrm{CF_4}$ リッチ $\sI$ と接続する［図~\ref{fig:ep}(c)--(d)］。
+
+\subsection{単一二元系における圧力掃引に伴うトポロジー遷移}
+\label{sec:pressure}
+
+6 大分類は固定圧の解離曲線 $\Tdiss(y_2; P)$（または固定温の $P_{\mathrm{diss}}(y_2; T)$）の形状分類であるため、\emph{同一の}二元系でも圧力 $P$ を変えると、曲線形状が類型のあいだを連続的に遷移する。図~\ref{fig:pressure} に代表的な 3 つの遷移経路を示す：
+\begin{enumerate}
+  \item \textbf{共沸ドームの出現（$\mathbf{P} \to \mathbf{E0} \to \mathbf{E1}$, $\mathrm{CO_2 + C_3H_8}$, 図~\ref{fig:pressure}(a)）：} 低圧（$0.5\,\mathrm{atm}$）ではケージ占有率が低く単調交差（\textbf{P}）だが、$1\,\mathrm{atm}$ で共晶谷が開き（\textbf{E0}）、$2\,\mathrm{atm}$ 以上では $\mathrm{C_3H_8}$ による大ケージ飽和のうえで $\mathrm{CO_2}$ の小ケージ占有が希釈損を上回り、$\sII$ 共沸ドームが生じる（\textbf{E1}）。
+  \item \textbf{過渡的な浮遊ドーム窓（$\mathbf{E0} \to \mathbf{E1} \to \mathbf{P}$, $\mathrm{C_3H_8 + C_2H_4}$, 図~\ref{fig:pressure}(b)）：} $10$--$50\,\mathrm{atm}$ では単純 V 字共晶（\textbf{E0}）、$100\,\mathrm{atm}$ 付近で $\mathrm{C_2H_4}$ の小ケージ占有により $\sII$ ドームが生じる（\textbf{E1}）。より高圧（$250\,\mathrm{atm}$）では $\sII$ の安定化が増大して共晶谷が消失し、単調包晶（\textbf{P}）へ戻る。
+  \item \textbf{\textbf{E2} 二孤立島窓の圧力依存性（$\mathrm{C_2H_6 + Kr}$, 図~\ref{fig:pressure}(c)）：} PR-EOS＋VLE 下で $5$--$15\,\mathrm{atm}$ にわたり $\sI$ ピーク（$y_{\mathrm{Kr}} \to 1/4$）と $\sII$ ピーク（$y_{\mathrm{Kr}} \to 2/3$）の双峰が維持される。二孤立島同時出現の温度幅は中圧域で最も広く（$5\,\mathrm{atm}$ で $0.30\,\mathrm{K}$、$7\,\mathrm{atm}$ で $0.29\,\mathrm{K}$）、$15\,\mathrm{atm}$ では $\sII$ 枝が $\sI$ ドームに対して上昇するため $0.07\,\mathrm{K}$ へ狭まる。
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_pressure_transitions.png}
+  \caption{単一二元系における圧力掃引に伴うトポロジー遷移（3 殻 Kihara モデル；青 $\sI$, 橙 $\sII$, 黒丸は構造転移点）。(a)~$\mathrm{CO_2 + C_3H_8}$（$273.15\,\mathrm{K}$, 理想気体）：$\mathbf{P} \to \mathbf{E0} \to \mathbf{E1}$。(b)~$\mathrm{C_3H_8 + C_2H_4}$（$273.15\,\mathrm{K}$, 理想気体）：$\mathbf{E0} \to \mathbf{E1} \to \mathbf{P}$。(c)~$\mathrm{C_2H_6 + Kr}$（PR-EOS＋VLE）の $5, 7, 15\,\mathrm{atm}$ における $\Tdiss(y_{\mathrm{Kr}}) - \Tdiss(\text{純 }\mathrm{C_2H_6})$。双峰がケージ比漸近線 $1/4$（$\sI$）と $2/3$（$\sII$）へ近づき、$5$--$7\,\mathrm{atm}$ が二孤立島観測の最適窓であることを示す。}
+  \label{fig:pressure}
+\end{figure}
+
+\section{考察と結論}
+\label{sec:discussion}
+
+\subsection{実在流体の非理想性およびゲスト液化に対する頑健性}
+
+定理~\ref{thm:slope_mono} は $\Phi_H(\alpha)$ の厳密凸性を前提としており、これは理想気体で厳密に、また単相超臨界流体でも局所的に成立する。一方、ゲスト液化が生じる場合、$(f_1, f_2)$ 平面上の平衡流体曲線 $\CF(T, P)$ は極角 $\theta_{\mathrm{VLE}}$ の VLE ピンチ点 $(f_1^{\mathrm{VLE}}, f_2^{\mathrm{VLE}})$ に内向きの角を持つ。表~\ref{tab:taxonomy} の理想気体列と PR-EOS＋VLE 列の比較から、次の 2 つの物理的性質が明らかになる：
+\begin{enumerate}
+  \item \textbf{交差分類の保存：} ゲスト液化が生じる場合でも、傾き単調性不等式~\eqref{eq:slope_chain} および 6 大分類（\textbf{P}, \textbf{PP}, \textbf{E0}, \textbf{E1}, \textbf{E2}, \textbf{EP}）は実在流体 1,872 条件のすべてで保存される。
+  \item \textbf{VLE プラトーとピンチ角の微小極小：} ゲスト凝縮は 2 相 $V + \LHC$ タイラインに沿ってフガシティを固定するため、内部共沸ドームの頂部を水平プラトーに平坦化する（$\mathrm{CH_4 + C_3H_8}$~\cite{matsumoto2026}）。また $\theta_{\mathrm{VLE}}$ 直近の液相側に微小な二次極小（$\sim 10^{-4}$--$10^{-3}\,\mathrm{kJ/mol}$）を付随させることがあるが、$\sI/\sII$ 構造転移のトポロジー自体は変化しない。
+\end{enumerate}
+
+\subsection{二孤立島の直接実験検証に向けて}
+
+Maekawa~\cite{maekawa2006} による $273.5$ および $276.5\,\mathrm{K}$ の等温 $P$--$y$ 測定は、$\mathrm{Kr + C_2H_6}$（\textbf{E2}）の W 字型二重共沸曲線を実験的に確立している。$276.5\,\mathrm{K}$ では実測の $\sII$ 極小圧（$0.708\,\mathrm{MPa}$）が純 $\mathrm{C_2H_6}$ の解離圧（$0.699\,\mathrm{MPa}$）をわずかに上回るため、$0.72$--$0.74\,\mathrm{MPa}$・$276.5\,\mathrm{K}$ の等圧断面では、$\Lw + V$ 領域で隔てられた「孤立 $\sII$ 島＋軸接続 $\sI$ 領域」が生じる。本研究の計算は、$(P, T)$ を $5$--$7\,\mathrm{atm}$（$0.51$--$0.71\,\mathrm{MPa}$）・$274$--$278\,\mathrm{K}$ の範囲に調整することで、純 $\mathrm{C_2H_6}$ 解離温度より高温側に幅約 $0.25$--$0.30\,\mathrm{K}$ の窓が開き、$\sI$（$z_{\mathrm{Kr}} \approx 0.20$）と $\sII$（$z_{\mathrm{Kr}} \approx 0.64$）の\emph{双方}が切り離された孤立島として同時に存在することを予測する。一定圧 $P \approx 0.6$--$0.7\,\mathrm{MPa}$・一定温 $T \approx 276$--$277.5\,\mathrm{K}$（温度制御 $\pm 0.05\,\mathrm{K}$）で供給ガス組成 $y_{\mathrm{Kr}}$ を掃引する in situ Raman 分光または粉末 X 線回折により、$\Lw + V \to \sI \to \Lw + V \to \sII \to \Lw + V$ の相配列を直接観測できると期待される。
+
+\subsection{結論}
+
+本研究では、二元包接水和物における $\sI/\sII$ 構造転移の完全な数学的・3D 熱力学分類を確立した：
+\begin{enumerate}
+  \item vdWP グランドポテンシャルの厳密凸性のみから傾き単調性定理（$s_1^+ < s_1^- < \dots < s_k^+ < s_k^-$）を導き、共晶型の谷は高々 1 個（$\mathbf{EE}$ は厳密に不可能）であることを証明するとともに、物理的な二元 $\sI/\sII$ 転移（$k \in \{1, 2\}$）を 6 大分類（\textbf{P}, \textbf{PP}, \textbf{E0}, \textbf{E1}, \textbf{E2}, \textbf{EP}）と厳密 10 細分類へ完全に分類した。
+  \item 非極性 3 殻 Kihara モデルによる全 3,744 条件の網羅検証により、理想気体および PR-EOS＋VLE の双方で定理違反 0 件を確認した。
+  \item 共晶系 4 類型の 3D 非化学量論 $(z_2, r, T)$ 相図を構築し、共晶ピンチオフ（大きな $\Delta r \approx 0.070$ を伴う \textbf{E0}）、単一孤立浮遊島（\textbf{E1}）、共晶--包晶ハイブリッド再突入（\textbf{EP}）、および異なる構造の同時二孤立島（\textbf{E2}）を明らかにした。
+  \item Maekawa~\cite{maekawa2006} による $\mathrm{Kr + C_2H_6}$ 二重共沸の発見を本枠組みで再解析し、二成分フィッティングなしでの実験再現と、小ケージ比 $1/4$（$\sI$）・$2/3$（$\sII$）に根ざした 3D 双峰トポロジーを解明した。
+\end{enumerate}
+3 成分以上（$N \ge 3$）の多成分ゲスト系への拡張および方向付き添加剤設計指針については、別報にて報告する。
+
+\section*{データおよびコードの公開}
+
+共晶ピンチオフ・孤立島抽出拡張を含む全熱力学ソルバーはオープンソース Python ライブラリ \texttt{vdwp}（\url{https://github.com/vitroid/vdwp}）に実装されており、本稿の全解析・検証・作図スクリプトは対応リポジトリ \texttt{M2026B}（\url{https://github.com/vitroid/M2026B}）にて公開される。
+
+\section*{謝辞および生成 AI 利用の宣言}
+
+本研究は JSPS 科研費（24K22187）、JSPS 地域中核・特色ある研究大学強化促進事業（J-PEAKS, JPJS00420230010）、および岡崎共通研究施設 計算科学研究センター（課題番号 26-IMS-C031）の支援を受けた。混合ガス包接水和物の熱力学について有益な議論をいただいた田中秀樹氏・矢ヶ崎琢磨氏ならびに関係各位に感謝する。本論文の作成にあたり、著者はソフトウェア開発、数値検証スクリプト作成、文献照合および草稿執筆において AI アシスタント（Google Gemini）と協働した。物理定式化および分類体系の着想、全解析の指揮、ならびにすべての定理・数値結果・図表・引用の独立検証は著者が行い、本稿の科学的内容に対する全責任は著者が負う。
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

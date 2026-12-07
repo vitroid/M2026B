@@ -1,0 +1,387 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xcolor}
+\usepackage{microtype}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\kB}{k_{\mathrm{B}}}
+\newcommand{\Tice}{T_{\mathrm{ice}}}
+\newcommand{\Tdiss}{T_{\mathrm{diss}}}
+\newcommand{\Teut}{T_{\mathrm{eut}}}
+\newcommand{\Lw}{L_w}
+\newcommand{\Ih}{I_h}
+\newcommand{\LHC}{L_{\mathrm{HC}}}
+\newcommand{\CF}{\mathcal{C}_F}
+\newcommand{\DF}{\mathcal{D}_F}
+\newcommand{\sI}{\mathrm{sI}}
+\newcommand{\sII}{\mathrm{sII}}
+
+\title{\textbf{Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams: Eutectic Pinch-Off, Floating Stability Islands, and Re-Entrant Coexistence}}
+
+\author{Masakazu Matsumoto\thanks{Email: \texttt{vitroid@gmail.com}}\\
+\small Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan}
+
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Binary mixed-gas clathrate hydrates exhibit diverse structural transitions between cubic structures~I and~II, including re-entrant sequences, eutectic-like destabilization, and single or double hydrate azeotropes. Whether these behaviors exhaust a finite set of phase-diagram topologies, and how they appear in three-dimensional non-stoichiometric phase space, has remained unclear. We show that the strict convexity of the van der Waals--Platteeuw grand potential enforces a strict ordering of slopes across all structural transitions. Consequently, at most one eutectic-like valley and at most two azeotropic stability peaks can occur, confining all physical binary transitions to six topological families (two peritectic-like and four eutectic-like) that remain robust under a real-fluid equation of state with vapor--liquid equilibrium. Three-dimensional non-stoichiometric phase diagrams of the eutectic families reveal pinch-off and detached stability islands, including regimes above the pure-component dissociation temperatures where two isolated islands of different crystal structures exist simultaneously in a hydrate-free fluid.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Clathrate hydrates are non-stoichiometric crystalline inclusion compounds in which hydrogen-bonded water cages enclose small guest molecules~\cite{vdwp1959,sloan2008}. When two guest species compete for the polyhedral cavities of cubic structure~I ($\sI$, which contains two $5^{12}$ small cages and six $5^{12}6^2$ large cages per $46\,\mathrm{H_2O}$) and cubic structure~II ($\sII$, which contains sixteen $5^{12}$ small cages and eight $5^{12}6^4$ large cages per $136\,\mathrm{H_2O}$), the three-phase dissociation boundary ($W + H + F$) displays a wide variety of composition-dependent behaviors. Here, $W \in \{\Ih, \Lw\}$ denotes the stable pure water phase (hexagonal ice $\Ih$ or liquid water $\Lw$), $H \in \{\sI, \sII\}$ denotes the hydrate crystal structure, and $F$ denotes the equilibrium guest fluid phase.
+
+Over the past seven decades, experimental and theoretical studies have reported several seemingly unrelated binary $\sI/\sII$ phase behaviors:
+\begin{enumerate}
+  \item \textbf{Monotonic and re-entrant peritectic-like transitions:} In $\mathrm{CH_4} + \mathrm{C_3H_8}$, adding a small amount of propane causes a single monotonic transition from $\sI$ to $\sII$~\cite{holder1982,ballard2001,sloan2008}. In $\mathrm{CH_4} + \mathrm{C_2H_6}$, by contrast, mixtures of two pure $\sI$ formers undergo a well-known re-entrant $\sI \to \sII \to \sI$ sequence~\cite{hendriks1996,subramanian2000a,subramanian2000b,ballard2000b,koyama2005}.
+  \item \textbf{Eutectic-like dissociation-pressure maxima:} In $\mathrm{C_2H_6} + \mathrm{C_3H_8}$, mixing destabilizes both pure hydrates and produces a sharp eutectic-like pressure maximum (equivalently, a minimum in the isobaric dissociation temperature) at the $\sII/\sI$ crossover~\cite{holder1982,ballard2001}.
+  \item \textbf{Single hydrate azeotropes:} Starting with Platteeuw and van der Waals for $\mathrm{H_2S} + \mathrm{C_3H_8}$~\cite{platteeuw1959} and systematized by Holder, Manganiello, and Thakore~\cite{holder1982b,thakore1987}, mixed hydrates can form at lower pressures (higher temperatures) than either pure component because large and small guests occupy different cage types selectively. Isothermal dissociation-pressure minima have been observed both within a single crystal structure (for example, $\mathrm{CH_4} + \mathrm{C_2H_4}$~\cite{sugahara2003}) and alongside a structural transition (for example, $\mathrm{Xe} + \mathrm{C_3H_8}$, Ref.~\cite{maekawa2006}, Fig.~2).
+  \item \textbf{Double hydrate azeotropes separated by a structural cusp:} In an important experimental study of binary mixtures of hydrocarbons and noble gases, Maekawa~\cite{maekawa2006} discovered that $\mathrm{Kr} + \mathrm{C_2H_6}$ exhibits \emph{two} distinct hydrate azeotropes (one in $\sII$ near guest mole fraction $y_{\mathrm{C_2H_6}} \approx 0.4$ and a second in $\sI$ near $y_{\mathrm{C_2H_6}} \approx 0.9$) separated by a sharp $\sII/\sI$ structural-transition pressure maximum near $y_{\mathrm{C_2H_6}} \approx 0.6$ (Ref.~\cite{maekawa2006}, Fig.~6 and Table~5). In contrast, Maekawa detected no structural transition in $\mathrm{Ar} + \mathrm{C_2H_6}$ over his measured composition range ($y_{\mathrm{C_2H_6}} \ge 0.407$). Anderson~\cite{anderson2007} subsequently explained this result using cell-potential predictions that place a monotonic $\sII \to \sI$ transition at lower ethane fractions ($y_{\mathrm{C_2H_6}} \approx 0.32$).
+  \item \textbf{Hybrid re-entrant transitions with a destabilizing valley:} In $\mathrm{CH_4} + \mathrm{CF_4}$, Kunita, Makino, Sugahara, and Ohgaki~\cite{kunita2007} demonstrated via Raman spectroscopy and phase-equilibrium measurements a composition-driven $\sI \to \sII \to \sI$ transition between two pure $\sI$ formers whose transition at low $\mathrm{CF_4}$ mole fraction behaves qualitatively differently from that of $\mathrm{CH_4} + \mathrm{C_2H_6}$.
+\end{enumerate}
+
+In our preceding study~\cite{matsumoto2026} (hereafter Paper~I), we developed a grand-potential formulation of multicomponent van der Waals--Platteeuw (vdWP) theory in effective guest fugacity space $(f_1, f_2)$. That model combines the Peng--Robinson equation of state (PR-EOS) with a convex-hull treatment of vapor--liquid equilibrium (VLE) and switches automatically between $\Ih$ and $\Lw$ across the ice melting temperature $\Tice(P)$. Building on the non-stoichiometric framework of Tanaka, Yagasaki, and Matsumoto~\cite{tanaka2018a,tanaka2018b,tanaka2023a,yagasaki2026}, Paper~I constructed full three-dimensional (3D) isobaric phase diagrams in $(z_2, r, T)$ space, where $z_2$ is the mole fraction of guest~2 in the hydrate, $r$ is the total guest-to-water molar ratio, and $T$ is temperature. Paper~I examined $\mathrm{CH_4} + \mathrm{C_3H_8}$ and $\mathrm{CH_4} + \mathrm{C_2H_6}$, both of which are \emph{peritectic-like}: their three-phase dissociation temperature curves $\Tdiss(y_2)$ contain no eutectic valley, so the $\sI$ and $\sII$ stability regions remain in continuous contact across every structural transition without an intervening hydrate-free ($W + F$) region.
+
+Two fundamental questions remain open:
+\begin{enumerate}
+  \item \textbf{Topological completeness:} Within vdWP thermodynamics, what is the complete list of phase-transition topologies that a binary $\sI/\sII$ clathrate hydrate can exhibit? Can a binary hydrate ever show two eutectic valleys, three stability peaks, or other crossing patterns that have not yet been observed?
+  \item \textbf{3D non-stoichiometric geometry of eutectic and azeotropic systems:} When a dissociation curve possesses a eutectic valley and one or two azeotropic domes (as in $\mathrm{C_2H_6} + \mathrm{C_3H_8}$, $\mathrm{CO_2} + \mathrm{C_3H_8}$, $\mathrm{CH_4} + \mathrm{CF_4}$, and Maekawa's double-azeotrope $\mathrm{Kr} + \mathrm{C_2H_6}$ system), how do the hydrate stability domains behave in 3D $(z_2, r, T)$ space? Specifically, how do these domains pinch off, detach from the pure-component axes as isolated ``floating islands,'' and merge across $\sI + \sII$ coexistence bridges?
+\end{enumerate}
+
+The remainder of this paper addresses both questions. Section~\ref{sec:theory} summarizes the thermodynamic model and proves a \emph{Slope-Monotonicity Theorem} from which the complete topological classification into six families and ten fine subtypes follows directly. Section~\ref{sec:atlas} compares all six families side by side in the same thermodynamic model. Section~\ref{sec:maekawa} analyzes Maekawa's $\mathrm{Kr} + \mathrm{C_2H_6}$ system quantitatively and constructs its 3D twin-floating-island phase diagram. Section~\ref{sec:deepdive} presents the 3D atlases of the remaining eutectic families together with pressure-driven topological transitions within single binary pairs. Finally, Section~\ref{sec:discussion} discusses real-fluid VLE effects, experimental conditions for observing twin floating islands, and concluding remarks.
+
+\section{Thermodynamic Model and Exact Topological Classification}
+\label{sec:theory}
+
+\subsection{Grand-Potential Framework and Guest Parameter Catalog}
+\label{sec:model}
+
+We use the multicomponent grand-potential formulation of Paper~I~\cite{matsumoto2026}. Consider a hydrate crystal structure $H \in \{\sI, \sII\}$ that has $\nu_{H, i} = N_i^H / N_w^H$ cages of type $i$ per water molecule ($\nu_{\sI, 12} = 2/46$, $\nu_{\sI, 14} = 6/46$; $\nu_{\sII, 12} = 16/136$, $\nu_{\sII, 16} = 8/136$). At fixed temperature $T$, pressure $P$, and guest fugacity vector $\mathbf{f} = (f_1, f_2) \in \mathbb{R}_{\ge 0}^2$, the chemical potential of water in structure $H$ relative to the stable pure water phase $W \in \{\Ih, \Lw\}$ is
+\begin{equation}
+  \begin{aligned}
+    \Phi_H(T, P, \mathbf{f})
+    &\equiv \mu_w^H(T, P, \mathbf{f}) - \mu_w^W(T, P) \\
+    &= \Delta\mu_w^{\beta_H - W}(T, P)
+      - RT \sum_{i \in H} \nu_{H, i} \ln\!\Bigl[1 + C_{i,1}^H(T)\, f_1 + C_{i,2}^H(T)\, f_2\Bigr],
+  \end{aligned}
+  \label{eq:phi_def}
+\end{equation}
+where $R$ is the molar gas constant, $\Delta\mu_w^{\beta_H - W}(T, P) = \mu_w^{\beta, H}(T, P) - \mu_w^W(T, P)$ is the chemical potential difference between the hypothetical empty hydrate lattice $\beta_H$ and the stable pure water phase $W$ (which switches between $\Ih$ and $\Lw$ across $\Tice(P)$), and $C_{i,k}^H(T)$ is the Langmuir constant of guest $k$ in cage $i$ of structure $H$. By Legendre duality, the equilibrium loading vector $\mathbf{r}^H = (r_1^H, r_2^H)$ of guests per water molecule satisfies $\mathbf{r}^H = -\nabla_{\boldsymbol{\mu}} \Phi_H$, where $\boldsymbol{\mu} = (\mu_1, \mu_2)$ is the guest chemical potential vector. From $\mathbf{r}^H$, the total guest-to-water molar ratio is $r = r_1^H + r_2^H$ and the hydrate mole fraction of guest~2 is $z_2 = r_2^H / r$.
+
+In the $(f_1, f_2)$ fugacity plane, structure $H$ is thermodynamically stable against both the pure water phase $W$ and the competing structure $\bar{H}$ wherever
+\begin{equation}
+  \Phi_H(T, P, \mathbf{f}) \le 0, \qquad
+  \Phi_H(T, P, \mathbf{f}) \le \Phi_{\bar{H}}(T, P, \mathbf{f}), \qquad
+  \mathbf{f} \in \DF(T, P).
+  \label{eq:stability_ineq}
+\end{equation}
+Here, $\DF(T, P)$ is the accessible convex region bounded by the equilibrium guest-fluid curve $\CF(T, P)$. To construct $\CF(T, P)$ at fixed $(T, P)$, we evaluate the Gibbs energy of the binary guest mixture with the PR-EOS~\cite{peng1976} and take its lower convex hull over composition; the resulting equilibrium fluid state (vapor $V$, condensed guest-rich liquid $\LHC$, or a two-phase $V + \LHC$ tie-line) maps directly to the fugacity boundary $\CF(T, P)$~\cite{matsumoto2026}. Along any polar ray $\mathbf{f} = s\,(\cos\theta, \sin\theta)$, the water-rich boundary $s_W(\theta)$ is the root of $\min\{\Phi_{\sI}, \Phi_{\sII}\} = 0$, whereas the fluid-rich boundary is the point $s_F(\theta)$ on $\CF$. A single-phase hydrate is stable along ray $\theta$ if and only if $s_W(\theta) \le s_F(\theta)$. When $s_W(\theta) > s_F(\theta)$ across an intermediate range of $\theta$, the hydrate region splits into disconnected islands separated by a hydrate-free $W + F$ corridor, which is the geometric signature of a eutectic valley above its eutectic temperature $\Teut$.
+
+All quantitative calculations use the three-shell crystallographic Kihara model of Paper~I without fitting any binary interaction parameters. In this model, the Langmuir constants $C_{i,k}^H(T)$ are computed by integrating the spherically averaged Kihara guest--water potential over the first three oxygen coordination shells around each cage center of $\sI$ and $\sII$ (using crystal coordinates generated by \textsc{GenIce}~\cite{matsumoto2018genice}), and the empty-hydrate free-energy difference between $\sII$ and $\sI$ is set to $0.0811\,\mathrm{kJ/mol}$, which was determined for the TIP4P/Ice water model~\cite{matsumoto2022}. We combine this hydrate model with PR-EOS + VLE for the fluid phase and assume pure, immiscible water (water activity $a_w = 1$). To keep the approximation $a_w = 1$ physically consistent, we restrict our guest catalog to 13 non-polar or sparingly soluble species: $\mathrm{Ar}$, $\mathrm{O_2}$, $\mathrm{N_2}$, $\mathrm{Kr}$, $\mathrm{CH_4}$, $\mathrm{Xe}$, $\mathrm{C_2H_4}$, $\mathrm{CO_2}$, $\mathrm{CF_4}$, $\mathrm{C_2H_6}$, $\mathrm{C_3H_8}$, $i\text{-}\mathrm{C_4H_{10}}$, and $n\text{-}\mathrm{C_4H_{10}}$ (excluding water-miscible polar formers such as tetrahydrofuran or $\mathrm{H_2S}$). Kihara parameters for hydrocarbons, $\mathrm{CO_2}$, $\mathrm{N_2}$, and $\mathrm{Xe}$ are taken unmodified from Sloan and Koh~\cite{sloan2008} and Ballard and Sloan~\cite{ballard2002}. Standard literature tables list only one-shell Parrish--Prausnitz~\cite{parrish1972} parameters for $\mathrm{Ar}$ and $\mathrm{Kr}$, which overestimate three-shell binding by a factor of $\sim 2.5$. For $\mathrm{Ar}$ and $\mathrm{Kr}$, we therefore retain the Parrish--Prausnitz core radii ($a$) and diameters ($\sigma$) and calibrate only their three-shell well depths $\varepsilon/\kB$ (where $\kB$ is the Boltzmann constant) to a single pure-component dissociation pressure: $P_{\mathrm{diss}}(\mathrm{Ar}, 273.5\,\mathrm{K}) = 9.50\,\mathrm{MPa}$~\cite{marshall1964,saito1965} ($\varepsilon/\kB = 155.649\,\mathrm{K}$) and $P_{\mathrm{diss}}(\mathrm{Kr}, 273.15\,\mathrm{K}) = 1.45\,\mathrm{MPa}$~\cite{barrer1967,holder1980} ($\varepsilon/\kB = 181.480\,\mathrm{K}$). No binary mixture data are fitted.
+
+To resolve eutectic pinch-off, narrow floating islands, and low-temperature coexistence curves numerically, we added three refinements to the open-source \texttt{vdwp} solver~\cite{matsumoto2026}: (i) logarithmic mesh refinement near both $y_2 \to 0$ and $y_2 \to 1$ when computing three-phase dissociation curves; (ii) root-finding of $\min\{\Phi_{\sI}, \Phi_{\sII}\} = 0$ along $\CF$ to locate exact island-detachment angles, combined with local angular refinement inside narrow islands; and (iii) predictor--corrector tracing of $\sI + \sII$ coexistence curves with nearest-angle pairing between the water-side ($W + \sI + \sII$) and fluid-side ($\sI + \sII + F$) transition points, which remains accurate even when the two boundaries have different numbers of crossings.
+
+\subsection{The Slope-Monotonicity Theorem and Complete Classification}
+\label{sec:theorem}
+
+Consider an ideal binary gas mixture of guest~2 mole fraction $\alpha \in [0, 1]$ at fixed $(T, P)$, so that $f_1(\alpha) = P(1 - \alpha)$ and $f_2(\alpha) = P\alpha$. Substituting these fugacities into Eq.~\eqref{eq:phi_def} yields two smooth functions $\Phi_{\sI}(\alpha)$ and $\Phi_{\sII}(\alpha)$ on $[0, 1]$, with lower envelope
+\begin{equation}
+  D(\alpha) = \min\!\bigl\{\Phi_{\sI}(\alpha),\, \Phi_{\sII}(\alpha)\bigr\}.
+  \label{eq:envelope}
+\end{equation}
+A lower value of $D(\alpha)$ corresponds to higher thermodynamic stability, which translates to a higher isobaric dissociation temperature $\Tdiss(y_2)$ or a lower isothermal dissociation pressure $P_{\mathrm{diss}}(y_2)$. Defining $u_{H, i}(\alpha) = 1 + P[(1 - \alpha) C_{i,1}^H + \alpha C_{i,2}^H] > 0$ with constant derivative $u_{H, i}' = P(C_{i,2}^H - C_{i,1}^H)$, differentiating Eq.~\eqref{eq:phi_def} twice with respect to $\alpha$ gives
+\begin{equation}
+  \Phi_H''(\alpha) = RT \sum_{i \in H} \nu_{H, i} \left(\frac{u_{H, i}'}{u_{H, i}(\alpha)}\right)^2 > 0
+  \label{eq:strict_convex}
+\end{equation}
+whenever $C_{i,1}^H \ne C_{i,2}^H$ for at least one cage type $i$. Both $\Phi_{\sI}$ and $\Phi_{\sII}$ are therefore strictly convex on $[0, 1]$. As a result, each single-structure branch has at most one interior minimum (a stability peak, or hydrate azeotrope) and no interior maximum.
+
+Let $0 < \alpha_1 < \alpha_2 < \dots < \alpha_k < 1$ denote all transverse structural transitions where $\Phi_{\sI}(\alpha_j) = \Phi_{\sII}(\alpha_j)$ and the more stable structure changes across $\alpha_j$. At each crossing $\alpha_j$, we define the left-hand and right-hand derivatives of $D(\alpha)$ as
+\begin{equation}
+  s_j^- \equiv D'(\alpha_j^-) = \Phi_{\mathrm{left}}'(\alpha_j), \qquad
+  s_j^+ \equiv D'(\alpha_j^+) = \Phi_{\mathrm{right}}'(\alpha_j).
+\end{equation}
+
+\begin{theorem}[Slope-Monotonicity Theorem]
+\label{thm:slope_mono}
+For any two strictly convex $C^1$ functions $\Phi_{\sI}, \Phi_{\sII}$ on $[0, 1]$, the $2k$ one-sided derivatives at all transverse crossings $\alpha_1 < \dots < \alpha_k$ of $D = \min\{\Phi_{\sI}, \Phi_{\sII}\}$ form a single strictly increasing sequence:
+\begin{equation}
+  s_1^+ < s_1^- < s_2^+ < s_2^- < \cdots < s_k^+ < s_k^-.
+  \label{eq:slope_chain}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+At any transverse crossing $\alpha_j$, taking the minimum requires the outgoing branch to lie below the incoming branch for $\alpha > \alpha_j$, so $s_j^+ < s_j^-$. Between consecutive crossings $\alpha_j$ and $\alpha_{j+1}$, the incoming branch at $\alpha_j$ (with slope $s_j^-$) becomes the less stable branch on $(\alpha_j, \alpha_{j+1})$ and re-emerges as the outgoing branch at $\alpha_{j+1}$ (with slope $s_{j+1}^+$). Because this single branch is strictly convex on $[\alpha_j, \alpha_{j+1}]$, its derivative strictly increases, giving $s_j^- < s_{j+1}^+$. Chaining both inequalities over $j = 1, \dots, k$ yields Eq.~\eqref{eq:slope_chain}.
+\end{proof}
+
+Although its proof requires only two lines, Theorem~\ref{thm:slope_mono} imposes strict global constraints on every binary $\sI/\sII$ phase diagram (Fig.~\ref{fig:theorem}). Each transverse crossing $\alpha_j$ belongs to one of three sign classes according to the position of $0$ relative to $(s_j^+, s_j^-)$:
+\begin{itemize}
+  \item \textbf{Falling peritectic ($\mathbf{P^-}$):} $s_j^+ < s_j^- \le 0$ ($\Tdiss$ increases, then increases more steeply);
+  \item \textbf{Eutectic ($\mathbf{E}$):} $s_j^+ < 0 < s_j^-$ (strict local maximum of $D$, corresponding to a V-shaped minimum or valley in $\Tdiss$);
+  \item \textbf{Rising peritectic ($\mathbf{P^+}$):} $0 \le s_j^+ < s_j^-$ ($\Tdiss$ decreases, then decreases less steeply).
+\end{itemize}
+Because $0$ can fall in at most one gap of the strictly increasing chain~\eqref{eq:slope_chain}, two exact corollaries follow immediately:
+
+\begin{corollary}[At-Most-One-Eutectic Theorem]
+\label{cor:one_eutectic}
+The open intervals $(s_1^+, s_1^-), \dots, (s_k^+, s_k^-)$ are pairwise disjoint. Consequently, $D(\alpha)$ can contain \emph{at most one} eutectic-like crossing $\mathbf{E}$, and the sequence of crossing types is strictly ordered as
+\begin{equation}
+  (\mathbf{P^-})^m \, (\mathbf{E})^{0\text{ or }1} \, (\mathbf{P^+})^n \qquad (m, n \ge 0).
+\end{equation}
+In particular, double-eutectic transitions ($\mathbf{EE}$) and inverted orders ($\mathbf{P^+ P^-}$, $\mathbf{P^+ E}$) are mathematically impossible.
+\end{corollary}
+
+\begin{corollary}[Exact Interior Peak-Count Bounds]
+\label{cor:peaks}
+A single-structure segment contains an interior stability peak (a local minimum of $D$, or hydrate azeotrope) if and only if its left-end slope is negative and its right-end slope is positive. Therefore:
+\begin{enumerate}
+  \item \textbf{Valley-free ($\mathbf{E}$ absent):} $D(\alpha)$ has at most \emph{one} interior peak ($p \le 1$). In particular, an opposite-sign re-entrant sequence $\mathbf{P^- P^+}$ satisfies $s_1^+ < 0 < s_2^-$ and therefore \emph{necessarily} contains exactly one interior peak between $\alpha_1$ and $\alpha_2$ ($p = 1$).
+  \item \textbf{Eutectic-bearing ($\mathbf{E}$ present at $\alpha_j$):} $D(\alpha)$ has at most \emph{two} interior peaks ($p \le 2$), with at most one immediately to the left of $\mathbf{E}$ and at most one immediately to its right. Whenever $\mathbf{E}$ is accompanied by a peritectic crossing ($\mathbf{E P^+}$), the peak between $\alpha_1$ and $\alpha_2$ is guaranteed ($s_1^+ < 0 < s_2^-$), so $p = 0$ ($\mathbf{EP0}$) is impossible and only $p \in \{1, 2\}$ can occur.
+\end{enumerate}
+\end{corollary}
+
+What limits the number of crossings $k$? Because the small $5^{12}$ cage has nearly the same radius in $\sI$ and $\sII$ ($C_{12,g}^{\sI} \approx C_{12,g}^{\sII}$), the difference $h(\alpha) = \Phi_{\sI}(\alpha) - \Phi_{\sII}(\alpha)$ involves only three distinct cage types ($5^{12}$, $5^{12}6^2$, and $5^{12}6^4$). Setting $h'(\alpha) = 0$ therefore produces an equation of at most quadratic degree (at most two turning points, so $k \le 3$ in abstract parameter space). Numerical Monte Carlo sampling over arbitrary positive $C_{i,g}^H$ confirms that $k = 3$ requires an unphysical guest that strongly stabilizes the intermediate $5^{12}6^2$ cage while being excluded from both the small $5^{12}$ cage and the \emph{larger} $5^{12}6^4$ cage. For physical molecules, any guest small enough to enter $5^{12}6^2$ also enters $5^{12}6^4$, which restricts all physical binary $\sI/\sII$ mixtures to $k \in \{0, 1, 2\}$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_theorem_taxonomy.png}
+  \caption{Mathematical foundation and complete classification of binary $\sI/\sII$ clathrate hydrate transitions. (a)~Visual proof of the Slope-Monotonicity Theorem: strict convexity of $\Phi_{\sI}$ and $\Phi_{\sII}$ forces $s_1^+ < s_1^- < s_2^+ < s_2^-$ at consecutive transverse crossings $\alpha_1 < \alpha_2$. (b)~Placement of $0$ along the monotone slope line shows why $\mathbf{EE}$ is forbidden and enumerates all ten mathematically allowed fine subtypes for $k \in \{1, 2\}$ (up to $A \leftrightarrow B$ reversal). Bottom row: canonical isobaric $\Tdiss(y_2)$ schematics of the six headline topological families (\textbf{P}, \textbf{PP}, \textbf{E0}, \textbf{E1}, \textbf{E2}, \textbf{EP}).}
+  \label{fig:theorem}
+\end{figure}
+
+Up to left--right component reversal ($\alpha \leftrightarrow 1 - \alpha$, which exchanges $\mathbf{P^-}$ and $\mathbf{P^+}$), Corollaries~\ref{cor:one_eutectic} and~\ref{cor:peaks} for $k \in \{1, 2\}$ leave \emph{exactly ten} mathematically allowed fine subtypes, which group naturally into \emph{six} headline phase-diagram families:
+\begin{itemize}
+  \item \textbf{Two valley-free peritectic families (Paper~I~\cite{matsumoto2026}):} \textbf{P} (\texttt{P0}, \texttt{P1}) and \textbf{PP} (\texttt{PP0}, \texttt{PP1}, \texttt{P-P+}). Because no eutectic valley occurs, $\sI$ and $\sII$ remain in continuous contact across every structural transition without an intervening $W + F$ region.
+  \item \textbf{Four eutectic-bearing families (this work):} \textbf{E0} ($p = 0$), \textbf{E1} ($p = 1$), \textbf{E2} ($p = 2$), and \textbf{EP} (\texttt{EP1}, \texttt{EP2}). Above $\Teut$, the fluid curve $\CF$ passes inside the water boundary $s_W(\theta)$ around the eutectic angle, dividing the hydrate into disconnected stability islands separated by a hydrate-free $W + F$ region.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\caption{Complete topological classification of binary $\sI/\sII$ phase transitions for $k \in \{1, 2\}$ crossings (up to $A \leftrightarrow B$ reversal), verified across all 78 unordered non-polar three-shell Kihara pairs over $T \in \{233.15, 253.15, 273.15, 285.15\}\,\mathrm{K}$ and $P \in \{1, 5, 10, 25, 50, 100\}\,\mathrm{atm}$ (1,872 ideal-gas and 1,872 PR-EOS + VLE conditions, of which 643 exhibit VLE).}
+\label{tab:taxonomy}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llclrrl}
+\toprule
+Headline & Fine subtype & Peaks & 3D $(z_2, r, T)$ topological & \multicolumn{2}{c}{Census count} & Representative non-polar \\
+family & (canonical) & $p$ & signature & Ideal & PR-EOS & binary systems \\
+\midrule
+\textit{Single} ($k=0$) & \texttt{Single0}, \texttt{Single1} & $0, 1$ & No $\sI/\sII$ transition & 907 & 901$^*$ & $\mathrm{Ar+N_2}$, $\mathrm{CH_4+C_2H_4}$ \\
+\midrule
+\textbf{P} ($k=1$) & \texttt{P0} ($\mathbf{P^+}$) & $0$ & Monotonic crossing, continuous contact & 398 & 383 & $\mathrm{Ar+Xe}$, $\mathrm{Ar+C_2H_6}$ \\
+                   & \texttt{P1} ($\mathbf{P^+}$) & $1$ & 1 outer peak, continuous contact & 144 & 205$^*$ & $\mathrm{CH_4+C_3H_8}$, $\mathrm{CH_4+C_2H_4}$ \\
+\textbf{PP} ($k=2$) & \texttt{PP0} ($\mathbf{P^+P^+}$) & $0$ & Monotonic re-entrant, continuous contact & 11 & 11 & $\mathrm{Xe+CF_4}$ \\
+                    & \texttt{PP1} ($\mathbf{P^+P^+}$) & $1$ & Re-entrant + outer peak & 23 & 20$^*$ & $\mathrm{CH_4+C_2H_6}$~\cite{subramanian2000a,matsumoto2026} \\
+                    & \texttt{P-P+} & $1$ (req.) & Re-entrant + inner dome & 0$^\dagger$ & 0$^\dagger$ & Low-$P$ $\mathrm{CH_4+CF_4}$ (Lennard-Jones) \\
+\midrule
+\textbf{E0} ($k=1$) & \texttt{E0} ($\mathbf{E}$) & $0$ & V-eutectic; 2 axis-anchored islands & 143 & 99 & $\mathrm{C_3H_8+C_2H_6}$~\cite{holder1982,ballard2001} \\
+\textbf{E1} ($k=1$) & \texttt{E1} ($\mathbf{E}$) & $1$ & 1 floating island + eutectic valley & 175 & 156 & $\mathrm{CO_2+C_3H_8}$, $\mathrm{Xe+C_3H_8}$~\cite{maekawa2006} \\
+\textbf{E2} ($k=1$) & \texttt{E2} ($\mathbf{E}$) & $2$ & M-eutectic; \textbf{2 floating islands} & 65 & 69$^*$ & $\mathrm{C_2H_6+Kr}$~\cite{maekawa2006}, $\mathrm{CO_2+Kr}$ \\
+\textbf{EP} ($k=2$) & \texttt{EP1} ($\mathbf{E P^+}$) & $1$ (req.) & Floating $\sII$ + low-$T$ re-entrance & 6 & 8 & $\mathrm{CH_4+CF_4}$~\cite{kunita2007} \\
+                    & \texttt{EP2} ($\mathbf{E P^+}$) & $2$ & 2 peaks + low-$T$ re-entrance & 0$^\dagger$ & 4 & High-$P$ $\mathrm{CH_4+C_2H_6}$ (VLE) \\
+\midrule
+\textit{Forbidden} & \texttt{EE}, \texttt{EP0}, $k \ge 3$ & --- & Strictly excluded by Theorem~\ref{thm:slope_mono} & \textbf{0} & \textbf{0} & None (0 violations) \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+{\footnotesize $^*$Under PR-EOS + VLE, the sharp inward VLE condensation corner at polar angle $\theta_{\mathrm{VLE}}$ can append a minor liquid-side kink adjacent to $\theta_{\mathrm{VLE}}$ (Section~\ref{sec:discussion}); no violations of the crossing taxonomy or of Theorem~\ref{thm:slope_mono} occur across all 1,872 PR-EOS conditions. $^\dagger$\texttt{P-P+} and \texttt{EP2} are allowed by Theorem~\ref{thm:slope_mono} and occur under pure Lennard-Jones potentials, although they do not appear on this 13-guest ideal-gas Kihara grid.}
+\end{table}
+
+Table~\ref{tab:taxonomy} summarizes our exhaustive verification across all 78 unordered pairs of the 13 non-polar guests over four temperatures and six pressures (3,744 total pair-conditions). Under ideal-gas vdWP, every condition falls cleanly into the allowed taxonomy, with \textbf{zero} violations of Theorem~\ref{thm:slope_mono} and \textbf{zero} cases with $k \ge 3$. Even when full PR-EOS non-ideality and convex-hull VLE condensation (present in 643 of the 1,872 real-fluid conditions) are included, \textbf{zero} violations of the At-Most-One-Eutectic Theorem or six-family crossing taxonomy occur.
+
+\section{Unified Six-Family Atlas of Binary sI/sII Phase Diagrams}
+\label{sec:atlas}
+
+Figure~\ref{fig:overview6} compares all six topological families side by side using the same three-shell Kihara and PR-EOS + VLE model (with no binary fitting parameters). The left two columns show the valley-free peritectic families of Paper~I, and the right four columns show the four eutectic-bearing families. Table~\ref{tab:reps} lists the invariant four-phase quadruple points ($Q_1, Q_2$, where $W + \sI + \sII + F$ coexist), stability peaks, and slice temperatures for all six representative systems.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_overview_6classes.png}
+  \caption{Complete six-family comparison of binary $\sI/\sII$ clathrate hydrate phase diagrams in the three-shell Kihara and PR-EOS + VLE model. Left of dashed separator: peritectic-like families (\textbf{P}: $\mathrm{CH_4+C_3H_8}$, \textbf{PP}: $\mathrm{CH_4+C_2H_6}$ at $50\,\mathrm{atm}$, Paper~I~\cite{matsumoto2026}). Right: eutectic-like families (\textbf{E0}: $\mathrm{C_3H_8+C_2H_6}$, \textbf{E1}: $\mathrm{CO_2+C_3H_8}$ at $50\,\mathrm{atm}$, \textbf{E2}: Maekawa's $\mathrm{C_2H_6+Kr}$ at $7\,\mathrm{atm}$, \textbf{EP}: $\mathrm{CH_4+CF_4}$ at $50\,\mathrm{atm}$). Top row: isobaric three-phase dissociation curves $\Tdiss(y_2)$ ($\sI$ blue, $\sII$ orange, metastable extensions dashed, quadruple points as black circles, isothermal slice temperature as crimson dashed line). Bottom row: isothermal fugacity-plane slices $(f_1, f_2)$ showing the fluid boundary $\CF$ (solid black), water boundary $s_W(\theta)$ (dashed green), stable single-phase domains, $\sI+\sII$ coexistence curves (dashed black), and VLE pinch points (red diamonds).}
+  \label{fig:overview6}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Quantitative summary of the six representative binary systems shown in Fig.~\ref{fig:overview6} (three-shell Kihara and PR-EOS + VLE model).}
+\label{tab:reps}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccccl}
+\toprule
+Family & System ($A + B$) & $P$ & Pure $T_A$ / $T_B$ & Quadruple point(s) & Peak(s) & Slice $T$ & Isothermal slice topology \\
+ & & [atm] & [K] & $(y_2,\, T\text{ [K]})$ & $(y_2,\, T\text{ [K]})$ & [K] & in $(f_1, f_2)$ and $(z_2, r)$ \\
+\midrule
+\textbf{P}  & $\mathrm{CH_4+C_3H_8}$ & 50 & 279.80 / 277.34 & $Q_1(3\times 10^{-5},\, 279.80)$ & VLE 299.02 & 278.00 & Continuous $\sI + \sII$ + VLE pinch \\
+\textbf{PP} & $\mathrm{CH_4+C_2H_6}$ & 50 & 279.80 / 287.21 & $Q_1(0.0005,\, 279.84)$, $Q_2(0.341,\, 289.02)$ & $\sI(0.84,\, 291.38)$ & 282.00 & Continuous $\sII + \sI$ across canyon \\
+\textbf{E0} & $\mathrm{C_3H_8+C_2H_6}$ & 50 & 277.34 / 287.21 & $Q_1(0.326,\, 275.64)$ & None & 276.50 & 2 axis-anchored islands + $\Lw+F$ gap \\
+\textbf{E1} & $\mathrm{CO_2+C_3H_8}$ & 50 & 284.84 / 277.34 & $Q_1(0.060,\, 284.00)$ & $\sII(0.33,\, 288.80)$ & 286.20 & 1 detached floating $\sII$ island \\
+\textbf{E2} & $\mathrm{C_2H_6+Kr}$ & 7 & 275.82 / 249.14 & $Q_1(0.328,\, 277.21)$ & $\sI(0.21,\, 277.50)$, $\sII(0.63,\, 279.15)$ & 277.38 & \textbf{2 detached islands ($\sI$ \& $\sII$)} \\
+\textbf{EP} & $\mathrm{CH_4+CF_4}$ & 50 & 279.80 / 217.5 & $Q_1(0.006,\, 279.75)$, $Q_2(0.975,\, 240.37)$ & $\sII(0.20,\, 280.53)$ & 280.15 & Floating $\sII$ + low-$T$ $\sII\to\sI$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The bottom panels of Fig.~\ref{fig:overview6} show how the six families differ geometrically in the isothermal $(f_1, f_2)$ fugacity plane:
+\begin{itemize}
+  \item In \textbf{P} ($\mathrm{CH_4+C_3H_8}$) and \textbf{PP} ($\mathrm{CH_4+C_2H_6}$), whenever both polymorphs are stable, the $\sI$ and $\sII$ domains share a common coexistence boundary (dashed black curve) running from $s_W(\theta)$ to $\CF$. No hydrate-free $\Lw + F$ gap ever separates them.
+  \item In \textbf{E0} ($\mathrm{C_3H_8+C_2H_6}$), slicing just above $\Teut = 275.64\,\mathrm{K}$ (at $276.50\,\mathrm{K}$) pushes $s_W(\theta)$ outside $\CF$ over an intermediate angular range, opening a hydrate-free $\Lw + F$ corridor between a $\mathrm{C_3H_8}$-rich $\sII$ island anchored to the $f_1$ axis and a $\mathrm{C_2H_6}$-rich $\sI$ island anchored to the $f_2$ axis. Thus, mixing two pure hydrate formers at fixed $(T, P)$ melts the solid over intermediate gas compositions.
+  \item In \textbf{E1} ($\mathrm{CO_2+C_3H_8}$), slicing at $286.20\,\mathrm{K}$, which is higher than the dissociation temperatures of both pure $\mathrm{CO_2}$ ($284.84\,\mathrm{K}$) and pure $\mathrm{C_3H_8}$ ($277.34\,\mathrm{K}$), leaves $s_W(\theta)$ outside $\CF$ near both pure axes and inside $\CF$ only in the middle. This produces a single detached $\sII$ stability lens. Neither pure gas can form a hydrate at this temperature, yet mixing them stabilizes solid $\sII$ up to $+4.0\,\mathrm{K}$ above pure $\mathrm{CO_2}$.
+  \item In \textbf{E2} ($\mathrm{C_2H_6+Kr}$ at $7\,\mathrm{atm}$), slicing at $277.38\,\mathrm{K}$ causes $s_W(\theta)$ to intersect $\CF$ \emph{four} times, detaching two isolated hydrate lenses of different crystal structures (an $\sI$ island and an $\sII$ island) that are separated from both pure axes and from each other by the hydrate-free $\Lw + F$ region.
+  \item In \textbf{EP} ($\mathrm{CH_4+CF_4}$ at $50\,\mathrm{atm}$), a high-temperature eutectic detachment at $Q_1$ ($279.75\,\mathrm{K}$, creating a supercritical floating $\sII$ island at $280.15\,\mathrm{K}$) is paired with a low-temperature peritectic re-entrance at $Q_2$ ($240.37\,\mathrm{K}$) where $\sII$ returns continuously to $\sI$ without a second valley. Although \textbf{EP} and \textbf{PP} share the same $\sI \to \sII \to \sI$ phase sequence, only \textbf{EP} has a eutectic valley at $Q_1$ that detaches $\sII$ as a floating island.
+\end{itemize}
+
+\section{Maekawa's E2 System (\texorpdfstring{$\mathrm{Kr + C_2H_6}$}{Kr + C2H6}): From Double Azeotropes to 3D Twin Floating Islands}
+\label{sec:maekawa}
+
+Among the four eutectic-bearing families, \textbf{E2} is the most unusual: inside the twin-island temperature window, neither pure gas forms a hydrate, yet varying only the gas composition generates two disconnected solid stability domains of different crystal symmetry ($\sI$ and $\sII$) separated by a hydrate-free $\Lw + F$ region. Crucially, this topology is not merely a theoretical prediction; it was discovered experimentally twenty years ago by Maekawa~\cite{maekawa2006} in $\mathrm{Kr} + \mathrm{C_2H_6}$ mixtures.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_maekawa_kr_c2h6_e2.png}
+  \caption{Quantitative benchmark and 3D phase diagram for Maekawa's~\cite{maekawa2006} $\mathrm{Kr} + \mathrm{C_2H_6}$ (\textbf{E2}) system. (a)~Isothermal dissociation pressures $P_{\mathrm{diss}}(y_{\mathrm{C_2H_6}})$ at $273.5$ and $276.5\,\mathrm{K}$: predictions of the three-shell Kihara and PR-EOS model without binary fitting ($\sII$ orange, $\sI$ blue, metastable extensions dashed) compared with Maekawa's Table~5 experimental data (open circles: $273.5\,\mathrm{K}$; filled squares: $276.5\,\mathrm{K}$). (b)~Isobaric M-shaped \textbf{E2} dissociation curve $\Tdiss(y_{\mathrm{Kr}})$ at $P = 7\,\mathrm{atm}$ ($\approx 0.71\,\mathrm{MPa}$), with an inset showing the $0.29\,\mathrm{K}$ twin-island window above $\Teut = 277.21\,\mathrm{K}$. (c)~Isothermal non-stoichiometric $(z_{\mathrm{Kr}}, r)$ cross-sections at $T = 277.38\,\mathrm{K}$ (blue $\sI$ island near $z_{\mathrm{Kr}} \approx 0.20$ and orange $\sII$ island near $z_{\mathrm{Kr}} \approx 0.64$, detached in the $\Lw + F$ region) and $T = 276.50\,\mathrm{K}$ (dotted outline with a wide gray $\sI + \sII$ coexistence bridge). (d)~3D $(z_{\mathrm{Kr}}, r, T)$ stability volume showing the twin $\sI$ and $\sII$ domes rising from the eutectic saddle (red contours mark the $277.38\,\mathrm{K}$ twin-island plane).}
+  \label{fig:maekawa}
+\end{figure}
+
+Figure~\ref{fig:maekawa}(a) compares our predictions (using the three-shell Kihara and PR-EOS model without binary parameter fitting) directly against Maekawa's Table~5 measurements at $273.5$ and $276.5\,\mathrm{K}$. The model reproduces the entire W-shaped (\textbf{E2}) isothermal phase diagram at both temperatures:
+\begin{itemize}
+  \item \textbf{$\sII$ azeotrope (minimum~\#1):} predicted at $y_{\mathrm{C_2H_6}} = 0.37$ ($0.408\,\mathrm{MPa}$ at $273.5\,\mathrm{K}$; $0.548\,\mathrm{MPa}$ at $276.5\,\mathrm{K}$), in close agreement with Maekawa's estimate $y_{\mathrm{C_2H_6}} \approx 0.4$ ($0.504\,\mathrm{MPa}$ and $0.708\,\mathrm{MPa}$).
+  \item \textbf{$\sII \leftrightarrow \sI$ eutectic cusp (local pressure maximum):} predicted at $y_{\mathrm{C_2H_6}} = 0.67$ ($0.482$ and $0.658\,\mathrm{MPa}$), close to Maekawa's observation near $y_{\mathrm{C_2H_6}} \approx 0.59$--$0.61$ ($0.535$ and $0.755\,\mathrm{MPa}$).
+  \item \textbf{$\sI$ azeotrope (minimum~\#2):} predicted at $y_{\mathrm{C_2H_6}} = 0.80$--$0.82$ ($0.463$ and $0.638\,\mathrm{MPa}$), consistent with Maekawa's second azeotrope near $y_{\mathrm{C_2H_6}} \approx 0.86$--$0.90$ ($0.473$ and $0.668\,\mathrm{MPa}$).
+\end{itemize}
+The modest systematic offset in absolute pressure ($\sim 10$--$20\%$ on the $\sII$ branch) arises from the unmodified three-shell $\mathrm{C_2H_6}$ potential and the rigid-lattice assumption~\cite{anderson2007}. Importantly, the same unmodified parameter set simultaneously reproduces Maekawa's other two benchmark mixtures of noble gases and hydrocarbons:
+\begin{enumerate}
+  \item \textbf{$\mathrm{Ar} + \mathrm{C_2H_6}$ (Maekawa Fig.~7; Anderson~\cite{anderson2007} Fig.~1):} The model yields a monotonic \textbf{P}-type decrease with no azeotropes and predicts an $\sII \to \sI$ crossover at $y_{\mathrm{C_2H_6}} = 0.25$--$0.26$ ($1.37\,\mathrm{MPa}$ at $273.5\,\mathrm{K}$; $1.84\,\mathrm{MPa}$ at $276.5\,\mathrm{K}$). This agrees with Anderson's cell-potential prediction ($y_{\mathrm{C_2H_6}} = 0.32$, $1.21$ and $1.70\,\mathrm{MPa}$) and confirms why Maekawa observed no transition for $y_{\mathrm{C_2H_6}} \ge 0.407$.
+  \item \textbf{$\mathrm{Xe} + \mathrm{C_3H_8}$ (Maekawa Fig.~2):} The model produces a canonical \textbf{E1} single-dome eutectic with an $\sI \to \sII$ cusp at $y_{\mathrm{C_3H_8}} = 0.02$ (experimental $\approx 0.05$) and a deep $\sII$ azeotropic minimum at $y_{\mathrm{C_3H_8}} = 0.40$ (experimental $\approx 0.47$).
+\end{enumerate}
+
+Examining Maekawa's $\mathrm{Kr} + \mathrm{C_2H_6}$ system at fixed pressure $P = 7\,\mathrm{atm}$ ($\approx 0.71\,\mathrm{MPa}$) in Figs.~\ref{fig:maekawa}(b)--(d) reveals the 3D non-stoichiometric geometry behind the double azeotrope. Pure $\mathrm{C_2H_6}$ ($\Tdiss = 275.82\,\mathrm{K}$) occupies only the large cages of $\sI$ ($5^{12}6^2$) and $\sII$ ($5^{12}6^4$), leaving the $5^{12}$ small cages empty. Adding small $\mathrm{Kr}$ atoms therefore stabilizes \emph{both} polymorphs through selective small-cage occupancy. However, the stoichiometric fraction of small cages differs strongly between the two crystal structures:
+\begin{equation}
+  x_{\mathrm{small}}^{\sI} = \frac{2}{6 + 2} = \frac{1}{4} = 0.25, \qquad
+  x_{\mathrm{small}}^{\sII} = \frac{16}{8 + 16} = \frac{2}{3} \approx 0.667.
+  \label{eq:cage_ratios}
+\end{equation}
+Consequently, $\sI$ attains its maximum stability at low $\mathrm{Kr}$ fraction ($y_{\mathrm{Kr}} = 0.209$, $277.50\,\mathrm{K}$), whereas $\sII$ peaks at high $\mathrm{Kr}$ fraction ($y_{\mathrm{Kr}} = 0.632$, $279.15\,\mathrm{K}$), leaving an unavoidable eutectic valley between them at $Q_1$ ($y_{\mathrm{Kr}} = 0.328$, $\Teut = 277.21\,\mathrm{K}$). Both peaks and the eutectic saddle lie above the dissociation temperatures of pure $\mathrm{C_2H_6}$ ($275.82\,\mathrm{K}$) and pure $\mathrm{Kr}$ ($249.14\,\mathrm{K}$).
+
+In the isothermal $(z_{\mathrm{Kr}}, r)$ plane at $T = 277.38\,\mathrm{K}$ [Fig.~\ref{fig:maekawa}(c)], this M-shaped dissociation curve slices into \textbf{two disconnected non-stoichiometric hydrate islands}: a floating $\sI$ island spanning $z_{\mathrm{Kr}} \in [0.176, 0.222]$ (centered just below $1/4$) and a floating $\sII$ island spanning $z_{\mathrm{Kr}} \in [0.613, 0.657]$ (centered just below $2/3$), separated by a wide hydrate-free region ($z_{\mathrm{Kr}} \in (0.222, 0.613)$). Cooling by $0.88\,\mathrm{K}$ to $T = 276.50\,\mathrm{K} < \Teut$ closes this hydrate-free gap and replaces it with a wide $\sI + \sII$ two-phase coexistence bridge spanning $\Delta z_{\mathrm{Kr}} \approx 0.38$. The 3D stability volume in Fig.~\ref{fig:maekawa}(d) shows the complete temperature evolution: as temperature increases across $\Teut$, the coexistence bridge dissociates first, splitting the connected hydrate body into twin blue ($\sI$) and orange ($\sII$) domes; above $277.50\,\mathrm{K}$, the $\sI$ dome vanishes, leaving only the higher $\sII$ dome up to $279.15\,\mathrm{K}$.
+
+\section{3D Phase-Diagram Atlases for E0, E1, and EP, and Pressure-Driven Transitions}
+\label{sec:deepdive}
+
+To complete the non-stoichiometric characterization of all four eutectic-bearing families, Figs.~\ref{fig:e0}--\ref{fig:ep} show full two-dimensional and 3D phase diagrams for \textbf{E0} ($\mathrm{C_3H_8 + C_2H_6}$), \textbf{E1} ($\mathrm{CO_2 + C_3H_8}$), and \textbf{EP} ($\mathrm{CH_4 + CF_4}$) at $P = 50\,\mathrm{atm}$.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_e0_c3h8_c2h6.png}
+  \caption{Four-panel two-dimensional and 3D phase-diagram atlas for \textbf{E0} (Simple V-Eutectic): $\mathrm{C_3H_8} + \mathrm{C_2H_6}$ at $P = 50\,\mathrm{atm}$ (PR-EOS + VLE). (a)~Isobaric dissociation curve with eutectic point $Q_1$ ($y_2 = 0.326$, $275.64\,\mathrm{K}$). (b)~Fugacity slice at $T_{\mathrm{hi}} = 276.50\,\mathrm{K}$ showing two axis-anchored islands separated by the eutectic $\Lw + F$ corridor. (c)~Hydrate composition slice $(r_1, r_2)$ comparing bridged $\sI + \sII$ coexistence at $T_{\mathrm{lo}} = 273.50\,\mathrm{K}$ against pinched-off islands at $T_{\mathrm{hi}} = 276.50\,\mathrm{K}$. (d)~3D $(z_2, r, T)$ stability and coexistence volumes illustrating the large guest-to-water ratio jump $\Delta r \approx +0.070$ across the $\sII/\sI$ gap.}
+  \label{fig:e0}
+\end{figure}
+
+\subsection{E0 (\texorpdfstring{$\mathrm{C_3H_8 + C_2H_6}$}{C3H8 + C2H6}): Large Loading Jump and \texorpdfstring{$r$}{r}-Driven Switching}
+
+In $\mathrm{C_3H_8} + \mathrm{C_2H_6}$ (Fig.~\ref{fig:e0}), neither guest can occupy the $5^{12}$ small cages, so mixing provides no small-cage stabilization. Moreover, $\mathrm{C_3H_8}$ cannot enter $\sI$, whereas $\mathrm{C_2H_6}$ competes only weakly in the large cages of $\sII$. Consequently, $\Tdiss(y_2)$ decreases smoothly from both pure endpoints into a simple V-eutectic at $Q_1$ ($y_2 = 0.326$, $\Teut = 275.64\,\mathrm{K}$), in agreement with Holder and Hand~\cite{holder1982} and Ballard and Sloan~\cite{ballard2001}. In 3D hydrate composition space [Figs.~\ref{fig:e0}(c)--(d)], restricting occupancy to the large cages produces a large jump in total guest-to-water ratio across the $\sII \leftrightarrow \sI$ coexistence bridge: large-cage $\sII$ approaches $r_{\sII} \approx 8/136 = 0.0588$, whereas large-cage $\sI$ approaches $r_{\sI} \approx 6/46 = 0.1304$, yielding $\Delta r = r_{\sI} - r_{\sII} \approx +0.070$ (more than an order of magnitude larger than in $\mathrm{CH_4} + \mathrm{C_2H_6}$~\cite{matsumoto2026}) together with a wide jump in hydrate composition ($z_2: 0.09 \leftrightarrow 0.999$). By the Gibbs--Duhem relation along an isothermal coexistence curve ($\mathrm{d}\Phi_H = -\mathbf{r}^H \cdot \mathrm{d}\boldsymbol{\mu}$), increasing the overall guest chemical potential favors the phase with higher total guest loading $r$~\cite{matsumoto2026}. This large $\Delta r$ therefore strongly favors $\sI$ at high guest loading and $\sII$ at low guest loading.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_e1_co2_c3h8.png}
+  \caption{Four-panel two-dimensional and 3D phase-diagram atlas for \textbf{E1} (Single-Dome Eutectic): $\mathrm{CO_2} + \mathrm{C_3H_8}$ at $P = 50\,\mathrm{atm}$ (PR-EOS + VLE). (a)~$\Tdiss(y_2)$ showing the eutectic point $Q_1$ ($y_2 = 0.060$, $284.00\,\mathrm{K}$) and the $\sII$ azeotropic dome peaking at $288.80\,\mathrm{K}$ ($+4.0\,\mathrm{K}$ above pure $\mathrm{CO_2}$). (b)~Fugacity slice at $T_{\mathrm{hi}} = 286.20\,\mathrm{K}$ showing a single detached floating $\sII$ lens. (c)~Composition slice $(r_1, r_2)$ comparing $T_{\mathrm{lo}} = 281.50\,\mathrm{K}$ (bridged $\sI + \sII$) with $T_{\mathrm{hi}} = 286.20\,\mathrm{K}$ (isolated floating $\sII$ island). (d)~3D $(z_2, r, T)$ stability volume showing the floating $\sII$ dome above the eutectic saddle.}
+  \label{fig:e1}
+\end{figure}
+
+\subsection{E1 (\texorpdfstring{$\mathrm{CO_2 + C_3H_8}$}{CO2 + C3H8}): Single Detached Floating Island}
+
+In $\mathrm{CO_2} + \mathrm{C_3H_8}$ at $50\,\mathrm{atm}$ (Fig.~\ref{fig:e1}), $\mathrm{C_3H_8}$ cannot enter $\sI$. At low $\mathrm{C_3H_8}$ concentrations, adding $\mathrm{C_3H_8}$ therefore dilutes $\mathrm{CO_2}$ and decreases $\Tdiss$ to the eutectic point $Q_1$ ($y_2 = 0.060$, $284.00\,\mathrm{K}$). Above $y_2 = 0.060$, $\mathrm{C_3H_8}$ fills the $5^{12}6^4$ large cages of $\sII$ while $\mathrm{CO_2}$ occupies the $5^{12}$ small cages, raising the dissociation temperature of $\sII$ to $288.80\,\mathrm{K}$ ($+4.0\,\mathrm{K}$ above pure $\mathrm{CO_2}$ and $+11.5\,\mathrm{K}$ above pure $\mathrm{C_3H_8}$). Because $\mathrm{C_3H_8}$ is excluded from $\sI$, no second peak can form on the $\sI$ branch, making \textbf{E1} the intrinsic upper limit for this guest-size pairing. Between $284.84\,\mathrm{K}$ and $288.80\,\mathrm{K}$ [for example, $T_{\mathrm{hi}} = 286.20\,\mathrm{K}$ in Figs.~\ref{fig:e1}(b)--(c)], the hydrate exists solely as a single detached $\sII$ island surrounded by the hydrate-free $\Lw + F$ region.
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_ep_ch4_cf4.png}
+  \caption{Four-panel two-dimensional and 3D phase-diagram atlas for \textbf{EP} (Hybrid Re-entrant): $\mathrm{CH_4} + \mathrm{CF_4}$ at $P = 50\,\mathrm{atm}$ (supercritical regime with no VLE, consistent with Kunita \textit{et al.}~\cite{kunita2007}). (a)~$\Tdiss(y_2)$ exhibiting a high-$T$ eutectic $Q_1$ ($y_2 = 0.006$, $279.75\,\mathrm{K}$), a floating $\sII$ peak at $280.53\,\mathrm{K}$, and a low-$T$ peritectic re-entrance $Q_2$ ($y_2 = 0.975$, $240.37\,\mathrm{K}$). (b)~Fugacity slice at $T_{\mathrm{hi}} = 280.15\,\mathrm{K}$ confirming a detached $\sII$ floating island. (c)~Composition slice $(r_1, r_2)$ comparing the low-$T$ $\sII + \sI$ coexistence bridge at $T_{\mathrm{lo}} = 235.0\,\mathrm{K}$ with the high-$T$ floating $\sII$ island at $T_{\mathrm{hi}} = 280.15\,\mathrm{K}$. (d)~3D $(z_2, r, T)$ stability volume across both $\Lw$ and $\Ih$ regimes.}
+  \label{fig:ep}
+\end{figure}
+
+\subsection{EP (\texorpdfstring{$\mathrm{CH_4 + CF_4}$}{CH4 + CF4}): Supercritical Hybrid Re-Entrant Behavior}
+
+Figure~\ref{fig:ep} illustrates \textbf{EP} for $\mathrm{CH_4} + \mathrm{CF_4}$ at $50\,\mathrm{atm}$. Because both guests are supercritical above $228\,\mathrm{K}$, no VLE condensation occurs across the entire temperature range, confirming that \textbf{EP} arises purely from multi-cage occupancy. Consistent with the Raman spectroscopy and phase-equilibrium measurements of Kunita \textit{et al.}~\cite{kunita2007}, both pure $\mathrm{CH_4}$ and pure $\mathrm{CF_4}$ form $\sI$, whereas intermediate mixtures form $\sII$. Unlike \textbf{PP} ($\mathrm{CH_4} + \mathrm{C_2H_6}$), however, adding small amounts of $\mathrm{CF_4}$ destabilizes $\sI$ $\mathrm{CH_4}$ hydrate and creates a eutectic valley at $Q_1$ ($y_2 = 0.006$, $279.75\,\mathrm{K}$). Between $279.80\,\mathrm{K}$ and $280.53\,\mathrm{K}$, $\sII$ detaches as a floating island [Fig.~\ref{fig:ep}(b)], whereas at $235\,\mathrm{K}$ the system lies below the peritectic re-entrance $Q_2$ ($y_2 = 0.975$, $240.37\,\mathrm{K}$), where $\sII$ connects to $\mathrm{CF_4}$-rich $\sI$ across a continuous coexistence bridge [Figs.~\ref{fig:ep}(c)--(d)].
+
+\subsection{Pressure-Driven Topological Transitions Within Single Binary Systems}
+\label{sec:pressure}
+
+Because the six families classify the shape of the isobaric dissociation curve $\Tdiss(y_2; P)$ (or equivalently the isothermal curve $P_{\mathrm{diss}}(y_2; T)$), varying pressure $P$ for a \emph{single} binary guest pair can cause continuous transitions from one family to another. Figure~\ref{fig:pressure} shows three representative pathways:
+\begin{enumerate}
+  \item \textbf{Emergence of an azeotropic dome ($\mathbf{P} \to \mathbf{E0} \to \mathbf{E1}$, $\mathrm{CO_2 + C_3H_8}$, Fig.~\ref{fig:pressure}(a)):} At low pressure ($0.5\,\mathrm{atm}$), cages are sparsely occupied and the curve is monotonic (\textbf{P}); at $1\,\mathrm{atm}$, a eutectic valley opens (\textbf{E0}); above $2\,\mathrm{atm}$, large-cage saturation by $\mathrm{C_3H_8}$ allows $\mathrm{CO_2}$ small-cage occupancy to overcome dilution loss and produce the $\sII$ azeotropic dome (\textbf{E1}).
+  \item \textbf{Transient floating-dome window ($\mathbf{E0} \to \mathbf{E1} \to \mathbf{P}$, $\mathrm{C_3H_8 + C_2H_4}$, Fig.~\ref{fig:pressure}(b)):} Between $10$ and $50\,\mathrm{atm}$, the system is a simple V-eutectic (\textbf{E0}); near $100\,\mathrm{atm}$, $\mathrm{C_2H_4}$ small-cage filling raises an $\sII$ dome (\textbf{E1}); at higher pressure ($250\,\mathrm{atm}$), the growing stability of $\sII$ eliminates the eutectic valley and converts the crossover back to a monotonic peritectic (\textbf{P}).
+  \item \textbf{Pressure dependence of the \textbf{E2} twin-island window ($\mathrm{C_2H_6 + Kr}$, Fig.~\ref{fig:pressure}(c)):} Under PR-EOS + VLE, both the $\sI$ peak (shifting toward $y_{\mathrm{Kr}} \to 1/4$) and the $\sII$ peak (shifting toward $y_{\mathrm{Kr}} \to 2/3$) persist from $5$ to $15\,\mathrm{atm}$. The twin-island temperature window is widest at moderate pressures ($0.30\,\mathrm{K}$ at $5\,\mathrm{atm}$ and $0.29\,\mathrm{K}$ at $7\,\mathrm{atm}$), and narrows to $0.07\,\mathrm{K}$ at $15\,\mathrm{atm}$ as the $\sII$ branch rises relative to the $\sI$ dome.
+\end{enumerate}
+
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig7_pressure_transitions.png}
+  \caption{Pressure-driven topological transitions within single binary systems (three-shell Kihara model; blue = $\sI$, orange = $\sII$, black circles = structural crossovers). (a)~$\mathrm{CO_2 + C_3H_8}$ at $273.15\,\mathrm{K}$ (ideal gas): $\mathbf{P} \to \mathbf{E0} \to \mathbf{E1}$. (b)~$\mathrm{C_3H_8 + C_2H_4}$ at $273.15\,\mathrm{K}$ (ideal gas): $\mathbf{E0} \to \mathbf{E1} \to \mathbf{P}$. (c)~Isobaric $\Tdiss(y_{\mathrm{Kr}}) - \Tdiss(\text{pure }\mathrm{C_2H_6})$ for $\mathrm{C_2H_6 + Kr}$ (PR-EOS + VLE) at $5$, $7$, and $15\,\mathrm{atm}$, showing the twin peaks approaching the cage-ratio asymptotes $1/4$ ($\sI$) and $2/3$ ($\sII$) and identifying $5$--$7\,\mathrm{atm}$ as the widest experimental window for twin floating islands.}
+  \label{fig:pressure}
+\end{figure}
+
+\section{Discussion and Conclusions}
+\label{sec:discussion}
+
+\subsection{Robustness Under Real-Fluid Non-Ideality and Guest Liquefaction}
+
+Theorem~\ref{thm:slope_mono} assumes strict convexity of $\Phi_H(\alpha)$, which is exact for ideal gas mixtures and holds locally across single-phase supercritical fluids. When guest liquefaction occurs, the equilibrium fluid curve $\CF(T, P)$ in $(f_1, f_2)$ space develops an inward-pointing corner at the VLE pinch $(f_1^{\mathrm{VLE}}, f_2^{\mathrm{VLE}})$ (polar angle $\theta_{\mathrm{VLE}}$). Comparing the ideal-gas and PR-EOS + VLE columns in Table~\ref{tab:taxonomy} reveals two physical effects:
+\begin{enumerate}
+  \item \textbf{Preservation of the crossing taxonomy:} Even in the presence of guest liquefaction, the Slope-Monotonicity inequality~\eqref{eq:slope_chain} and the six-family crossing classification (\textbf{P}, \textbf{PP}, \textbf{E0}, \textbf{E1}, \textbf{E2}, \textbf{EP}) remain intact across all 1,872 real-fluid conditions.
+  \item \textbf{VLE plateaus and pinch-corner kinks:} Guest condensation fixes the fugacity along the two-phase $V + \LHC$ tie-line, which flattens an interior azeotropic dome into a horizontal plateau (as in $\mathrm{CH_4 + C_3H_8}$~\cite{matsumoto2026}). It can also introduce a minor secondary extremum ($\sim 10^{-4}$--$10^{-3}\,\mathrm{kJ/mol}$) on the liquid side immediately adjacent to $\theta_{\mathrm{VLE}}$, without altering the topology of the $\sI/\sII$ structural transition.
+\end{enumerate}
+
+\subsection{Experimental Verification of Twin Floating Islands}
+
+Maekawa's~\cite{maekawa2006} isothermal $P$--$y$ measurements at $273.5$ and $276.5\,\mathrm{K}$ have established the W-shaped double-azeotrope dissociation curve of $\mathrm{Kr + C_2H_6}$ (\textbf{E2}). At $276.5\,\mathrm{K}$, the measured $\sII$ minimum ($0.708\,\mathrm{MPa}$) lies slightly above the dissociation pressure of pure $\mathrm{C_2H_6}$ ($0.699\,\mathrm{MPa}$), so an isobaric slice at $0.72$--$0.74\,\mathrm{MPa}$ and $276.5\,\mathrm{K}$ produces a detached floating $\sII$ island separated by an $\Lw + V$ region from an axis-anchored $\sI$ domain. Our calculations predict that tuning $(P, T)$ into the $5$--$7\,\mathrm{atm}$ ($0.51$--$0.71\,\mathrm{MPa}$), $274$--$278\,\mathrm{K}$ range opens a $\sim 0.25$--$0.30\,\mathrm{K}$ window above the dissociation temperature of pure $\mathrm{C_2H_6}$ in which \emph{both} $\sI$ ($z_{\mathrm{Kr}} \approx 0.20$) and $\sII$ ($z_{\mathrm{Kr}} \approx 0.64$) exist simultaneously as detached solid islands. Scanning the feed gas composition $y_{\mathrm{Kr}}$ by in situ Raman spectroscopy or powder X-ray diffraction at constant $P \approx 0.6$--$0.7\,\mathrm{MPa}$ and $T \approx 276$--$277.5\,\mathrm{K}$ (controlled to $\pm 0.05\,\mathrm{K}$) should directly observe the phase sequence $\Lw + V \to \sI \to \Lw + V \to \sII \to \Lw + V$.
+
+\subsection{Conclusions}
+
+We have established a complete mathematical and 3D thermodynamic classification of $\sI/\sII$ structural transitions in binary clathrate hydrates:
+\begin{enumerate}
+  \item Strict convexity of the vdWP grand potential yields the Slope-Monotonicity Theorem ($s_1^+ < s_1^- < \dots < s_k^+ < s_k^-$), which proves that at most one eutectic-like valley can occur ($\mathbf{EE}$ is strictly impossible) and classifies all physical binary $\sI/\sII$ transitions ($k \in \{1, 2\}$) into six topological families (\textbf{P}, \textbf{PP}, \textbf{E0}, \textbf{E1}, \textbf{E2}, \textbf{EP}) and ten exact fine subtypes.
+  \item Exhaustive evaluation of 3,744 non-polar three-shell Kihara conditions confirms zero violations under both ideal-gas and PR-EOS + VLE fluid models.
+  \item Constructing 3D non-stoichiometric $(z_2, r, T)$ phase diagrams for all four eutectic-bearing families reveals eutectic pinch-off (\textbf{E0}, with a large $\Delta r \approx 0.070$), single floating stability islands (\textbf{E1}), hybrid eutectic--peritectic re-entrance (\textbf{EP}), and twin simultaneously detached $\sI$ and $\sII$ islands (\textbf{E2}).
+  \item Re-examining Maekawa's~\cite{maekawa2006} $\mathrm{Kr + C_2H_6}$ double-azeotrope discovery within this framework yields quantitative agreement with experiment without binary parameter fitting and reveals its 3D twin-dome geometry anchored near the stoichiometric small-cage fractions $1/4$ ($\sI$) and $2/3$ ($\sII$).
+\end{enumerate}
+Extensions of this framework to multicomponent ($N \ge 3$) guest mixtures and directed additive-screening criteria will be reported separately.
+
+\section*{Data and Code Availability}
+
+All thermodynamic solvers, including the eutectic pinch-off and floating-island extensions, are implemented in the open-source Python library \texttt{vdwp} (\url{https://github.com/vitroid/vdwp}). All analysis scripts, verification routines, and figure-generation code for this manuscript are available in the companion repository \texttt{M2026B} (\url{https://github.com/vitroid/M2026B}).
+
+\section*{Acknowledgments and Declaration of Generative AI Use}
+
+The present work was supported by JSPS KAKENHI Grant No.~24K22187, JSPS Program for Forming Japan's Peak Research Universities (J-PEAKS) Grant No.~JPJS00420230010, and the Research Center for Computational Science in providing computational resources (Project No.~26-IMS-C031). The author thanks Hideki Tanaka, Takuma Yagasaki, and colleagues for stimulating discussions on mixed-gas clathrate hydrate thermodynamics. During the preparation of this work, the author collaborated with an AI coding and writing assistant (Google Gemini) for software development, numerical verification scripts, literature cross-checking, and manuscript drafting. The author conceived the physical formulation and classification, directed all analyses, independently verified every theorem, numerical result, figure, and citation, and takes full responsibility for the scientific content of this manuscript.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

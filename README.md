@@ -1,22 +1,45 @@
-# NM2027B: Three-Dimensional Phase Diagrams Across the Seven Binary Clathrate Hydrate Mixing Categories
+# M2026B: Complete Topological Classification of Binary sI/sII Clathrate Hydrate Phase Diagrams
 
-Follow-up study uniting:
-1. **Naito's 7-category binary mixing classification** (*Thermodynamic Stabilization of Mixed Gas Hydrates: Systematic Classification of Binary Mixing Behavior and Limits of Multicomponent Mixing*, 7 sign patterns of $D(\alpha) - D(0)$ for $D(\alpha) = \min\{G_{\mathrm{sI}}(\alpha), G_{\mathrm{sII}}(\alpha)\}$ across 36 guest species), and
-2. **M2026's grand-potential 3D phase-diagram framework** ([`M2026`](https://github.com/vitroid/M2026), built on [`vdwp`](https://github.com/vitroid/vdwp)).
+Companion code and manuscript repository for:
 
-## Research Focus
+> **Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams: Eutectic Pinch-Off, Floating Stability Islands, and Re-Entrant Coexistence**  
+> Masakazu Matsumoto (2026)
 
-While `M2026` analyzed peritectic-like structural transitions (Categories 2 and 3 in Naito's classification, exemplified by $\mathrm{CH_4} + \mathrm{C_2H_6}$ and $\mathrm{CH_4} + \mathrm{C_3H_8}$), this project systematically investigates the **remaining four categories (Categories 4, 5, 6, and 7)**, in which the $\mathrm{sI}/\mathrm{sII}$ intersection produces a **eutectic-like local minimum in $T_{\mathrm{diss}}(y_2)$**:
+A self-contained sequel to [`M2026`](https://github.com/vitroid/M2026) ([ChemRxiv](https://chemrxiv.org/doc/2c978728-ede3-4117-8b7b-ac4b50a60ba8)), built on the open-source Python thermodynamics library [`vdwp`](https://github.com/vitroid/vdwp).
 
-- **Category 4 (`+ -`)**: True eutectic-like 4-phase point ($L_w + \mathrm{sI} + \mathrm{sII} + F$), hydrate-free $L_w + F$ corridor above $T_{\mathrm{eut}}$, and large $\Delta r = r^{\mathrm{sI}} - r^{\mathrm{sII}}$ loading-driven transitions (e.g., $\mathrm{C_2H_6} + \mathrm{C_3H_8}$, $\mathrm{CO_2} + \mathrm{C_3H_8}$).
-- **Category 5 (`+ - +`)**: Isolated mid-composition **floating $\mathrm{sII}$ stability island** above $T_{\mathrm{diss}}(A)$ and composition-induced melting/re-solidification ($\mathrm{sI} \to L_w + F \to \mathrm{sII} \to L_w + F$) (e.g., $\mathrm{C_2H_6}/\mathrm{CO_2} + \mathrm{N_2}/\mathrm{Ar}$).
-- **Category 6 (`- + -`)**: Double-peaked $T_{\mathrm{diss}}(y_2)$ with a deep central eutectic valley causing isothermal composition-driven melting and re-solidification into the other crystal structure.
-- **Category 7 (`- + - +`)**: **Double floating islands** (detached $\mathrm{sI}$ and $\mathrm{sII}$ stability islands simultaneously suspended in composition space above both pure-component dissociation temperatures, merging via a eutectic $\mathrm{sI}+\mathrm{sII}$ bridge upon cooling).
+## Scientific Highlights
 
-## Setup
+- **Slope-Monotonicity Theorem & At-Most-One-Eutectic Theorem**: Strict convexity of the van der Waals–Platteeuw grand potentials ($\Phi_{\mathrm{sI}}, \Phi_{\mathrm{sII}}$) enforces a strict slope ordering $s_1^+ < s_1^- < \dots < s_k^+ < s_k^-$ across all transverse structural transitions, forbidding double-eutectic (`EE`) diagrams and classifying all physical binary $\mathrm{sI}/\mathrm{sII}$ transitions ($k \in \{1, 2\}$) into **6 topological families** and **10 exact fine subtypes**:
+  - **Peritectic-like (`M2026`)**: `P` (`P0`, `P1`) and `PP` (`PP0`, `PP1`, `P-P+`).
+  - **Eutectic-like (`M2026B`)**:
+    - **`E0`** (Simple V-eutectic, 0 interior peaks; e.g., $\mathrm{C_3H_8 + C_2H_6}$ at $50\,\mathrm{atm}$): eutectic pinch-off and large hydration-ratio jump $\Delta r \approx 0.070$.
+    - **`E1`** (Single-dome eutectic, 1 interior peak; e.g., $\mathrm{CO_2 + C_3H_8}$ at $50\,\mathrm{atm}$, $\mathrm{Xe + C_3H_8}$): single detached floating stability island.
+    - **`E2`** (Double-dome M-eutectic, 2 interior peaks; e.g., Maekawa's $\mathrm{Kr + C_2H_6}$ at $7\,\mathrm{atm}$): two simultaneously floating $\mathrm{sI}$ and $\mathrm{sII}$ islands above both pure-component dissociation temperatures.
+    - **`EP`** (Hybrid eutectic–peritectic re-entrant, 2 crossings; e.g., $\mathrm{CH_4 + CF_4}$ at $50\,\mathrm{atm}$): supercritical floating $\mathrm{sII}$ island with continuous low-temperature re-entrance to $\mathrm{sI}$.
+- **Exhaustive Verification**: Verified with zero violations across 3,744 non-polar 3-shell Kihara conditions (1,872 ideal-gas + 1,872 PR-EOS with convex-hull VLE).
+- **Zero-Binary-Fitting Benchmark of Maekawa (2006)**: Pure-component 3-shell noble-gas calibration reproduces Maekawa's experimental $\mathrm{Kr + C_2H_6}$ (`E2`), $\mathrm{Ar + C_2H_6}$ (`P`), and $\mathrm{Xe + C_3H_8}$ (`E1`) phase diagrams without any binary fitting parameters.
 
-Assuming [`vdwp`](https://github.com/vitroid/vdwp) is cloned as a sibling directory (`../vdwp`):
+## Repository Layout
+
+- `guests.py` — 13 non-polar 3-shell Kihara + NIST critical guest parameters (including pure-component 3-shell `Ar` and `Kr` calibrations).
+- `verify_taxonomy.py` — Exhaustive verification of the Slope-Monotonicity Theorem and 6-family / 10-subtype census (ideal gas vs. PR-EOS + VLE).
+- `plot_theorem_diagram.py` — Generates Figure 1 (Slope-Monotonicity Theorem & complete taxonomy diagram).
+- `plot_complete_taxonomy.py` — Generates Figure 2 (6-class master comparison across `P, PP | E0, E1, E2, EP`).
+- `plot_maekawa_e2.py` — Generates Figure 3 (Maekawa 2006 $\mathrm{Kr + C_2H_6}$ benchmark and 3D twin-floating-island atlas).
+- `plot_atlas.py` — Generates Figures 4–6 (3D non-stoichiometric $(z_2, r, T)$ atlases for `E0`, `E1`, `EP`).
+- `plot_pressure_transitions.py` — Generates Figure 7 (isobaric pressure-sweep topology transitions and `E2` twin-island temperature window).
+- `paper/main.tex` & `paper/main.pdf` — English ChemRxiv manuscript.
+- `paper/main_ja.tex` & `paper/main_ja.pdf` — Japanese LaTeX companion manuscript (compiled with LuaLaTeX / `ltjsarticle`).
+
+## Usage
+
+Assuming [`vdwp`](https://github.com/vitroid/vdwp) is installed in your Python environment (e.g., via sibling repo `../M2026` Poetry environment):
 
 ```bash
-poetry install
+python verify_taxonomy.py
+python plot_theorem_diagram.py
+python plot_complete_taxonomy.py
+python plot_maekawa_e2.py
+python plot_atlas.py
+python plot_pressure_transitions.py
 ```

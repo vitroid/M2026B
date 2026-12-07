@@ -1,0 +1,31 @@
+# ChemRxiv Submission Metadata (copy-paste ready)
+
+## Upload File
+paper/main.pdf
+
+## Categories
+Primary: Physical Chemistry
+Secondary: Theoretical and Computational Chemistry
+
+## Title
+Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams: Eutectic Pinch-Off, Floating Stability Islands, and Re-Entrant Coexistence
+
+## Author
+Masakazu Matsumoto
+Affiliation: Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan
+Email: vitroid@gmail.com
+
+## Abstract (plain text, equation-free, 147 words)
+Binary mixed-gas clathrate hydrates exhibit diverse structural transitions between cubic structures I and II, including re-entrant sequences, eutectic-like destabilization, and single or double hydrate azeotropes. Whether these behaviors exhaust a finite set of phase-diagram topologies, and how they appear in three-dimensional non-stoichiometric phase space, has remained unclear. We show that the strict convexity of the van der Waals-Platteeuw grand potential enforces a strict ordering of slopes across all structural transitions. Consequently, at most one eutectic-like valley and at most two azeotropic stability peaks can occur, confining all physical binary transitions to six topological families (two peritectic-like and four eutectic-like) that remain robust under a real-fluid equation of state with vapor-liquid equilibrium. Three-dimensional non-stoichiometric phase diagrams of the eutectic families reveal pinch-off and detached stability islands, including regimes above the pure-component dissociation temperatures where two isolated islands of different crystal structures exist simultaneously in a hydrate-free fluid.
+
+## Keywords
+clathrate hydrate, phase diagram, van der Waals-Platteeuw theory, grand potential, structure I, structure II, hydrate azeotrope, eutectic transition, Kr + C2H6, mixed-gas hydrate
+
+## Funding
+- JSPS KAKENHI Grant No. 24K22187
+- JSPS Program for Forming Japan's Peak Research Universities (J-PEAKS) Grant No. JPJS00420230010
+- Research Center for Computational Science (Project No. 26-IMS-C031)
+
+## Data and Code Availability
+- https://github.com/vitroid/vdwp
+- https://github.com/vitroid/M2026B
