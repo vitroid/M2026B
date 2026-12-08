@@ -37,7 +37,7 @@
 \newcommand{\sI}{\mathrm{sI}}
 \newcommand{\sII}{\mathrm{sII}}
 
-\title{\textbf{二元ゲスト包接水和物相図における\\構造転移の完全トポロジー分類：\\共晶ピンチオフ・孤立安定島・再突入共存}}
+\title{\textbf{二元ゲスト包接水和物相図における\\構造転移の完全トポロジー分類}}
 
 \author{松本 正和\thanks{Email: \texttt{vitroid@gmail.com}}\\
 \small 岡山大学 異分野基礎科学研究所（〒700-8530 岡山市北区津島中 3-1-1）}
@@ -82,13 +82,13 @@
 \subsection{グランドポテンシャル枠組みとゲストパラメータ群}
 \label{sec:model}
 
-本研究では Paper~I~\cite{matsumoto2026} の多成分グランドポテンシャル定式化を用いる。水 1 分子あたりケージ種 $i$ を $\nu_{H, i} = N_i^H / N_w^H$ 個持つ水和物結晶構造 $H \in \{\sI, \sII\}$（$\nu_{\sI, 12} = 2/46$, $\nu_{\sI, 14} = 6/46$; $\nu_{\sII, 12} = 16/136$, $\nu_{\sII, 16} = 8/136$）について、固定温度 $T$、圧力 $P$、およびゲストフガシティベクトル $\mathbf{f} = (f_1, f_2) \in \mathbb{R}_{\ge 0}^2$ における、安定純水相 $W \in \{\Ih, \Lw\}$ に対する水化学ポテンシャル差は次式で与えられる：
+本研究では Paper~I~\cite{matsumoto2026} の多成分グランドポテンシャル定式化を用いる。水 1 分子あたりケージ種 $i$ を $\alpha_{H, i} = N_i^H / N_w^H$ 個持つ水和物結晶構造 $H \in \{\sI, \sII\}$（$\alpha_{\sI, 12} = 2/46$, $\alpha_{\sI, 14} = 6/46$; $\alpha_{\sII, 12} = 16/136$, $\alpha_{\sII, 16} = 8/136$）について、固定温度 $T$、圧力 $P$、およびゲストフガシティベクトル $\mathbf{f} = (f_1, f_2) \in \mathbb{R}_{\ge 0}^2$ における、安定純水相 $W \in \{\Ih, \Lw\}$ に対する水化学ポテンシャル差は次式で与えられる：
 \begin{equation}
   \begin{aligned}
     \Phi_H(T, P, \mathbf{f})
     &\equiv \mu_w^H(T, P, \mathbf{f}) - \mu_w^W(T, P) \\
     &= \Delta\mu_w^{\beta_H - W}(T, P)
-      - RT \sum_{i \in H} \nu_{H, i} \ln\!\Bigl[1 + C_{i,1}^H(T)\, f_1 + C_{i,2}^H(T)\, f_2\Bigr].
+      - RT \sum_{i \in H} \alpha_{H, i} \ln\!\Bigl[1 + C_{i,1}^H(T)\, f_1 + C_{i,2}^H(T)\, f_2\Bigr].
   \end{aligned}
   \label{eq:phi_def}
 \end{equation}
@@ -110,28 +110,28 @@ $(f_1, f_2)$ フガシティ平面上で、構造 $H$ が純水相 $W$ および
 \subsection{傾き単調性定理と完全分類}
 \label{sec:theorem}
 
-固定 $(T, P)$ における第 2 ゲストモル分率 $\alpha \in [0, 1]$ の理想気体二元混合（$f_1(\alpha) = P(1 - \alpha)$, $f_2(\alpha) = P\alpha$）を考える。これを式~\eqref{eq:phi_def} に代入すると区間 $[0, 1]$ 上の 2 つの滑らかな関数 $\Phi_{\sI}(\alpha)$ と $\Phi_{\sII}(\alpha)$ が得られ、その下包絡線を
+固定 $(T, P)$ における第 2 ゲストモル分率 $x \in [0, 1]$ の理想気体二元混合（$f_1(x) = P(1 - x)$, $f_2(x) = Px$）を考える。これを式~\eqref{eq:phi_def} に代入すると区間 $[0, 1]$ 上の 2 つの滑らかな関数 $\Phi_{\sI}(x)$ と $\Phi_{\sII}(x)$ が得られ、その下包絡線を
 \begin{equation}
-  D(\alpha) = \min\!\bigl\{\Phi_{\sI}(\alpha),\, \Phi_{\sII}(\alpha)\bigr\}
+  D(x) = \min\!\bigl\{\Phi_{\sI}(x),\, \Phi_{\sII}(x)\bigr\}
   \label{eq:envelope}
 \end{equation}
-とおく。$D(\alpha)$ が小さいほど熱力学的に安定であり、等圧解離温度 $\Tdiss(y_2)$ は高く、等温解離圧 $P_{\mathrm{diss}}(y_2)$ は低い。$u_{H, i}(\alpha) = 1 + P[(1 - \alpha) C_{i,1}^H + \alpha C_{i,2}^H] > 0$（定数微分 $u_{H, i}' = P(C_{i,2}^H - C_{i,1}^H)$）とおいて式~\eqref{eq:phi_def} を $\alpha$ で 2 階微分すると、
+とおく。$D(x)$ が小さいほど熱力学的に安定であり、等圧解離温度 $\Tdiss(y_2)$ は高く、等温解離圧 $P_{\mathrm{diss}}(y_2)$ は低い。$u_{H, i}(x) = 1 + P[(1 - x) C_{i,1}^H + x C_{i,2}^H] > 0$（定数微分 $u_{H, i}' = P(C_{i,2}^H - C_{i,1}^H)$）とおいて式~\eqref{eq:phi_def} を $x$ で 2 階微分すると、
 \begin{equation}
-  \Phi_H''(\alpha) = RT \sum_{i \in H} \nu_{H, i} \left(\frac{u_{H, i}'}{u_{H, i}(\alpha)}\right)^2 > 0
+  \Phi_H''(x) = RT \sum_{i \in H} \alpha_{H, i} \left(\frac{u_{H, i}'}{u_{H, i}(x)}\right)^2 > 0
   \label{eq:strict_convex}
 \end{equation}
 が成り立つ（少なくとも 1 つのケージ種 $i$ で $C_{i,1}^H \ne C_{i,2}^H$ である限り）。したがって $\Phi_{\sI}, \Phi_{\sII}$ はいずれも $[0, 1]$ 上で厳密に凸であり、各単相枝は内部に高々 1 個の極小点（安定化ピーク、すなわちハイドレート共沸点）しか持たず、内部極大点は一切持たない。
 
-いま $D(\alpha)$ において $\Phi_{\sI}(\alpha_j) = \Phi_{\sII}(\alpha_j)$ かつ安定構造が入れ替わるすべての横断的構造転移点を $0 < \alpha_1 < \alpha_2 < \dots < \alpha_k < 1$ とし、各交点 $\alpha_j$ での左微分・右微分を
+いま $D(x)$ において $\Phi_{\sI}(x_j) = \Phi_{\sII}(x_j)$ かつ安定構造が入れ替わるすべての横断的構造転移点を $0 < x_1 < x_2 < \dots < x_k < 1$ とし、各交点 $x_j$ での左微分・右微分を
 \begin{equation}
-  s_j^- \equiv D'(\alpha_j^-) = \Phi_{\mathrm{left}}'(\alpha_j), \qquad
-  s_j^+ \equiv D'(\alpha_j^+) = \Phi_{\mathrm{right}}'(\alpha_j)
+  s_j^- \equiv D'(x_j^-) = \Phi_{\mathrm{left}}'(x_j), \qquad
+  s_j^+ \equiv D'(x_j^+) = \Phi_{\mathrm{right}}'(x_j)
 \end{equation}
 と定義する。
 
 \begin{theorem}[傾き単調性定理（Slope-Monotonicity Theorem）]
 \label{thm:slope_mono}
-$[0, 1]$ 上の任意の 2 つの厳密凸 $C^1$ 関数 $\Phi_{\sI}, \Phi_{\sII}$ について、下包絡線 $D = \min\{\Phi_{\sI}, \Phi_{\sII}\}$ の全横断的交点 $\alpha_1 < \dots < \alpha_k$ における $2k$ 個の片側微分係数は、単一の狭義単調増加列をなす：
+$[0, 1]$ 上の任意の 2 つの厳密凸 $C^1$ 関数 $\Phi_{\sI}, \Phi_{\sII}$ について、下包絡線 $D = \min\{\Phi_{\sI}, \Phi_{\sII}\}$ の全横断的交点 $x_1 < \dots < x_k$ における $2k$ 個の片側微分係数は、単一の狭義単調増加列をなす：
 \begin{equation}
   s_1^+ < s_1^- < s_2^+ < s_2^- < \cdots < s_k^+ < s_k^-.
   \label{eq:slope_chain}
@@ -139,10 +139,10 @@ $[0, 1]$ 上の任意の 2 つの厳密凸 $C^1$ 関数 $\Phi_{\sI}, \Phi_{\sII}
 \end{theorem}
 
 \begin{proof}
-各横断的交点 $\alpha_j$ で最小値をとるためには $\alpha > \alpha_j$ において右側の枝が左側の枝を下回る必要があり、$s_j^+ < s_j^-$ が成り立つ。また隣り合う 2 交点 $\alpha_j$ と $\alpha_{j+1}$ のあいだで、$\alpha_j$ で左側の安定枝であった曲線（傾き $s_j^-$）は区間 $(\alpha_j, \alpha_{j+1})$ で不安定側を通り、次の交点 $\alpha_{j+1}$ で再び右側の安定枝として現れる（傾き $s_{j+1}^+$）。同一の厳密凸関数なので $[\alpha_j, \alpha_{j+1}]$ 上で微分係数は狭義単調増加し、$s_j^- < s_{j+1}^+$ である。これら 2 つの不等式を $j = 1, \dots, k$ にわたり連結すると式~\eqref{eq:slope_chain} を得る。
+各横断的交点 $x_j$ で最小値をとるためには $x > x_j$ において右側の枝が左側の枝を下回る必要があり、$s_j^+ < s_j^-$ が成り立つ。また隣り合う 2 交点 $x_j$ と $x_{j+1}$ のあいだで、$x_j$ で左側の安定枝であった曲線（傾き $s_j^-$）は区間 $(x_j, x_{j+1})$ で不安定側を通り、次の交点 $x_{j+1}$ で再び右側の安定枝として現れる（傾き $s_{j+1}^+$）。同一の厳密凸関数なので $[x_j, x_{j+1}]$ 上で微分係数は狭義単調増加し、$s_j^- < s_{j+1}^+$ である。これら 2 つの不等式を $j = 1, \dots, k$ にわたり連結すると式~\eqref{eq:slope_chain} を得る。
 \end{proof}
 
-証明はわずか 2 行であるが、定理~\ref{thm:slope_mono} は二元 $\sI/\sII$ 相図全体に対して厳格な大域制約を課す（図~\ref{fig:theorem}）。各横断的交点 $\alpha_j$ は、区間 $(s_j^+, s_j^-)$ に対する $0$ の位置によって次の 3 種のいずれかに分類される：
+証明はわずか 2 行であるが、定理~\ref{thm:slope_mono} は二元 $\sI/\sII$ 相図全体に対して厳格な大域制約を課す（図~\ref{fig:theorem}）。各横断的交点 $x_j$ は、区間 $(s_j^+, s_j^-)$ に対する $0$ の位置によって次の 3 種のいずれかに分類される：
 \begin{itemize}
   \item \textbf{下降包晶型（$\mathbf{P^-}$）：} $s_j^+ < s_j^- \le 0$（$\Tdiss$ が増加し、さらに急に増加する）
   \item \textbf{共晶型（$\mathbf{E}$）：} $s_j^+ < 0 < s_j^-$（$D$ の狭義極大点、すなわち $\Tdiss$ の V 字型の谷）
@@ -152,7 +152,7 @@ $[0, 1]$ 上の任意の 2 つの厳密凸 $C^1$ 関数 $\Phi_{\sI}, \Phi_{\sII}
 
 \begin{corollary}[高々 1 共晶定理（At-Most-One-Eutectic Theorem）]
 \label{cor:one_eutectic}
-開区間 $(s_1^+, s_1^-), \dots, (s_k^+, s_k^-)$ は互いに素である。したがって $D(\alpha)$ に生じる共晶型交差 $\mathbf{E}$ は\emph{高々 1 回}であり、すべての交差列は必ず
+開区間 $(s_1^+, s_1^-), \dots, (s_k^+, s_k^-)$ は互いに素である。したがって $D(x)$ に生じる共晶型交差 $\mathbf{E}$ は\emph{高々 1 回}であり、すべての交差列は必ず
 \begin{equation}
   (\mathbf{P^-})^m \, (\mathbf{E})^{0\text{ または }1} \, (\mathbf{P^+})^n \qquad (m, n \ge 0)
 \end{equation}
@@ -163,21 +163,21 @@ $[0, 1]$ 上の任意の 2 つの厳密凸 $C^1$ 関数 $\Phi_{\sI}, \Phi_{\sII}
 \label{cor:peaks}
 各単相区間が内部安定化ピーク（$D$ の極小点、すなわちハイドレート共沸点）を持つ必要十分条件は、左端の傾きが負かつ右端の傾きが正であることである。したがって：
 \begin{enumerate}
-  \item \textbf{谷なし（$\mathbf{E}$ が不在）：} 内部ピークは高々 \emph{1 個}（$p \le 1$）である。とくに異符号再突入列 $\mathbf{P^- P^+}$ は $s_1^+ < 0 < s_2^-$ を満たすため、$\alpha_1$ と $\alpha_2$ のあいだに\emph{必然的にちょうど 1 個}の内部ピークを持つ（$p = 1$）。
-  \item \textbf{谷あり（$\alpha_j$ に $\mathbf{E}$ が存在）：} 内部ピークは高々 \emph{2 個}（$p \le 2$）であり、$\mathbf{E}$ の直左と直右に最大 1 個ずつに限られる。さらに $\mathbf{E}$ に包晶交差が伴う場合（$\mathbf{E P^+}$）、$s_1^+ < 0 < s_2^-$ より $\alpha_1$ と $\alpha_2$ のあいだのピークが必然的に存在するため、$p = 0$（$\mathbf{EP0}$）は不可能であり $p \in \{1, 2\}$ のみが許される。
+  \item \textbf{谷なし（$\mathbf{E}$ が不在）：} 内部ピークは高々 \emph{1 個}（$p \le 1$）である。とくに異符号再突入列 $\mathbf{P^- P^+}$ は $s_1^+ < 0 < s_2^-$ を満たすため、$x_1$ と $x_2$ のあいだに\emph{必然的にちょうど 1 個}の内部ピークを持つ（$p = 1$）。
+  \item \textbf{谷あり（$x_j$ に $\mathbf{E}$ が存在）：} 内部ピークは高々 \emph{2 個}（$p \le 2$）であり、$\mathbf{E}$ の直左と直右に最大 1 個ずつに限られる。さらに $\mathbf{E}$ に包晶交差が伴う場合（$\mathbf{E P^+}$）、$s_1^+ < 0 < s_2^-$ より $x_1$ と $x_2$ のあいだのピークが必然的に存在するため、$p = 0$（$\mathbf{EP0}$）は不可能であり $p \in \{1, 2\}$ のみが許される。
 \end{enumerate}
 \end{corollary}
 
-交差数 $k$ の上限は何によって決まるか。$\sI$ と $\sII$ の $5^{12}$ 小ケージ半径はほぼ同一（$C_{12,g}^{\sI} \approx C_{12,g}^{\sII}$）であるため、差関数 $h(\alpha) = \Phi_{\sI}(\alpha) - \Phi_{\sII}(\alpha)$ には 3 種類のケージ（$5^{12}$, $5^{12}6^2$, $5^{12}6^4$）しか現れず、$h'(\alpha) = 0$ は高々 2 次式（極値 $\le 2$ 個、抽象パラメータ空間では $k \le 3$）となる。任意の正パラメータに対するモンテカルロ探索で検証すると、$k = 3$ を実現するには「$5^{12}$ 小ケージとより大きい $5^{12}6^4$ 大ケージの双方を嫌い、中間の $5^{12}6^2$ だけを強く好む」非物理的ゲストが必要であることが分かる。物理的な分子では $5^{12}6^2$ に入る分子はより広い $5^{12}6^4$ にも入るため、現実の二元 $\sI/\sII$ 混合系はすべて $k \in \{0, 1, 2\}$ に収まる。
+交差数 $k$ の上限は何によって決まるか。$\sI$ と $\sII$ の $5^{12}$ 小ケージ半径はほぼ同一（$C_{12,g}^{\sI} \approx C_{12,g}^{\sII}$）であるため、差関数 $h(x) = \Phi_{\sI}(x) - \Phi_{\sII}(x)$ には 3 種類のケージ（$5^{12}$, $5^{12}6^2$, $5^{12}6^4$）しか現れず、$h'(x) = 0$ は高々 2 次式（極値 $\le 2$ 個、抽象パラメータ空間では $k \le 3$）となる。任意の正パラメータに対するモンテカルロ探索で検証すると、$k = 3$ を実現するには「$5^{12}$ 小ケージとより大きい $5^{12}6^4$ 大ケージの双方を嫌い、中間の $5^{12}6^2$ だけを強く好む」非物理的ゲストが必要であることが分かる。物理的な分子では $5^{12}6^2$ に入る分子はより広い $5^{12}6^4$ にも入るため、現実の二元 $\sI/\sII$ 混合系はすべて $k \in \{0, 1, 2\}$ に収まる。
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig1_theorem_taxonomy.png}
-  \caption{二元 $\sI/\sII$ 包接水和物相転移の数学的基礎と完全分類。(a)~傾き単調性定理の視覚的証明：厳密凸な $\Phi_{\sI}, \Phi_{\sII}$ の連続交点 $\alpha_1 < \alpha_2$ で $s_1^+ < s_1^- < s_2^+ < s_2^-$ が必ず成り立つ。(b)~単調増加する傾き直線上の $0$ の配置から、$\mathbf{EE}$ の不可能性と $k \in \{1, 2\}$ で許される厳密 10 細分類（$A \leftrightarrow B$ 反転を同一視）が導かれる。下段：6 大分類（\textbf{P}, \textbf{PP}, \textbf{E0}, \textbf{E1}, \textbf{E2}, \textbf{EP}）の典型的な等圧 $\Tdiss(y_2)$ 模式図。}
+  \caption{二元 $\sI/\sII$ 包接水和物相転移の数学的基礎と完全分類。(a)~傾き単調性定理の視覚的証明：厳密凸な $\Phi_{\sI}, \Phi_{\sII}$ の連続交点 $x_1 < x_2$ で $s_1^+ < s_1^- < s_2^+ < s_2^-$ が必ず成り立つ。(b)~単調増加する傾き直線上の $0$ の配置から、$\mathbf{EE}$ の不可能性と $k \in \{1, 2\}$ で許される厳密 10 細分類（$A \leftrightarrow B$ 反転を同一視）が導かれる。下段：6 大分類（\textbf{P}, \textbf{PP}, \textbf{E0}, \textbf{E1}, \textbf{E2}, \textbf{EP}）の典型的な等圧 $\Tdiss(y_2)$ 模式図。}
   \label{fig:theorem}
 \end{figure}
 
-左右成分の入れ替え（$\alpha \leftrightarrow 1 - \alpha$、$\mathbf{P^-}$ と $\mathbf{P^+}$ が入れ替わる）を同一視すると、系~\ref{cor:one_eutectic} および系~\ref{cor:peaks} により $k \in \{1, 2\}$ で数学的に許される細分類は\emph{ちょうど 10 通り}となり、それらは自然に \emph{6 つの大分類}へ整理される：
+左右成分の入れ替え（$x \leftrightarrow 1 - x$、$\mathbf{P^-}$ と $\mathbf{P^+}$ が入れ替わる）を同一視すると、系~\ref{cor:one_eutectic} および系~\ref{cor:peaks} により $k \in \{1, 2\}$ で数学的に許される細分類は\emph{ちょうど 10 通り}となり、それらは自然に \emph{6 つの大分類}へ整理される：
 \begin{itemize}
   \item \textbf{谷のない包晶系 2 類型（Paper~I~\cite{matsumoto2026}）：} \textbf{P}（\texttt{P0}, \texttt{P1}）および \textbf{PP}（\texttt{PP0}, \texttt{PP1}, \texttt{P-P+}）。共晶谷が存在しないため、$\sI$ と $\sII$ はすべての構造転移点で $W + F$ 領域を挟まずに連続的に接する。
   \item \textbf{共晶系 4 類型（本研究の主対象）：} \textbf{E0}（$p = 0$）、\textbf{E1}（$p = 1$）、\textbf{E2}（$p = 2$）、および \textbf{EP}（\texttt{EP1}, \texttt{EP2}）。$\Teut$ 以上では共晶角付近で流体曲線 $\CF$ が水境界 $s_W(\theta)$ の内側に潜り込み、水和物はハイドレート非存在の $W + F$ 領域によって複数の孤立安定島へ分断される。
@@ -219,12 +219,12 @@ $[0, 1]$ 上の任意の 2 つの厳密凸 $C^1$ 関数 $\Phi_{\sI}, \Phi_{\sII}
 \section{二元 sI/sII 相図の統一 6 大分類アトラス}
 \label{sec:atlas}
 
-図~\ref{fig:overview6} に、同一の 3 殻 Kihara＋PR-EOS＋VLE モデル（二成分フィッティングなし）で計算した全 6 類型の並列比較を示す。左 2 列が Paper~I の谷のない包晶系、右 4 列が本研究の共晶系である。表~\ref{tab:reps} に、各代表系の 4 相不変点（$Q_1, Q_2$：$W + \sI + \sII + F$ の 4 相共存点）、極大ピーク、および等温断面温度をまとめた。
+図~\ref{fig:overview6} に、同一の 3 殻 Kihara＋PR-EOS＋VLE モデル（二成分フィッティングなし）で計算した全 6 類型の並列比較を示す。上段左 2 パネルが Paper~I の谷のない包晶系、残り 4 パネル（上段右および下段 3 パネル）が本研究の共晶系である。表~\ref{tab:reps} に、各代表系の 4 相不変点（$Q_1, Q_2$：$W + \sI + \sII + F$ の 4 相共存点）、極大ピーク、および等温断面温度をまとめた。
 
 \begin{figure}[!htbp]
   \centering
   \includegraphics[width=\textwidth]{figures/fig2_overview_6classes.png}
-  \caption{3 殻 Kihara＋PR-EOS＋VLE モデルによる二元 $\sI/\sII$ 包接水和物相図の完全 6 大分類比較。縦破線の左：包晶系（\textbf{P}: $\mathrm{CH_4+C_3H_8}$, \textbf{PP}: $\mathrm{CH_4+C_2H_6}$, $50\,\mathrm{atm}$, Paper~I~\cite{matsumoto2026}）。右：共晶系（\textbf{E0}: $\mathrm{C_3H_8+C_2H_6}$, \textbf{E1}: $\mathrm{CO_2+C_3H_8}$ 各 $50\,\mathrm{atm}$, \textbf{E2}: Maekawa の $\mathrm{C_2H_6+Kr}$ $7\,\mathrm{atm}$, \textbf{EP}: $\mathrm{CH_4+CF_4}$ $50\,\mathrm{atm}$）。上段：等圧 3 相解離曲線 $\Tdiss(y_2)$（青 $\sI$, 橙 $\sII$, 準安定延長は破線, 黒丸は 4 相不変点, 赤破線は等温断面温度）。下段：等温フガシティ断面 $(f_1, f_2)$（黒実線 $\CF$, 緑破線 $s_W(\theta)$, 黒破線は $\sI+\sII$ 共存曲線, 赤菱形は VLE ピンチ点）。}
+  \caption{3 殻 Kihara＋PR-EOS＋VLE モデルによる二元 $\sI/\sII$ 包接水和物相図の完全 6 大分類比較（横 3 $\times$ 縦 2 配置）。階段状破線の左上：包晶系（\textbf{P}: $\mathrm{CH_4+C_3H_8}$, \textbf{PP}: $\mathrm{CH_4+C_2H_6}$, $50\,\mathrm{atm}$, Paper~I~\cite{matsumoto2026}）。右側および下段：共晶系（\textbf{E0}: $\mathrm{C_3H_8+C_2H_6}$, \textbf{E1}: $\mathrm{CO_2+C_3H_8}$ 各 $50\,\mathrm{atm}$, \textbf{E2}: Maekawa の $\mathrm{C_2H_6+Kr}$ $7\,\mathrm{atm}$, \textbf{EP}: $\mathrm{CH_4+CF_4}$ $50\,\mathrm{atm}$）。6 類型の各パネル内では、上小図に等圧 3 相解離曲線 $\Tdiss(y_2)$（青 $\sI$, 橙 $\sII$, 準安定延長は破線, 黒丸は 4 相不変点, 赤破線は等温断面温度）を、下小図に等温フガシティ断面 $(f_1, f_2)$（黒実線 $\CF$, 緑破線 $s_W(\theta)$, 黒破線は $\sI+\sII$ 共存曲線, 赤菱形は VLE ピンチ点）を示す。}
   \label{fig:overview6}
 \end{figure}
 
@@ -248,7 +248,7 @@ $[0, 1]$ 上の任意の 2 つの厳密凸 $C^1$ 関数 $\Phi_{\sI}, \Phi_{\sII}
 \end{tabular}}
 \end{table}
 
-図~\ref{fig:overview6} 下段の $(f_1, f_2)$ 等温断面を比べると、包晶系と共晶系の幾何学的差異が明瞭に現れる：
+図~\ref{fig:overview6} 各パネル下の $(f_1, f_2)$ 等温断面を比べると、包晶系と共晶系の幾何学的差異が明瞭に現れる：
 \begin{itemize}
   \item \textbf{P}（$\mathrm{CH_4+C_3H_8}$）と \textbf{PP}（$\mathrm{CH_4+C_2H_6}$）では、$\sI$ と $\sII$ がともに安定な温度域で、両領域は $s_W(\theta)$ から $\CF$ へ伸びる共存曲線（黒破線）で連続的に接しており、ハイドレート非存在の $\Lw + F$ 領域は間に割り込まない。
   \item \textbf{E0}（$\mathrm{C_3H_8+C_2H_6}$）では、$\Teut = 275.64\,\mathrm{K}$ よりわずかに高温の $276.50\,\mathrm{K}$ において、中間角域で $s_W(\theta)$ が $\CF$ の外側に出る。その結果、$f_1$ 軸に接する $\sII$ 島と $f_2$ 軸に接する $\sI$ 島のあいだにハイドレート非存在の $\Lw + F$ 回廊が開く。すなわち、固体を作り得る 2 種類の純ガスを混ぜると中間組成域で固体が融解する。
@@ -351,7 +351,7 @@ $50\,\mathrm{atm}$ における $\mathrm{CO_2} + \mathrm{C_3H_8}$ 系（図~\ref
 
 \subsection{実在流体の非理想性およびゲスト液化に対する頑健性}
 
-定理~\ref{thm:slope_mono} は $\Phi_H(\alpha)$ の厳密凸性を前提としており、これは理想気体で厳密に、また単相超臨界流体でも局所的に成立する。一方、ゲスト液化が生じる場合、$(f_1, f_2)$ 平面上の平衡流体曲線 $\CF(T, P)$ は極角 $\theta_{\mathrm{VLE}}$ の VLE ピンチ点 $(f_1^{\mathrm{VLE}}, f_2^{\mathrm{VLE}})$ に内向きの角を持つ。表~\ref{tab:taxonomy} の理想気体列と PR-EOS＋VLE 列の比較から、次の 2 つの物理的性質が明らかになる：
+定理~\ref{thm:slope_mono} は $\Phi_H(x)$ の厳密凸性を前提としており、これは理想気体で厳密に、また単相超臨界流体でも局所的に成立する。一方、ゲスト液化が生じる場合、$(f_1, f_2)$ 平面上の平衡流体曲線 $\CF(T, P)$ は極角 $\theta_{\mathrm{VLE}}$ の VLE ピンチ点 $(f_1^{\mathrm{VLE}}, f_2^{\mathrm{VLE}})$ に内向きの角を持つ。表~\ref{tab:taxonomy} の理想気体列と PR-EOS＋VLE 列の比較から、次の 2 つの物理的性質が明らかになる：
 \begin{enumerate}
   \item \textbf{交差分類の保存：} ゲスト液化が生じる場合でも、傾き単調性不等式~\eqref{eq:slope_chain} および 6 大分類（\textbf{P}, \textbf{PP}, \textbf{E0}, \textbf{E1}, \textbf{E2}, \textbf{EP}）は実在流体 1,872 条件のすべてで保存される。
   \item \textbf{VLE プラトーとピンチ角の微小極小：} ゲスト凝縮は 2 相 $V + \LHC$ タイラインに沿ってフガシティを固定するため、内部共沸ドームの頂部を水平プラトーに平坦化する（$\mathrm{CH_4 + C_3H_8}$~\cite{matsumoto2026}）。また $\theta_{\mathrm{VLE}}$ 直近の液相側に微小な二次極小（$\sim 10^{-4}$--$10^{-3}\,\mathrm{kJ/mol}$）を付随させることがあるが、$\sI/\sII$ 構造転移のトポロジー自体は変化しない。
@@ -378,7 +378,7 @@ Maekawa~\cite{maekawa2006} による $273.5$ および $276.5\,\mathrm{K}$ の�
 
 \section*{謝辞および生成 AI 利用の宣言}
 
-本研究は JSPS 科研費（24K22187）、JSPS 地域中核・特色ある研究大学強化促進事業（J-PEAKS, JPJS00420230010）、および岡崎共通研究施設 計算科学研究センター（課題番号 26-IMS-C031）の支援を受けた。混合ガス包接水和物の熱力学について有益な議論をいただいた田中秀樹氏・矢ヶ崎琢磨氏ならびに関係各位に感謝する。本論文の作成にあたり、著者はソフトウェア開発、数値検証スクリプト作成、文献照合および草稿執筆において AI アシスタント（Google Gemini）と協働した。物理定式化および分類体系の着想、全解析の指揮、ならびにすべての定理・数値結果・図表・引用の独立検証は著者が行い、本稿の科学的内容に対する全責任は著者が負う。
+本研究は JSPS 科研費（24K22187）、JSPS 地域中核・特色ある研究大学強化促進事業（J-PEAKS, JPJS00420230010）、および岡崎共通研究施設 計算科学研究センター（課題番号 26-IMS-C031）の支援を受けた。混合ガス包接水和物の熱力学について有益な議論をいただいた田中秀樹氏ならびに関係各位に感謝する。本論文の作成にあたり、著者はソフトウェア開発、数値検証スクリプト作成、文献照合および草稿執筆において AI アシスタント（Google Gemini）と協働した。物理定式化および分類体系の着想、全解析の指揮、ならびにすべての定理・数値結果・図表・引用の独立検証は著者が行い、本稿の科学的内容に対する全責任は著者が負う。
 
 \bibliographystyle{unsrtnat}
 \bibliography{references}

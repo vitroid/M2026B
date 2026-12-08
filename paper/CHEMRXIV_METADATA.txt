@@ -8,7 +8,7 @@ Primary: Physical Chemistry
 Secondary: Theoretical and Computational Chemistry
 
 ## Title
-Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams: Eutectic Pinch-Off, Floating Stability Islands, and Re-Entrant Coexistence
+Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams
 
 ## Author
 Masakazu Matsumoto

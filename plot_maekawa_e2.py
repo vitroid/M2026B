@@ -368,13 +368,7 @@ def main() -> None:
     ax_d.view_init(elev=22, azim=-58)
     ax_d.set_title(r"(d) 3D $(z_{\mathrm{Kr}}, r, T)$ twin-dome volume (red outline = $277.38$ K)")
 
-    fig.suptitle(
-        r"E2 Double-Dome Eutectic & Twin Floating Islands: Maekawa (2006) $\mathrm{Kr + C_2H_6}$ System",
-        fontsize=13.0,
-        fontweight="bold",
-        y=0.985,
-    )
-    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.96))
+    fig.tight_layout()
 
     out_path = Path(__file__).resolve().parent / "figures" / "fig_maekawa_kr_c2h6_e2.png"
     out_path.parent.mkdir(parents=True, exist_ok=True)

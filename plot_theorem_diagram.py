@@ -25,7 +25,7 @@ def main() -> None:
     # -----------------------------------------------------------------------
     ax_p = fig.add_subplot(gs[0, 0:3])
     x = np.linspace(0.0, 1.0, 400)
-    # Two clean strictly convex functions crossing twice at alpha_1 ~ 0.25 and alpha_2 ~ 0.85
+    # Two clean strictly convex functions crossing twice at x_1 ~ 0.25 and x_2 ~ 0.85
     g1 = 1.65 * (x - 0.14) ** 2 - 0.42
     g2 = 7.50 * (x - 0.52) ** 2 - 0.72
     diff = g1 - g2
@@ -37,10 +37,10 @@ def main() -> None:
 
     ax_p.plot(x, g1, color="tab:blue", ls="--", lw=1.2, alpha=0.55)
     ax_p.plot(x, g2, color="tab:orange", ls="--", lw=1.2, alpha=0.55)
-    ax_p.plot(np.where(g1 <= g2, x, np.nan), np.where(g1 <= g2, g1, np.nan), color="tab:blue", lw=2.8, label=r"$\Phi_{\mathrm{sI}}(\alpha)$ (strictly convex)")
-    ax_p.plot(np.where(g2 <= g1, x, np.nan), np.where(g2 <= g1, g2, np.nan), color="tab:orange", lw=2.8, label=r"$\Phi_{\mathrm{sII}}(\alpha)$ (strictly convex)")
+    ax_p.plot(np.where(g1 <= g2, x, np.nan), np.where(g1 <= g2, g1, np.nan), color="tab:blue", lw=2.8, label=r"$\Phi_{\mathrm{sI}}(x)$ (strictly convex)")
+    ax_p.plot(np.where(g2 <= g1, x, np.nan), np.where(g2 <= g1, g2, np.nan), color="tab:orange", lw=2.8, label=r"$\Phi_{\mathrm{sII}}(x)$ (strictly convex)")
 
-    # Tangent segments at alpha_1 and alpha_2
+    # Tangent segments at x_1 and x_2
     dx = 0.09
     ax_p.plot([a1 - dx, a1 + dx], [y1 - dg1(a1) * dx, y1 + dg1(a1) * dx], color="#0b4f8a", lw=1.8)
     ax_p.plot([a1 - dx, a1 + dx], [y1 - dg2(a1) * dx, y1 + dg2(a1) * dx], color="#a65200", lw=1.8)
@@ -48,9 +48,9 @@ def main() -> None:
     ax_p.plot([a2 - dx, a2 + dx], [y2 - dg1(a2) * dx, y2 + dg1(a2) * dx], color="#0b4f8a", lw=1.8)
     ax_p.plot([a1, a2], [y1, y2], "ko", ms=6.5, zorder=6)
 
-    ax_p.annotate(r"$\alpha_1$: $s_1^+ < 0 < s_1^-$ (Eutectic E)", xy=(a1, y1), xytext=(0.03, -0.02),
+    ax_p.annotate(r"$x_1$: $s_1^+ < 0 < s_1^-$ (Eutectic E)", xy=(a1, y1), xytext=(0.03, -0.02),
                   arrowprops=dict(arrowstyle="->", lw=1.1), fontsize=8.4, fontweight="bold", color="#7e2f00")
-    ax_p.annotate(r"$\alpha_2$: $0 < s_2^+ < s_2^-$ (Peritectic P$^+$)", xy=(a2, y2), xytext=(0.39, 0.62),
+    ax_p.annotate(r"$x_2$: $0 < s_2^+ < s_2^-$ (Peritectic P$^+$)", xy=(a2, y2), xytext=(0.39, 0.62),
                   arrowprops=dict(arrowstyle="->", lw=1.1), fontsize=8.4, fontweight="bold", color="#1b4f72")
     ax_p.annotate(r"Same convex $\Phi_{\mathrm{sI}}$:" + "\n" + r"$s_1^- < s_2^+$ strictly!",
                   xy=(0.48, 1.65*(0.48-0.14)**2 - 0.42), xytext=(0.24, 0.25),
@@ -60,8 +60,8 @@ def main() -> None:
 
     ax_p.set_xlim(0.0, 1.0)
     ax_p.set_ylim(-1.05, 0.95)
-    ax_p.set_xlabel(r"Guest mole fraction $\alpha$ (lower $\Phi$ = higher $T_{\mathrm{diss}}$)")
-    ax_p.set_ylabel(r"Grand-potential envelope $D(\alpha) = \min\{\Phi_{\mathrm{sI}}, \Phi_{\mathrm{sII}}\}$")
+    ax_p.set_xlabel(r"Guest mole fraction $x$ (lower $\Phi$ = higher $T_{\mathrm{diss}}$)")
+    ax_p.set_ylabel(r"Grand-potential envelope $D(x) = \min\{\Phi_{\mathrm{sI}}, \Phi_{\mathrm{sII}}\}$")
     ax_p.set_title("(a) Slope-Monotonicity Theorem: $s_1^+ < s_1^- < s_2^+ < s_2^-$", fontweight="bold", fontsize=9.8)
     ax_p.legend(loc="upper left", fontsize=8.0, framealpha=0.92)
     ax_p.grid(True, alpha=0.25)
@@ -97,7 +97,7 @@ def main() -> None:
     summary = (
         "Exact Corollaries for $k \\in \\{1, 2\\}$ Crossings (up to $A \\leftrightarrow B$ reversal):\n"
         "• At-Most-One-Eutectic Theorem: 0 can enter at most ONE $(s_j^+, s_j^-)$ gap  $\\Rightarrow$  EE is IMPOSSIBLE.\n"
-        "• Valley-free (Peritectic) family [M2026]:\n"
+        "• Valley-free (Peritectic) family [Paper I]:\n"
         "     P  ($k=1$):  P0 ($p=0$), P1 ($p=1$)           |   PP ($k=2$):  PP0 ($p=0$), PP1 ($p=1$), P$^-$P$^+$ ($p=1$)\n"
         "• Eutectic-bearing family [this work]:\n"
         "     E0 ($p=0$),  E1 ($p=1$),  E2 ($p=2$)       |   EP ($k=2$):  EP1 ($p=1$), EP2 ($p=2$)  [EP0 impossible]\n"
@@ -158,12 +158,6 @@ def main() -> None:
         )
         ax.grid(True, alpha=0.2)
 
-    fig.suptitle(
-        "Mathematical Foundation & Complete 6-Family (10-Fine) Classification of Binary sI/sII Hydrate Transitions",
-        fontsize=12.8,
-        fontweight="bold",
-        y=0.985,
-    )
     out = Path(__file__).resolve().parent / "figures" / "fig1_theorem_taxonomy.png"
     out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out, dpi=220, bbox_inches="tight")

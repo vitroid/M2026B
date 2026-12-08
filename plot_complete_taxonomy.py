@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a complete 2x6 master comparison figure of all 6 sI/sII transition topologies:
+"""Generate a complete 3x2 (6-class, 12-panel) master comparison figure of all 6 sI/sII transition topologies:
 
   Peritectic-like (M2026):
     1. P  (CH4 + C3H8, 50 atm)  -- 1 monotonic peritectic crossing + VLE plateau
@@ -30,22 +30,22 @@ from guests import DEFAULT_STRUCTURES, GUEST_BY_NAME
 CASES = [
     {
         "group": "peritectic",
-        "code": "P: Monotonic Peritectic\n(M2026)",
+        "code": "P: Monotonic Peritectic\n(Paper I)",
         "pair": ("CH4", "C3H8"),
         "P_atm": 50.0,
         "T_slice": 278.00,
         "ylim": (275.0, 301.5),
-        "fingerprint": "No Lw+F gap at Q1\n(sI & sII glued; VLE pinch)",
+        "fingerprint": "No Lw+F gap at Q1\n(continuous sI/sII; VLE pinch)",
         "inset": "P",
     },
     {
         "group": "peritectic",
-        "code": "PP: Re-entrant Peritectic\n(M2026)",
+        "code": "PP: Re-entrant Peritectic\n(Paper I)",
         "pair": ("CH4", "C2H6"),
         "P_atm": 50.0,
         "T_slice": 282.00,
         "ylim": (277.5, 293.0),
-        "fingerprint": "No Lw+F gap at Q1, Q2\n(sII & sI glued across canyon)",
+        "fingerprint": "No Lw+F gap at Q1, Q2\n(continuous sII/sI across canyon)",
         "inset": "PP",
     },
     {
@@ -55,7 +55,7 @@ CASES = [
         "P_atm": 50.0,
         "T_slice": 276.50,
         "ylim": (273.5, 288.5),
-        "fingerprint": "2 axis-anchored islands\n+ central Lw+F sea",
+        "fingerprint": "2 axis-anchored islands\n+ central Lw+F corridor",
         "inset": None,
     },
     {
@@ -65,7 +65,7 @@ CASES = [
         "P_atm": 50.0,
         "T_slice": 286.20,
         "ylim": (276.5, 290.2),
-        "fingerprint": "1 detached floating sII island\n(both pure ends melted)",
+        "fingerprint": "1 detached floating sII island\n(both pure hydrates unstable)",
         "inset": None,
     },
     {
@@ -98,12 +98,17 @@ def main() -> None:
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
 
-    plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 9.2})
-    fig, axes = plt.subplots(2, 6, figsize=(24.0, 8.6))
+    plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42, "font.size": 11.0})
+    fig = plt.figure(figsize=(15.6, 14.4))
+    gs = fig.add_gridspec(5, 3, height_ratios=[1.0, 0.92, 0.28, 1.0, 0.92], hspace=0.36, wspace=0.27)
 
     sA, sB = DEFAULT_STRUCTURES[0].name, DEFAULT_STRUCTURES[1].name
+    axes_t = []
+    axes_f = []
 
-    for col, spec in enumerate(CASES):
+    for idx, spec in enumerate(CASES):
+        block_row = idx // 3
+        col = idx % 3
         gA = GUEST_BY_NAME[spec["pair"][0]]
         gB = GUEST_BY_NAME[spec["pair"][1]]
         P_Pa = spec["P_atm"] * ATM_TO_PA
@@ -117,11 +122,10 @@ def main() -> None:
         t2 = np.array([p.T_diss for p in ridges[sB]], dtype=np.float64)
         t1c = np.where(np.isfinite(t1), t1, -np.inf)
         t2c = np.where(np.isfinite(t2), t2, -np.inf)
-        tb = np.fmax(t1, t2)
-        tA = float(tb[0])
 
-        # --- Row 1: T_diss(y2) ---
-        ax1 = axes[0, col]
+        # --- Top sub-row of block: T_diss(y2) ---
+        ax1 = fig.add_subplot(gs[block_row * 3, col])
+        axes_t.append(ax1)
         ax1.plot(y, t1, color="tab:blue", ls="--", lw=0.9, alpha=0.45)
         ax1.plot(y, t2, color="tab:orange", ls="--", lw=0.9, alpha=0.45)
         ax1.plot(np.where(t1c >= t2c, y, np.nan), np.where(t1c >= t2c, t1, np.nan), color="tab:blue", lw=2.4, label="sI")
@@ -135,7 +139,7 @@ def main() -> None:
         title_col = "#1b4f72" if spec["group"] == "peritectic" else "#7e2f00"
         ax1.set_title(
             f"{spec['code']}\n{gA.name} + {gB.name} ({spec['P_atm']:g} atm)",
-            fontsize=9.4,
+            fontsize=11.0,
             fontweight="bold",
             color=title_col,
         )
@@ -143,8 +147,8 @@ def main() -> None:
         if col == 0:
             ax1.set_ylabel("Dissociation temp. $T_{\\mathrm{diss}}$ [K]")
 
-        leg_loc = "upper left" if col in (0, 1, 2) else ("lower center" if col == 3 else "lower left")
-        ax1.legend(loc=leg_loc, fontsize=7.4, framealpha=0.92)
+        leg_loc = "upper left" if idx in (0, 1, 2) else ("lower center" if idx == 3 else "lower left")
+        ax1.legend(loc=leg_loc, fontsize=8.8, framealpha=0.92)
         ax1.grid(True, alpha=0.28)
 
         # Clean zoomed insets (high zorder so main markers never bleed through)
@@ -158,8 +162,8 @@ def main() -> None:
             for q in quads:
                 ax_in.plot(q.y2_gas, q.T, "ko", ms=4.2, zorder=6)
             ax_in.set_ylim(279.0, 286.0)
-            ax_in.tick_params(labelsize=6.8)
-            ax_in.set_title("Trace $Q_1$ (monotonic)", fontsize=7.2)
+            ax_in.tick_params(labelsize=7.5)
+            ax_in.set_title("Trace $Q_1$ (monotonic)", fontsize=8.0)
             ax_in.grid(True, alpha=0.25)
         elif spec["inset"] == "PP":
             ax_in = ax1.inset_axes([0.38, 0.22, 0.56, 0.34])
@@ -172,8 +176,8 @@ def main() -> None:
                 if q.y2_gas < 0.05:
                     ax_in.plot(q.y2_gas, q.T, "ko", ms=4.2, zorder=6)
             ax_in.set_ylim(279.5, 282.2)
-            ax_in.tick_params(labelsize=6.8)
-            ax_in.set_title("Trace $Q_1$ (sI$\\to$sII)", fontsize=7.2)
+            ax_in.tick_params(labelsize=7.5)
+            ax_in.set_title("Trace $Q_1$ (sI$\\to$sII)", fontsize=8.0)
             ax_in.grid(True, alpha=0.25)
         elif spec["inset"] == "E2":
             ax_in = ax1.inset_axes([0.34, 0.10, 0.56, 0.40])
@@ -186,8 +190,8 @@ def main() -> None:
                 ax_in.plot(q.y2_gas, q.T, "ko", ms=4.2, zorder=6)
             ax_in.set_xlim(0.10, 0.42)
             ax_in.set_ylim(276.95, 277.80)
-            ax_in.tick_params(labelsize=6.8)
-            ax_in.set_title("Zoom: sI peak & $Q_1$ valley", fontsize=7.2)
+            ax_in.tick_params(labelsize=7.5)
+            ax_in.set_title("Zoom: sI peak & $Q_1$ valley", fontsize=8.0)
             ax_in.grid(True, alpha=0.25)
         elif spec["inset"] == "EP":
             ax_in = ax1.inset_axes([0.14, 0.28, 0.58, 0.40])
@@ -201,12 +205,13 @@ def main() -> None:
                     ax_in.plot(q.y2_gas, q.T, "ko", ms=4.2, zorder=6)
             ax_in.set_xlim(-0.005, 0.45)
             ax_in.set_ylim(279.55, 280.75)
-            ax_in.tick_params(labelsize=6.8)
-            ax_in.set_title("Zoom: $Q_1$ & floating sII", fontsize=7.2)
+            ax_in.tick_params(labelsize=7.5)
+            ax_in.set_title("Zoom: $Q_1$ & floating sII", fontsize=8.0)
             ax_in.grid(True, alpha=0.25)
 
-        # --- Row 2: Critical isothermal slice (f1, f2) ---
-        ax2 = axes[1, col]
+        # --- Bottom sub-row of block: Critical isothermal slice (f1, f2) ---
+        ax2 = fig.add_subplot(gs[block_row * 3 + 1, col])
+        axes_f.append(ax2)
         sl = extract_binary_isothermal_domains(
             T_sl, P_Pa, (gA, gB), DEFAULT_STRUCTURES, use_eos=True, n_theta=260, n_s=10, water_phase="auto"
         )
@@ -233,7 +238,7 @@ def main() -> None:
         ax2.set_title(
             f"$T = {T_sl:.2f}$ K: {len(sl.loops_f[sA])} sI + {len(sl.loops_f[sB])} sII"
             + (f" ({n_bands} coex.)" if n_bands else " (pinched)"),
-            fontsize=8.9,
+            fontsize=9.8,
         )
         ax2.text(
             0.97,
@@ -242,7 +247,7 @@ def main() -> None:
             transform=ax2.transAxes,
             ha="right",
             va="top",
-            fontsize=7.5,
+            fontsize=8.3,
             bbox=dict(
                 boxstyle="round,pad=0.28",
                 facecolor="#eef6fc" if spec["group"] == "peritectic" else "#fff5eb",
@@ -252,38 +257,38 @@ def main() -> None:
         )
         ax2.grid(True, alpha=0.28)
 
-    fig.suptitle(
-        "Complete Taxonomy of Binary sI/sII Hydrate Phase Diagrams: Peritectic (P, PP) vs. Eutectic (E0, E1, E2, EP)  [3-shell Kihara, PR-EOS + VLE]",
-        fontsize=13.0,
-        fontweight="bold",
-        y=0.985,
-    )
-    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.945))
+    fig.subplots_adjust(left=0.060, right=0.985, top=0.885, bottom=0.045)
 
-    # Draw vertical dashed separator between Peritectic (cols 0-1) and Eutectic (cols 2-5)
-    pos_left = axes[0, 1].get_position()
-    pos_right = axes[0, 2].get_position()
-    x_sep = 0.5 * (pos_left.x1 + pos_right.x0)
+    # Draw stepped dashed separator between Peritectic (top-left 2: P, PP) and Eutectic (E0 + bottom row E1, E2, EP)
+    p00 = axes_t[0].get_position()
+    p01 = axes_t[1].get_position()
+    p02 = axes_t[2].get_position()
+    p11 = axes_f[1].get_position()
+    p20 = axes_t[3].get_position()
+
+    x_sep = 0.5 * (p01.x1 + p02.x0)
+    y_sep = 0.5 * ((p11.y0 - 0.036) + (p20.y1 + 0.048))
+    y_top = 0.975
     fig.add_artist(
-        Line2D([x_sep, x_sep], [0.04, 0.94], transform=fig.transFigure, color="dimgray", ls="--", lw=1.6, alpha=0.75)
+        Line2D([p00.x0 - 0.035, x_sep, x_sep], [y_sep, y_sep, y_top], transform=fig.transFigure, color="dimgray", ls="--", lw=1.8, alpha=0.8)
     )
     fig.text(
-        0.5 * (axes[0, 0].get_position().x0 + pos_left.x1),
-        0.952,
-        "PERITECTIC-LIKE (M2026): Continuous sI/sII Contact",
+        0.5 * (p00.x0 + p01.x1),
+        0.955,
+        "PERITECTIC-LIKE (Paper I): Continuous sI/sII Contact",
         ha="center",
         va="center",
-        fontsize=10.2,
+        fontsize=11.2,
         fontweight="bold",
         color="#1b4f72",
     )
     fig.text(
-        0.5 * (pos_right.x0 + axes[0, 5].get_position().x1),
-        0.952,
-        "EUTECTIC-LIKE (this work): Lw+F Corridor & Floating Islands above T_eut  (EE forbidden by convexity)",
+        0.5 * (p02.x0 + p02.x1),
+        0.955,
+        "EUTECTIC-LIKE (this work):\nLw+F Gap & Floating Islands",
         ha="center",
         va="center",
-        fontsize=10.2,
+        fontsize=10.8,
         fontweight="bold",
         color="#7e2f00",
     )

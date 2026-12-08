@@ -78,7 +78,7 @@ def main() -> None:
     ax.axhline(0.0, color="#888888", lw=0.7, alpha=0.5)
     ax.set_xlim(-0.02, 1.02)
     ax.set_xlabel(r"Guest mole fraction $y_{\mathrm{C_3H_8}}$")
-    ax.set_ylabel(r"Relative stability $-[D(\alpha) - D(0)]$ [kJ/mol]")
+    ax.set_ylabel(r"Relative stability $-[D(x) - D(0)]$ [kJ/mol]")
     ax.set_title(r"(a) $\mathrm{CO_2 + C_3H_8}$ (273.15 K): P $\to$ E0 $\to$ E1", fontweight="bold")
     ax.legend(loc="lower right", fontsize=8.0, framealpha=0.92)
     ax.grid(True, alpha=0.25)
@@ -107,7 +107,7 @@ def main() -> None:
     ax.axhline(0.0, color="#888888", lw=0.7, alpha=0.5)
     ax.set_xlim(-0.02, 1.02)
     ax.set_xlabel(r"Guest mole fraction $y_{\mathrm{C_2H_4}}$")
-    ax.set_ylabel(r"Relative stability $-[D(\alpha) - D(0)]$ [kJ/mol]")
+    ax.set_ylabel(r"Relative stability $-[D(x) - D(0)]$ [kJ/mol]")
     ax.set_title(r"(b) $\mathrm{C_3H_8 + C_2H_4}$ (273.15 K): E0 $\to$ E1 $\to$ P", fontweight="bold")
     ax.legend(loc="upper left", fontsize=8.0, framealpha=0.92)
     ax.grid(True, alpha=0.25)
@@ -179,12 +179,6 @@ def main() -> None:
     ax.legend(loc="upper left", fontsize=7.8, framealpha=0.92)
     ax.grid(True, alpha=0.25)
 
-    fig.suptitle(
-        "Pressure-Driven Topological Transitions Within Single Binary Hydrate Systems (Blue = sI, Orange = sII)",
-        fontsize=12.0,
-        fontweight="bold",
-        y=1.01,
-    )
     fig.tight_layout()
     out = Path(__file__).resolve().parent / "paper" / "figures" / "fig7_pressure_transitions.png"
     out.parent.mkdir(parents=True, exist_ok=True)

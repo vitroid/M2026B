@@ -138,14 +138,6 @@ def plot_binary_atlas_panel(
     t_max = float(np.nanmax(t_best))
 
     fig = plt.figure(figsize=(14.2, 11.0))
-    eos_tag = "PR-EOS + VLE" if use_eos else "Ideal gas"
-    title_prefix = f"{category_label}: " if category_label else ""
-    fig.suptitle(
-        f"{title_prefix}{guest_a.name} + {guest_b.name} at $P = {P_atm:g}$ atm ({eos_tag}, 3-shell Kihara)",
-        fontsize=12.5,
-        fontweight="bold",
-        y=0.985,
-    )
 
     # ------------------------------------------------------------------
     # (a) 3-phase dissociation ridge T_diss(y2) with Naito +/- shading
@@ -374,7 +366,7 @@ def plot_binary_atlas_panel(
         fontsize=7.5,
     )
 
-    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.96))
+    fig.tight_layout()
     if output_paths:
         _save_fig(fig, output_paths)
     plt.close(fig)
