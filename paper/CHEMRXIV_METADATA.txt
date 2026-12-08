@@ -1,7 +1,7 @@
 # ChemRxiv Submission Metadata (copy-paste ready)
 
 ## Upload File
-paper/main.pdf
+paper/M2026B.pdf
 
 ## Categories
 Primary: Physical Chemistry

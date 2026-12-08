@@ -28,8 +28,8 @@ A self-contained sequel to [`M2026`](https://github.com/vitroid/M2026) ([ChemRxi
 - `plot_maekawa_e2.py` — Generates Figure 3 (Maekawa 2006 $\mathrm{Kr + C_2H_6}$ benchmark and 3D twin-floating-island atlas).
 - `plot_atlas.py` — Generates Figures 4–6 (3D non-stoichiometric $(z_2, r, T)$ atlases for `E0`, `E1`, `EP`).
 - `plot_pressure_transitions.py` — Generates Figure 7 (isobaric pressure-sweep topology transitions and `E2` twin-island temperature window).
-- `paper/main.tex` & `paper/main.pdf` — English ChemRxiv manuscript.
-- `paper/main_ja.tex` & `paper/main_ja.pdf` — Japanese LaTeX companion manuscript (compiled with LuaLaTeX / `ltjsarticle`).
+- `paper/M2026B.tex` & `paper/M2026B.pdf` — English ChemRxiv manuscript.
+- `paper/M2026B-ja.tex` & `paper/M2026B-ja.pdf` — Japanese LaTeX companion manuscript (compiled with LuaLaTeX / `ltjsarticle`).
 
 ## Usage
 
