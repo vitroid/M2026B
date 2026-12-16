@@ -27,5 +27,5 @@ clathrate hydrate, phase diagram, van der Waals-Platteeuw theory, grand potentia
 - Research Center for Computational Science (Project No. 26-IMS-C031)
 
 ## Data and Code Availability
-- https://github.com/vitroid/vdwp (tag M2026B / v0.3.0, commit a949e0a)
-- https://github.com/vitroid/M2026B
+- https://github.com/vitroid/vdwp (tag M2026B / v0.3.0, commit a949e0a, SWHID: swh:1:rel:c01085d7ea901e12e45b18b35c730310d9cb90ab)
+- https://github.com/vitroid/M2026B (tag v1.0, SWHID: swh:1:rel:98c9f8afaac38c10a6c44356ce72e23a47b7c055)

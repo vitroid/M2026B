@@ -15,7 +15,16 @@ authors:
 repository-code: "https://github.com/vitroid/M2026B"
 url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013681"
 doi: "10.26434/chemrxiv.15013681"
-# Software Heritage SWHIDs will be populated in a follow-up commit after tagging and archiving v1.0.
+identifiers:
+  - type: swh
+    value: "swh:1:rel:98c9f8afaac38c10a6c44356ce72e23a47b7c055"
+    description: "Software Heritage permanent archive of M2026B v1.0 release (ISO/IEC 18670 SWHID)"
+  - type: swh
+    value: "swh:1:rev:418e762c2c967a9be5d6c9fb6dbc63fcc2a91ceb"
+    description: "Software Heritage permanent archive of M2026B v1.0 commit"
+  - type: swh
+    value: "swh:1:rel:c01085d7ea901e12e45b18b35c730310d9cb90ab"
+    description: "Software Heritage permanent archive of pinned dependency vdwp M2026B release"
 abstract: >-
   Companion Agent-Native Research Artifact (machine-readable claims, executable
   verification tests, exploration/review logs, analysis scripts, figures, and

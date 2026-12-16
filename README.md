@@ -1,10 +1,14 @@
 # M2026B: Complete Topological Classification of Binary sI/sII Clathrate Hydrate Phase Diagrams
 
+[![SWH](https://archive.softwareheritage.org/badge/swh:1:rel:98c9f8afaac38c10a6c44356ce72e23a47b7c055/)](https://archive.softwareheritage.org/swh:1:rel:98c9f8afaac38c10a6c44356ce72e23a47b7c055;origin=https://github.com/vitroid/M2026B;visit=swh:1:snp:d0b567371be3ef8e0a5a4fff92fdb9893e5bf238)
+[![vdwp SWH](https://archive.softwareheritage.org/badge/swh:1:rel:c01085d7ea901e12e45b18b35c730310d9cb90ab/)](https://archive.softwareheritage.org/swh:1:rel:c01085d7ea901e12e45b18b35c730310d9cb90ab;origin=https://github.com/vitroid/vdwp;visit=swh:1:snp:2f8698ccb1af9ee1f022a68a439737e370f79b50)
+
 Companion code and manuscript repository for:
 
 > **Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams**  
 > Masakazu Matsumoto (2026)  
-> Preprint: [ChemRxiv (`10.26434/chemrxiv.15013681`)](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013681)
+> Preprint: [ChemRxiv (`10.26434/chemrxiv.15013681`)](https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013681)  
+> Permanent Archive (ISO/IEC 18670): [`swh:1:rel:98c9f8afaac38c10a6c44356ce72e23a47b7c055`](https://archive.softwareheritage.org/swh:1:rel:98c9f8afaac38c10a6c44356ce72e23a47b7c055;origin=https://github.com/vitroid/M2026B;visit=swh:1:snp:d0b567371be3ef8e0a5a4fff92fdb9893e5bf238) (`M2026B` `v1.0`) · [`swh:1:rel:c01085d7ea901e12e45b18b35c730310d9cb90ab`](https://archive.softwareheritage.org/swh:1:rel:c01085d7ea901e12e45b18b35c730310d9cb90ab;origin=https://github.com/vitroid/vdwp;visit=swh:1:snp:2f8698ccb1af9ee1f022a68a439737e370f79b50) (`vdwp` `M2026B`)
 
 A self-contained sequel to [`M2026`](https://github.com/vitroid/M2026) ([ChemRxiv](https://doi.org/10.26434/chemrxiv.15013513/v2)), packaged as an **Agent-Native Research Artifact** (see [`AGENTS.md`](AGENTS.md), [`claims.yaml`](claims.yaml), [`EXPLORATION.md`](EXPLORATION.md), and [`tests/test_claims.py`](tests/test_claims.py)) and built on the open-source Python thermodynamics library [`vdwp`](https://github.com/vitroid/vdwp) (reproducible with annotated tag `M2026B` / `v0.3.0`, commit `a949e0a`).
 
