@@ -101,7 +101,7 @@ def main() -> None:
         "     P  ($k=1$):  P0 ($p=0$), P1 ($p=1$)           |   PP ($k=2$):  PP0 ($p=0$), PP1 ($p=1$), P$^-$P$^+$ ($p=1$)\n"
         "• Eutectic-bearing family [this work]:\n"
         "     E0 ($p=0$),  E1 ($p=1$),  E2 ($p=2$)       |   EP ($k=2$):  EP1 ($p=1$), EP2 ($p=2$)  [EP0 impossible]\n"
-        "• Non-polar 3-shell Kihara verification (3,744 ideal & PR-EOS+VLE cases): 0 violations, 0 exotic crossings."
+        "• 13-guest 3-shell Kihara (1,872 ideal + 1,872 PR-EOS + 234 isobaric): 0 crossing/monotonicity violations."
     )
     ax_n.text(
         0.2, 0.45, summary, fontsize=8.5, va="bottom", ha="left", linespacing=1.48,

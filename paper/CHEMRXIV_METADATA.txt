@@ -15,8 +15,8 @@ Masakazu Matsumoto
 Affiliation: Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan
 Email: vitroid@gmail.com
 
-## Abstract (plain text, equation-free, 147 words)
-Binary mixed-gas clathrate hydrates exhibit diverse structural transitions between cubic structures I and II, including re-entrant sequences, eutectic-like destabilization, and single or double hydrate azeotropes. Whether these behaviors exhaust a finite set of phase-diagram topologies, and how they appear in three-dimensional non-stoichiometric phase space, has remained unclear. We show that the strict convexity of the van der Waals-Platteeuw grand potential enforces a strict ordering of slopes across all structural transitions. Consequently, at most one eutectic-like valley and at most two azeotropic stability peaks can occur, confining all physical binary transitions to six topological families (two peritectic-like and four eutectic-like) that remain robust under a real-fluid equation of state with vapor-liquid equilibrium. Three-dimensional non-stoichiometric phase diagrams of the eutectic families reveal pinch-off and detached stability islands, including regimes above the pure-component dissociation temperatures where two isolated islands of different crystal structures exist simultaneously in a hydrate-free fluid.
+## Abstract (plain text, equation-free)
+Binary mixed-gas clathrate hydrates exhibit diverse structural transitions between cubic structures I and II, including re-entrant sequences, eutectic-like destabilization, and single or double hydrate azeotropes. Whether these behaviors exhaust a finite set of phase-diagram topologies within van der Waals-Platteeuw (vdWP) theory, and how they appear in three-dimensional non-stoichiometric phase space, has remained unclear. We show that the strict convexity of the ideal-gas vdWP grand potential enforces a strict ordering of slopes across all structural transitions, holding rigorously both for fixed-(T, P) grand-potential envelopes and for isothermal dissociation-pressure curves. Consequently, at most one eutectic-like valley and at most two azeotropic stability peaks can occur, classifying all binary transitions with up to two crossings into six topological families (two peritectic-like and four eutectic-like). Exhaustive evaluation across 13 non-polar guests shows that the six-family crossing taxonomy remains intact under a real-fluid Peng-Robinson equation of state with vapor-liquid equilibrium (VLE), with zero peak-bound violations in single-phase real fluids and only minor liquid-side kinks induced by VLE condensation corners. Three-dimensional non-stoichiometric phase diagrams of the eutectic families reveal pinch-off and detached stability islands, and predict regimes above the pure-component dissociation temperatures where two isolated islands of different crystal structures exist simultaneously in a hydrate-free fluid.
 
 ## Keywords
 clathrate hydrate, phase diagram, van der Waals-Platteeuw theory, grand potential, structure I, structure II, hydrate azeotrope, eutectic transition, Kr + C2H6, mixed-gas hydrate
@@ -27,5 +27,5 @@ clathrate hydrate, phase diagram, van der Waals-Platteeuw theory, grand potentia
 - Research Center for Computational Science (Project No. 26-IMS-C031)
 
 ## Data and Code Availability
-- https://github.com/vitroid/vdwp
+- https://github.com/vitroid/vdwp (tag M2026B / v0.3.0, commit a949e0a)
 - https://github.com/vitroid/M2026B

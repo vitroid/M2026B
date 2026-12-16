@@ -1,7 +1,7 @@
 [tool.poetry]
-name = "nm2027b"
+name = "m2026b"
 version = "0.1.0"
-description = "Three-dimensional non-stoichiometric phase diagrams and exotic sI/sII transitions across the seven binary clathrate hydrate mixing categories."
+description = "Complete topological classification and 3D non-stoichiometric phase diagrams of binary sI/sII clathrate hydrate structural transitions."
 authors = ["vitroid <vitroid@gmail.com>"]
 readme = "README.md"
 package-mode = false

@@ -152,7 +152,7 @@ def classify_envelope(
     return coarse, fine, len(cross_indices), n_peaks, mono_ok
 
 
-def run_census(use_eos: bool, Ts: list[float], Ps: list[float]) -> None:
+def run_census(use_eos: bool, Ts: list[float], Ps: list[float]) -> dict:
     al = build_alpha_grid()
     guests = SK08_NONPOLAR_GUESTS
     s0, s1 = DEFAULT_STRUCTURES
@@ -160,6 +160,8 @@ def run_census(use_eos: bool, Ts: list[float], Ps: list[float]) -> None:
 
     coarse_counts: Counter[str] = Counter()
     fine_counts: Counter[str] = Counter()
+    fine_no_vle: Counter[str] = Counter()
+    fine_with_vle: Counter[str] = Counter()
     examples: dict[str, list[str]] = defaultdict(list)
     mono_violations: list[str] = []
     exotics: list[str] = []
@@ -179,11 +181,13 @@ def run_census(use_eos: bool, Ts: list[float], Ps: list[float]) -> None:
 
             for i in range(n_g):
                 for j in range(i + 1, n_g):
+                    has_vle = False
                     if use_eos:
                         fc = compute_binary_fluid_curve(
                             T, Pa, [guests[i], guests[j]], use_eos=True, n_pts=220
                         )
-                        if fc.has_vle:
+                        has_vle = bool(fc.has_vle)
+                        if has_vle:
                             vle_count += 1
                         # Order along fugacity angle theta = atan2(f2, f1), which is strictly
                         # monotone along the equilibrium fluid boundary C_F even across VLE
@@ -213,6 +217,10 @@ def run_census(use_eos: bool, Ts: list[float], Ps: list[float]) -> None:
                     tag = f"{guests[i].name}+{guests[j].name}({T:.1f}K,{P:g}atm)"
                     coarse_counts[coarse] += 1
                     fine_counts[fine] += 1
+                    if has_vle:
+                        fine_with_vle[fine] += 1
+                    else:
+                        fine_no_vle[fine] += 1
                     if len(examples[fine]) < 3:
                         examples[fine].append(tag)
                     if not mono_ok:
@@ -222,14 +230,129 @@ def run_census(use_eos: bool, Ts: list[float], Ps: list[float]) -> None:
 
     mode = "PR-EOS + convex-hull VLE" if use_eos else "Ideal-gas vdWP"
     total = sum(coarse_counts.values())
-    print(f"\n=== {mode} ({total} pair-conditions; VLE present in {vle_count}) ===")
-    print("Coarse 6-family counts:")
-    for fam in ["Single", "P", "PP", "E0", "E1", "E2", "EP", "EXOTIC"]:
-        if coarse_counts[fam]:
-            print(f"  {fam:8s}: {coarse_counts[fam]:5d}")
-    print("Fine 10-subtype counts:")
+    assert total == len(Ts) * len(Ps) * (n_g * (n_g - 1) // 2)
+    assert sum(fine_counts.values()) == total
+    print(f"\n=== {mode} ({total} pair-conditions; single-phase: {total - vle_count}, VLE: {vle_count}) ===")
+    print("Coarse family counts (all keys):")
+    for fam in sorted(coarse_counts.keys()):
+        print(f"  {fam:8s}: {coarse_counts[fam]:5d}")
+    print("Fine subtype counts (total | single-phase | VLE):")
     for k, v in sorted(fine_counts.items()):
-        print(f"  {k:12s}: {v:5d}  e.g. {examples[k][:2]}")
+        print(
+            f"  {k:12s}: {v:5d}  (1-phase: {fine_no_vle[k]:4d}, VLE: {fine_with_vle[k]:4d})"
+            f"  e.g. {examples[k][:2]}"
+        )
+    print(f"Total fine count check:        {sum(fine_counts.values())} == {total}")
+    print(f"Slope-Monotonicity violations: {len(mono_violations)}")
+    if mono_violations:
+        for mv in mono_violations[:5]:
+            print("  !", mv)
+    print(f"Exotic (non-6-family) cases:   {len(exotics)}")
+    if exotics:
+        for ex in exotics[:5]:
+            print("  !", ex)
+    return {
+        "total": total,
+        "vle": vle_count,
+        "coarse": coarse_counts,
+        "fine": fine_counts,
+        "fine_no_vle": fine_no_vle,
+        "fine_with_vle": fine_with_vle,
+        "mono_violations": mono_violations,
+        "exotics": exotics,
+    }
+
+
+def run_isobaric_ridge_census(Ps: list[float], use_eos: bool = False) -> None:
+    """Directly classify isobaric three-phase dissociation curves T_diss(y2) across all 78 pairs.
+
+    Because higher T_diss corresponds to higher stability (opposite sign to D), we pass
+    ``(-T_sI, -T_sII)`` into ``classify_envelope`` over compositions where both hydrates form.
+    """
+    from scipy.optimize import brentq
+    from vdwp.reference import delta_mu_beta_water
+
+    guests = SK08_NONPOLAR_GUESTS
+    s0, s1 = DEFAULT_STRUCTURES
+    n_g = len(guests)
+    T_tab = np.linspace(150.0, 380.0, 231)
+    L_tab = {
+        st.name: {c: np.zeros((len(T_tab), n_g)) for c in st.cage_counts}
+        for st in DEFAULT_STRUCTURES
+    }
+    for it, Tv in enumerate(T_tab):
+        sysT = HydrateSystem(float(Tv), 10.0 * ATM_TO_PA, guests, DEFAULT_STRUCTURES, n_grid=120)
+        for st in DEFAULT_STRUCTURES:
+            for c in st.cage_counts:
+                L_tab[st.name][c][it, :] = sysT.langmuir[st.name][c]
+
+    ys = np.unique(
+        np.concatenate([
+            np.array([0.0]),
+            np.geomspace(1e-5, 0.05, 25),
+            np.linspace(0.05, 0.95, 91),
+            1.0 - np.geomspace(1e-5, 0.05, 25),
+            np.array([1.0]),
+        ])
+    )
+
+    coarse_counts: Counter[str] = Counter()
+    fine_counts: Counter[str] = Counter()
+    mono_violations: list[str] = []
+    exotics: list[str] = []
+    skipped = 0
+
+    for P in Ps:
+        Pa = P * ATM_TO_PA
+        dm_tab = {
+            st.name: np.array([delta_mu_beta_water(float(Tv), Pa, st) for Tv in T_tab])
+            for st in DEFAULT_STRUCTURES
+        }
+
+        def solve_T(st, gi: int, gj: int, y2: float) -> float:
+            def res(T: float) -> float:
+                f1, f2 = Pa * (1.0 - y2), Pa * y2
+                val = float(np.interp(T, T_tab, dm_tab[st.name]))
+                for c, cnt in st.cage_counts.items():
+                    c1 = float(np.interp(T, T_tab, L_tab[st.name][c][:, gi]))
+                    c2 = float(np.interp(T, T_tab, L_tab[st.name][c][:, gj]))
+                    val -= (cnt / st.nw) * R_KJ * T * np.log1p(c1 * f1 + c2 * f2)
+                return val
+
+            v_lo = res(float(T_tab[0]))
+            v_hi = res(float(T_tab[-1]))
+            if v_lo * v_hi > 0.0:
+                return np.nan
+            return float(brentq(res, float(T_tab[0]), float(T_tab[-1]), xtol=1e-6))
+
+        for i in range(n_g):
+            for j in range(i + 1, n_g):
+                t0 = np.array([solve_T(s0, i, j, float(y)) for y in ys])
+                t1 = np.array([solve_T(s1, i, j, float(y)) for y in ys])
+                # Skip only if the dominant hydrate leaves the [150, 380] K bracket
+                # or neither hydrate forms at some composition
+                if not np.all(np.isfinite(t0) | np.isfinite(t1)):
+                    skipped += 1
+                    continue
+                # If a branch hits > 380 K, res(380) < 0 -> skip to avoid artificial clipping
+                t0c = np.where(np.isfinite(t0), t0, 100.0)
+                t1c = np.where(np.isfinite(t1), t1, 100.0)
+                coarse, fine, nc, npk, mono_ok = classify_envelope(
+                    ys, -t0c, -t1c, tol_diff=1e-4, tol_slope=1e-4, tol_peak=0.01
+                )
+                coarse_counts[coarse] += 1
+                fine_counts[fine] += 1
+                tag = f"{guests[i].name}+{guests[j].name}({P:g}atm)"
+                if not mono_ok:
+                    mono_violations.append(f"{fine}: {tag}")
+                if coarse == "EXOTIC":
+                    exotics.append(f"{fine}: {tag}")
+
+    mode = "Isobaric T_diss(y2) ideal-gas" if not use_eos else "Isobaric T_diss(y2) PR-EOS"
+    total = sum(coarse_counts.values())
+    print(f"\n=== {mode} ({total} ridges classified, {skipped} skipped outside [150,380] K) ===")
+    for k, v in sorted(fine_counts.items()):
+        print(f"  {k:12s}: {v:5d}")
     print(f"Slope-Monotonicity violations: {len(mono_violations)}")
     if mono_violations:
         for mv in mono_violations[:5]:
@@ -245,6 +368,7 @@ def main() -> None:
     Ps = [1.0, 5.0, 10.0, 25.0, 50.0, 100.0]
     run_census(use_eos=False, Ts=Ts, Ps=Ps)
     run_census(use_eos=True, Ts=Ts, Ps=Ps)
+    run_isobaric_ridge_census(Ps=[7.0, 50.0, 100.0], use_eos=False)
 
 
 if __name__ == "__main__":

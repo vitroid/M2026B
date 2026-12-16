@@ -1,0 +1,222 @@
+# Machine-Readable Scientific Claims & Provenance Specification
+# Read AGENTS.md for the Source-of-Truth Hierarchy.
+
+artifact:
+  id: "M2026B"
+  title: "Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams"
+  version: "1.0.0"
+  authors:
+    - "Masakazu Matsumoto"
+  preprint_url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013681"
+  doi: "10.26434/chemrxiv.15013681"
+  repository_url: "https://github.com/vitroid/M2026B"
+  dependencies:
+    - name: "vdwp"
+      repository: "https://github.com/vitroid/vdwp"
+      pinned_tag: "M2026B"
+      pinned_commit: "a949e0a5371cc88492113823cdc55a70552641ff"
+
+assumptions:
+  - id: A1
+    statement: "Standard van der Waals–Platteeuw (vdWP) statistical mechanics: rigid, guest-independent cubic sI and sII water frameworks, single occupancy per cage, negligible guest–guest interactions inside or across cages, and constant empty-hydrate free-energy gap dmu_w(beta_sI - beta_sII) = 0.0811 kJ/mol (TIP4P/Ice)."
+    scope: "All thermodynamic calculations in M2026B (sensitivity to dmu_gap tested in Appendix B)."
+  - id: A2
+    statement: "Pure, immiscible water phase (water activity a_w = 1) with automatic hexagonal-ice (Ih) / liquid-water (Lw) switching across T_ice(P), restricting the guest catalog to 13 non-polar or sparingly soluble species."
+    scope: "Main census and 3D atlases; finite CO2 aqueous solubility (a_w = 0.98–0.99 at 50 atm) is separately audited in Appendix B."
+  - id: A3
+    statement: "Exact mathematical theorems (Slope-Monotonicity Theorem, Proposition 1, Corollaries 1–2) assume ideal-gas linear fugacities f_1 = P(1 - x), f_2 = P x."
+    scope: "Theorem 1, Proposition 1, and Corollaries 1–2; real-fluid PR-EOS + VLE behavior is tested empirically rather than claimed as a theorem."
+  - id: A4
+    statement: "Three-shell spherical crystallographic Kihara cell potential using GenIce CS1/CS2 oxygen shells with unmodified literature Kihara parameters for 11 guests and single-point pure-component well-depth (eps_k) calibration for Ar and Kr, with zero binary mixture fitting."
+    scope: "All quantitative 13-guest phase diagrams and benchmarks in Sections 2–5 and Appendices A–B."
+  - id: A5
+    statement: "Restriction of physical binary sI/sII transitions to k <= 2 crossings is a physical-cage-ratio / Monte Carlo empirical constraint rather than a strict algebraic impossibility (unconstrained 4-cage vdWP allows k <= 4; equal-small-cage 3-cage reduction allows k <= 3)."
+    scope: "Classification into 6 headline families and 10 fine subtypes for k in {1, 2}."
+
+models:
+  - id: "three_shell_kihara_sk08_nonpolar"
+    description: "Three-shell crystallographic Kihara potential (SI_3SHELL_SK08 / SII_3SHELL_SK08, TIP4P/Ice empty-hydrate gap 0.0811 kJ/mol) over 13 non-polar/sparingly soluble guests."
+    provenance: "hybrid"
+    caveat: "11 guests use unmodified literature parameters (Sloan & Koh 2008, Ballard & Sloan 2002, Parrish & Prausnitz 1972); Ar and Kr use single-point pure-component eps_k calibration (zero binary fitting). Unmodified CF4 (+1992%) and C2H4 (+101%) strongly overestimate pure P_diss(273.15 K) under 3-shell integration; rigid-lattice assumption yields ~10–23% systematic pressure offsets on sII in Kr+C2H6."
+    parameters:
+      dmu_gap_sI_minus_sII_kJ_mol: 0.0811
+      ar_eps_k_K: 155.649
+      kr_eps_k_K: 181.480
+      n_nonpolar_guests: 13
+      n_unordered_pairs: 78
+  - id: "pr_eos_convex_hull_vle"
+    description: "Peng–Robinson (1976) cubic equation of state with NIST critical properties (k_ij = 0) and lower-convex-hull vapor–liquid equilibrium (VLE) boundary construction in (f_1, f_2) space."
+    provenance: "literature"
+    caveat: "VLE condensation creates a non-convex inward corner on C_F at theta_VLE that can introduce a minor liquid-side secondary extremum (~1e-4 to 1e-3 kJ/mol)."
+    parameters:
+      k_ij: 0.0
+
+claims:
+  - id: C1
+    title: "Slope-Monotonicity Theorem and Exact Extension to Isothermal P_diss(y)"
+    statement: "In ideal-gas vdWP theory (including the linear volume term dV_w * P), both Phi_H(x) at fixed (T, P) and -1/P_H(y) along the isothermal dissociation-pressure curve are strictly convex on [0, 1], enforcing s_1^+ < s_1^- < ... < s_k^+ < s_k^- across all transverse crossings, forbidding EE and EP0, and bounding interior peaks to p <= 1 (valley-free) and p <= 2 (eutectic-bearing)."
+    verification_test: "tests/test_claims.py::TestM2026BClaims::test_C1_slope_monotonicity_and_isothermal_P_convexity"
+    manuscript_ref: "Section 2.2 (Theorem 1, Corollaries 1–2, Proposition 1, Fig. 1)"
+    expected_invariants:
+      - metric: "ideal_gas_slope_monotonicity_violations"
+        value: 0
+        tolerance: 0
+        units: "count"
+      - metric: "min_second_diff_neg_inv_P_diss"
+        value: 0.0
+        tolerance: 1.0e-12
+        units: "Pa^-1 (strictly positive)"
+
+  - id: C2
+    title: "13-Guest Ideal-Gas and PR-EOS/VLE 6-Family Census and VLE Separation"
+    statement: "Across all 78 unordered non-polar pairs x 4 temperatures x 6 pressures (1,872 ideal-gas and 1,872 PR-EOS conditions partitioned into 1,229 single-phase and 643 VLE-bearing conditions), zero Slope-Monotonicity or 6-family crossing-order violations occur. Across all 1,229 single-phase PR-EOS conditions, zero peak-count violations occur (including 4 single-phase EP2 cases at 100 atm); all 72 extra-peak cases (56 Single2, 14 P2, 1 PP2, 1 E3) occur exclusively in VLE-bearing mixtures. The rare P-P+ subtype is explicitly realized in physical-ratio vdWP parameter space."
+    verification_test: "tests/test_claims.py::TestM2026BClaims::test_C2_vle_separation_and_rare_subtypes"
+    manuscript_ref: "Section 2.2 (Table 1) and Section 5.1"
+    expected_invariants:
+      - metric: "ideal_gas_total_conditions"
+        value: 1872
+        tolerance: 0
+        units: "count"
+      - metric: "pr_eos_single_phase_conditions"
+        value: 1229
+        tolerance: 0
+        units: "count"
+      - metric: "pr_eos_vle_conditions"
+        value: 643
+        tolerance: 0
+        units: "count"
+      - metric: "single_phase_extra_peak_violations"
+        value: 0
+        tolerance: 0
+        units: "count"
+      - metric: "vle_extra_peak_crossing_cases_P2_PP2_E3"
+        value: 16
+        tolerance: 0
+        units: "count"
+      - metric: "pr_eos_crossing_order_violations"
+        value: 0
+        tolerance: 0
+        units: "count"
+
+  - id: C3
+    title: "Direct Isobaric T_diss(y_2) Ridge Consistency"
+    statement: "Because hydrate dissociation is endothermic (dPhi_H/dT > 0), isobaric T_diss(y_2) crossings match fixed-T crossing signs locally; direct numerical classification of all 234 ideal-gas isobaric ridges (78 pairs x P in {7, 50, 100} atm) yields zero Slope-Monotonicity violations and zero exotic crossing sequences."
+    verification_test: "tests/test_claims.py::TestM2026BClaims::test_C3_isobaric_ridge_consistency"
+    manuscript_ref: "Section 2.2 (isobaric paragraph and Table 1 discussion)"
+    expected_invariants:
+      - metric: "isobaric_ridges_verified"
+        value: 234
+        tolerance: 0
+        units: "count"
+      - metric: "isobaric_ridge_violations"
+        value: 0
+        tolerance: 0
+        units: "count"
+
+  - id: C4
+    title: "Physical Cage-Ratio Constraints and Crossing-Count Bound"
+    statement: "At 273.15 K, all 13 non-polar three-shell Kihara guests satisfy C_16/C_14 >= 1.04 and (for small-cage occupiers) C_12(sII)/C_12(sI) in [0.76, 1.00]. In N = 10^6 Monte Carlo trials, k = 3 occurs in 0.130% of unconstrained 4-cage samples (k >= 4 in 0%), 0.0021% of equal-small-cage 3-cage samples, and 0.0017% under physical cage ratios, with 0 cases of k >= 3 across all 13-guest Kihara conditions."
+    verification_test: "tests/test_claims.py::TestM2026BClaims::test_C4_physical_cage_ratios"
+    manuscript_ref: "Section 2.2 (crossing-count paragraph; verify_crossing_bound.py)"
+    expected_invariants:
+      - metric: "min_C16_over_C14_13guests_273K"
+        value: 1.04
+        tolerance: 0.02
+        units: "dimensionless"
+      - metric: "min_C12_sII_over_sI_13guests_273K"
+        value: 0.766
+        tolerance: 0.01
+        units: "dimensionless"
+
+  - id: C5
+    title: "Maekawa Kr + C2H6 (E2) Benchmark and Predicted 3D Twin Floating Islands"
+    statement: "Without binary mixture fitting (single-point pure-Kr calibration only), the 3-shell Kihara + PR-EOS model reproduces the W-shaped E2 double-azeotrope topology of Maekawa (2006) at 273.5 and 276.5 K (with -19% to -23% systematic pressure offset on sII and -2% to -5% on sI) and predicts at P = 7 atm an M-shaped isobaric ridge (Q1 at y_Kr = 0.328, T_eut = 277.21 K; sI peak 277.50 K near 1/4; sII peak 279.15 K near 2/3) yielding two simultaneously detached sI and sII floating islands at T = 277.38 K (0.29 K baseline window)."
+    verification_test: "tests/test_claims.py::TestM2026BClaims::test_C5_maekawa_e2_and_twin_islands"
+    manuscript_ref: "Section 4 (Fig. 3, Table 2) and Section 5.2"
+    expected_invariants:
+      - metric: "kr_c2h6_7atm_y_eut_Kr"
+        value: 0.328
+        tolerance: 0.005
+        units: "mole_fraction"
+      - metric: "kr_c2h6_7atm_T_eut"
+        value: 277.21
+        tolerance: 0.05
+        units: "K"
+      - metric: "kr_c2h6_7atm_T_pk_sI"
+        value: 277.50
+        tolerance: 0.05
+        units: "K"
+      - metric: "kr_c2h6_7atm_T_pk_sII"
+        value: 279.15
+        tolerance: 0.05
+        units: "K"
+      - metric: "kr_c2h6_7atm_twin_window"
+        value: 0.29
+        tolerance: 0.03
+        units: "K"
+      - metric: "kr_c2h6_277_38K_detached_sI_islands"
+        value: 1
+        tolerance: 0
+        units: "count"
+      - metric: "kr_c2h6_277_38K_detached_sII_islands"
+        value: 1
+        tolerance: 0
+        units: "count"
+
+  - id: C6
+    title: "3D Non-Stoichiometric Signatures of E0, E1, and EP"
+    statement: "At P = 50 atm (PR-EOS + VLE): E0 (C3H8+C2H6) has Q1 = (0.326, 275.64 K) with large loading jump dr = r_sI - r_sII ~ +0.070; E1 (CO2+C3H8) has Q1 = (0.060, 284.00 K) and a detached sII dome peaking at 288.80 K (+3.9 to +4.0 K above pure CO2, invariant under a_w = 0.98); EP (CH4+CF4) exhibits zero VLE across 210–285 K (P > Pc of both guests) with high-T eutectic Q1 = (0.006, 279.75 K) and low-T peritectic re-entrance Q2 = (0.975, 240.37 K)."
+    verification_test: "tests/test_claims.py::TestM2026BClaims::test_C6_e0_e1_ep_and_co2_aw"
+    manuscript_ref: "Section 3 (Table 2) and Section 5 (Figs. 4–6, Appendix B)"
+    expected_invariants:
+      - metric: "e0_c3h8_c2h6_T_eut"
+        value: 275.64
+        tolerance: 0.08
+        units: "K"
+      - metric: "e1_co2_c3h8_dome_height_aw_1_00"
+        value: 3.93
+        tolerance: 0.10
+        units: "K"
+      - metric: "e1_co2_c3h8_dome_height_aw_0_98"
+        value: 3.96
+        tolerance: 0.10
+        units: "K"
+      - metric: "ep_ch4_cf4_50atm_vle_count_210_285K"
+        value: 0
+        tolerance: 0
+        units: "count"
+
+  - id: C7
+    title: "Pure-Component Structure Fidelity and Parameter Sensitivity"
+    statement: "All 12 pure hydrate-forming guests in the 13-guest catalog reproduce their experimental crystal structures (sI vs sII). In C2H6+Kr (7 atm), the E2 topology persists across dmu_gap in [0, 0.12] kJ/mol, eps_k(Kr) from -5% to +2%, and eps_k(C2H6) across +/-3%, transitioning to E1 at dmu_gap >= 0.16 kJ/mol or eps_k(Kr) +5%."
+    verification_test: "tests/test_claims.py::TestM2026BClaims::test_C7_pure_structures_and_sensitivity"
+    manuscript_ref: "Appendices A and B (Tables 3 and 4)"
+    expected_invariants:
+      - metric: "pure_structure_matches_out_of_12"
+        value: 12
+        tolerance: 0
+        units: "count"
+      - metric: "kr_c2h6_7atm_dT_twin_at_gap_0_04"
+        value: 0.69
+        tolerance: 0.05
+        units: "K"
+
+non_claims:
+  - id: NC1
+    statement: "Strict convexity and peak-count upper bounds are NOT claimed as mathematical theorems for real-fluid nonlinear fugacities or VLE-bearing mixtures."
+    rationale: "PR-EOS fugacities are nonlinear in composition, and VLE condensation produces an inward non-convex corner at theta_VLE that yields minor +1 liquid-side kinks in 72 of 643 VLE conditions (zero in single-phase PR-EOS)."
+  - id: NC2
+    statement: "Simultaneous detachment of both sI and sII floating islands in Kr + C2H6 is NOT claimed to have been experimentally observed in Maekawa (2006)."
+    rationale: "In Maekawa's Table 5 data at 273.5 and 276.5 K, the measured sII pressure minimum exceeds pure C2H6 dissociation pressure (+3.7% and +1.3%). Maekawa established the E2 double-azeotrope topology; twin simultaneous detachment is a model prediction sensitive to the ~1.5 K systematic sII offset."
+  - id: NC3
+    statement: "Three or more structural crossings (k >= 3) are NOT claimed to be algebraically impossible in general vdWP parameter space."
+    rationale: "With 4 distinct cage constants, h'(x) = 0 can be cubic (k <= 4), and even under equal small cages or physical cage ratios Monte Carlo sampling finds rare k = 3 cases (0.0021% and 0.0017%)."
+  - id: NC4
+    statement: "Absolute dissociation pressures and temperatures involving unmodified CF4 or C2H4 Kihara parameters are NOT claimed to be quantitatively accurate."
+    rationale: "Appendix A documents that unmodified literature parameters overestimate pure P_diss(273.15 K) by +1992% (CF4) and +101% (C2H4) under three-shell integration; Q2 = 240.37 K in CH4+CF4 is qualitative."
+  - id: NC5
+    statement: "Water-miscible polar guests (THF, H2S, etc.), multiple cage occupancy, structure H (sH), and guest-induced lattice relaxation are NOT covered by this classification."
+    rationale: "These violate assumptions A1 and A2 and require dedicated extensions (cf. vdwp.cage or flexible-lattice theories)."
+  - id: NC6
+    statement: "Global strict convexity of isobaric -T_H(y) across widely separated crossing temperatures is NOT claimed as an automatic corollary of Theorem 1."
+    rationale: "Temperature dependence of Langmuir constants C_{i,k}^H(T) prevents automatic global transfer; isobaric consistency is supported by local sign equivalence (dPhi_H/dT > 0) plus direct classification of 234 ridges."

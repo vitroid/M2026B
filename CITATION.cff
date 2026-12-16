@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+title: "M2026B: Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams"
+message: "If you use this code, data, or theoretical analysis, please cite the ChemRxiv preprint and this repository."
+type: software
+version: "1.0.0"
+date-released: "2026-12-16"
+license:
+  - MIT
+  - CC-BY-4.0
+authors:
+  - family-names: "Matsumoto"
+    given-names: "Masakazu"
+    email: "vitroid@gmail.com"
+    affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+repository-code: "https://github.com/vitroid/M2026B"
+url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013681"
+doi: "10.26434/chemrxiv.15013681"
+# Software Heritage SWHIDs will be populated in a follow-up commit after tagging and archiving v1.0.
+abstract: >-
+  Companion Agent-Native Research Artifact (machine-readable claims, executable
+  verification tests, exploration/review logs, analysis scripts, figures, and
+  English/Japanese LaTeX manuscripts) for the complete topological classification
+  of sI/sII structural transitions in binary clathrate hydrate phase diagrams
+  within van der Waals-Platteeuw theory, including 3D non-stoichiometric atlases
+  of eutectic pinch-off, floating stability islands, and Maekawa's Kr + C2H6
+  double-azeotrope system.
+keywords:
+  - clathrate hydrate
+  - phase diagram
+  - van der Waals-Platteeuw theory
+  - grand potential
+  - structure I
+  - structure II
+  - hydrate azeotrope
+  - eutectic transition
+  - Kr + C2H6
+  - agent-native research artifact
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Matsumoto"
+      given-names: "Masakazu"
+      affiliation: "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+  title: "Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams"
+  year: 2026
+  journal: "ChemRxiv"
+  doi: "10.26434/chemrxiv.15013681"
+  url: "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013681"
