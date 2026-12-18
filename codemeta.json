@@ -1,0 +1,71 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "@type": "SoftwareSourceCode",
+  "name": "M2026B: Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams",
+  "description": "Companion Agent-Native Research Artifact (machine-readable claims, executable verification tests, exploration/review logs, analysis scripts, figures, and English/Japanese LaTeX manuscripts) for the complete topological classification of sI/sII structural transitions in binary clathrate hydrate phase diagrams within van der Waals-Platteeuw theory, including 3D non-stoichiometric atlases of eutectic pinch-off, floating stability islands, and Maekawa's Kr + C2H6 double-azeotrope system.",
+  "version": "1.0.0",
+  "datePublished": "2026-12-16",
+  "codeRepository": "https://github.com/vitroid/M2026B",
+  "url": "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013681",
+  "license": [
+    "https://spdx.org/licenses/MIT",
+    "https://spdx.org/licenses/CC-BY-4.0"
+  ],
+  "author": [
+    {
+      "@type": "Person",
+      "givenName": "Masakazu",
+      "familyName": "Matsumoto",
+      "email": "vitroid@gmail.com",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+      }
+    }
+  ],
+  "programmingLanguage": [
+    "Python",
+    "LaTeX"
+  ],
+  "keywords": [
+    "clathrate hydrate",
+    "phase diagram",
+    "van der Waals-Platteeuw theory",
+    "grand potential",
+    "structure I",
+    "structure II",
+    "hydrate azeotrope",
+    "eutectic transition",
+    "Kr + C2H6",
+    "agent-native research artifact",
+    "agent-native-paper"
+  ],
+  "identifier": [
+    "https://doi.org/10.26434/chemrxiv.15013681",
+    "swh:1:rel:98c9f8afaac38c10a6c44356ce72e23a47b7c055",
+    "swh:1:rev:418e762c2c967a9be5d6c9fb6dbc63fcc2a91ceb",
+    "swh:1:rel:c01085d7ea901e12e45b18b35c730310d9cb90ab"
+  ],
+  "referencePublication": {
+    "@type": "ScholarlyArticle",
+    "name": "Complete Topological Classification of Structural Transitions in Binary Clathrate Hydrate Phase Diagrams",
+    "author": [
+      {
+        "@type": "Person",
+        "givenName": "Masakazu",
+        "familyName": "Matsumoto",
+        "affiliation": {
+          "@type": "Organization",
+          "name": "Research Institute for Interdisciplinary Science, Okayama University, Okayama 700-8530, Japan"
+        }
+      }
+    ],
+    "datePublished": "2026",
+    "isPartOf": {
+      "@type": "Periodical",
+      "name": "ChemRxiv"
+    },
+    "identifier": "https://doi.org/10.26434/chemrxiv.15013681",
+    "url": "https://chemrxiv.org/doi/full/10.26434/chemrxiv.15013681"
+  }
+}
